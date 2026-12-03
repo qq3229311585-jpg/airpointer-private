@@ -165,9 +165,9 @@ final class TapTestWindow:NSObject,NSWindowDelegate {
     private(set) var stopped:String?
     private let liveSession:()->ClosedCaseSession?
     private weak var session:ClosedCaseSession?
-    private let chip=StatusChip(),title=rkLabel("Tap test",22,.bold),instruction=rkWrap("",13)
+    private let chip=StatusChip(),title=rkLabel("敲击测试",22,.bold),instruction=rkWrap("",13)
     private let prompt=rkLabel("",40,.bold,.white),progress=rkLabel("",13,.regular,NSColor.white.withAlphaComponent(0.7)),dots=TapTestDots()
-    private let primary=RemoteButton("Start Test")
+    private let primary=RemoteButton("开始测试")
     private var timer:Timer?,announced:String?
     private var totals=(hits:0,cues:0,quick:0,quickAsked:0,move:0,moveCues:0,extra:0,moveExtra:0,falseClicks:0,seconds:0.0)
     static let results=airPointerDataFolder.appendingPathComponent("TapTests.jsonl")
@@ -177,7 +177,7 @@ final class TapTestWindow:NSObject,NSWindowDelegate {
         super.init()
         // Measured at no width, a long instruction would stretch the window.
         instruction.preferredMaxLayoutWidth=432
-        window.title="AirPointer · Tap Test";window.delegate=self;window.isReleasedWhenClosed=false
+        window.title="AirPointer · 敲击测试";window.delegate=self;window.isReleasedWhenClosed=false
         let stage=RemoteSurface(HomePalette.stage,radius:12);stage.translatesAutoresizingMaskIntoConstraints=false
         let inner=rkVStack([prompt,progress,dots],spacing:10,align:.centerX);inner.translatesAutoresizingMaskIntoConstraints=false
         stage.addSubview(inner)
@@ -204,12 +204,12 @@ final class TapTestWindow:NSObject,NSWindowDelegate {
     private func tick(){
         let now=ProcessInfo.processInfo.systemUptime
         if running,let aim=session?.aimPoint{run?.aim(at:now,aim)}
-        if running,session?.stage != .pointing{finish(stoppedBecause:"Pointing stopped, so the test ended. Start pointing, then run it again.")}
+        if running,session?.stage != .pointing{finish(stoppedBecause:"指向停止了，测试也结束了。开始指向后再运行一次。")}
         else if running,let run,now>=run.end{finish(stoppedBecause:nil)}
         sync(now:now)
     }
     @objc private func primaryClicked(){
-        if running{finish(stoppedBecause:"Test cancelled.");sync(now:ProcessInfo.processInfo.systemUptime);return}
+        if running{finish(stoppedBecause:"测试已取消。");sync(now:ProcessInfo.processInfo.systemUptime);return}
         guard let live=liveSession(),live.stage == .pointing else{return}
         stopped=nil;session=live;announced=nil
         run=TapTestRun(start:ProcessInfo.processInfo.systemUptime)
@@ -251,49 +251,49 @@ final class TapTestWindow:NSObject,NSWindowDelegate {
         progress.isHidden=false
         switch phase {
         case .getReady(let left):
-            chip.set("Get ready",dot:false);rkSetText(title,"Get ready");rkSetText(instruction,"Hold the case the way you normally point with it.")
-            prompt.stringValue=String(Int(left.rounded(.up)));progress.stringValue="Tap once on each cue"
-            primary.title="Cancel"
+            chip.set("准备",dot:false);rkSetText(title,"准备");rkSetText(instruction,"按你平时指向的姿势拿着盒子。")
+            prompt.stringValue=String(Int(left.rounded(.up)));progress.stringValue="每次提示敲一下"
+            primary.title="取消"
         case .tap(let cue):
-            chip.set("Tapping",live:true);rkSetText(title,"Tap once on each cue");rkSetText(instruction,"Tap the front of the case when the number changes.")
-            prompt.stringValue="Tap";progress.stringValue="\(cue+1) of \(TapTestRun.cues)";dots.current=cue
-            primary.title="Cancel"
+            chip.set("敲击中",live:true);rkSetText(title,"每次提示敲一下");rkSetText(instruction,"数字变化时敲盒子正面。")
+            prompt.stringValue="敲击";progress.stringValue="\(cue+1) of \(TapTestRun.cues)";dots.current=cue
+            primary.title="取消"
         case .getQuick(let left):
-            chip.set("Get ready",dot:false);rkSetText(title,"Next: tap fast");rkSetText(instruction,"Tap the front \(TapTestRun.quickTaps) times, as fast as feels natural. Don’t wait between taps.")
+            chip.set("准备",dot:false);rkSetText(title,"下一步：快速敲");rkSetText(instruction,"Tap the front \(TapTestRun.quickTaps) times, as fast as feels natural. Don’t wait between taps.")
             prompt.stringValue="Tap fast in \(Int(left.rounded(.up)))";progress.stringValue="\(TapTestRun.quickTaps) quick taps";dots.isHidden=true
-            primary.title="Cancel"
+            primary.title="取消"
         case .quick:
-            chip.set("Tapping",live:true);rkSetText(title,"Tap fast");rkSetText(instruction,"Tap the front \(TapTestRun.quickTaps) times, as fast as feels natural. Don’t wait between taps.")
-            prompt.stringValue="Tap fast";progress.stringValue="\(run?.quickHits ?? 0) of \(TapTestRun.quickTaps) clicked"
+            chip.set("敲击中",live:true);rkSetText(title,"快速敲");rkSetText(instruction,"Tap the front \(TapTestRun.quickTaps) times, as fast as feels natural. Don’t wait between taps.")
+            prompt.stringValue="快速敲";progress.stringValue="\(run?.quickHits ?? 0) of \(TapTestRun.quickTaps) clicked"
             dots.count=TapTestRun.quickTaps;dots.hits=Set(0..<(run?.quickHits ?? 0))
-            primary.title="Cancel"
+            primary.title="取消"
         case .getMove(let left):
-            chip.set("Get ready",dot:false);rkSetText(title,"Next: tap, then swing away");rkSetText(instruction,"On each cue, tap the front, then swing the pointer across the screen right away.")
+            chip.set("准备",dot:false);rkSetText(title,"下一步：敲一下再挥开");rkSetText(instruction,"每次提示时先敲正面，然后马上把指针挥过屏幕。")
             prompt.stringValue="Tap + swing in \(Int(left.rounded(.up)))";progress.stringValue="\(TapTestRun.moveCues) taps";dots.isHidden=true
-            primary.title="Cancel"
+            primary.title="取消"
         case .move(let cue):
-            chip.set("Tapping",live:true);rkSetText(title,"Tap, then swing away");rkSetText(instruction,"On each cue, tap the front, then swing the pointer across the screen right away.")
-            prompt.stringValue="Tap + swing";progress.stringValue="\(cue+1) of \(TapTestRun.moveCues)"
+            chip.set("敲击中",live:true);rkSetText(title,"敲一下再挥开");rkSetText(instruction,"每次提示时先敲正面，然后马上把指针挥过屏幕。")
+            prompt.stringValue="敲 + 挥";progress.stringValue="\(cue+1) of \(TapTestRun.moveCues)"
             dots.count=TapTestRun.moveCues;dots.hits=run?.moveHits ?? [];dots.current=cue
-            primary.title="Cancel"
+            primary.title="取消"
         case .point(let left):
-            chip.set("Pointing",live:true);rkSetText(title,"Don’t tap now");rkSetText(instruction,"Point around the screen the way you normally would, and don’t touch the front of the case.")
-            prompt.stringValue="Just point";progress.stringValue="\(Int(left.rounded(.up))) s left";dots.isHidden=true
-            primary.title="Cancel"
+            chip.set("指向中",live:true);rkSetText(title,"现在别敲");rkSetText(instruction,"像平时一样在屏幕上指来指去，别碰盒子正面。")
+            prompt.stringValue="只指向";progress.stringValue="还剩 \(Int(left.rounded(.up))) 秒";dots.isHidden=true
+            primary.title="取消"
         default:
-            primary.title=run==nil ? "Start Test":"Run Again"
+            primary.title=run==nil ? "开始测试":"再运行一次"
             let pointing=liveSession()?.stage == .pointing
             primary.isEnabled=pointing
             if let run,stopped==nil{
                 dots.finished=true
-                chip.set("Done",dot:false);rkSetText(title,"\(run.hits.count) of \(TapTestRun.cues) taps clicked")
+                chip.set("完成",dot:false);rkSetText(title,"\(run.hits.count) of \(TapTestRun.cues) taps clicked")
                 var text=run.summary
                 if totals.cues>TapTestRun.cues{text+=" All runs so far: \(totals.hits) of \(totals.cues) taps, \(totals.quick) of \(totals.quickAsked) fast, \(totals.move) of \(totals.moveCues) with a swing, \(totals.extra+totals.moveExtra) extra, \(totals.falseClicks) false in \(Int(totals.seconds)) s."}
                 rkSetText(instruction,text)
                 prompt.stringValue="\(run.hits.count)/\(TapTestRun.cues)";progress.stringValue="\(run.quickHits)/\(TapTestRun.quickTaps) fast · \(run.moveHits.count)/\(TapTestRun.moveCues) with a swing · \(run.falseClicks) false"
             }else{
-                chip.set(pointing ? "Ready":"Not pointing",dot:pointing);rkSetText(title,"Tap test")
-                rkSetText(instruction,stopped ?? (pointing ? "Four steps: tap on each cue, tap fast, tap then swing away, then point without tapping. It takes about 75 seconds, and your taps won’t click anything.":"Start pointing with the closed case first, then run the test."))
+                chip.set(pointing ? "就绪":"未在指向",dot:pointing);rkSetText(title,"敲击测试")
+                rkSetText(instruction,stopped ?? (pointing ? "Four steps: tap on each cue, tap fast, tap then swing away, then point without tapping. It takes about 75 seconds, and your taps won’t click anything.":"请先用合上的充电盒开始指向，再运行测试。"))
                 prompt.stringValue="\(TapTestRun.cues+TapTestRun.quickTaps+TapTestRun.moveCues) taps";progress.stringValue="then \(Int(TapTestRun.pointingFor)) seconds of pointing"
             }
             return
@@ -301,7 +301,7 @@ final class TapTestWindow:NSObject,NSWindowDelegate {
         primary.isEnabled=true
     }
     func windowWillClose(_ notification:Notification){
-        if running{finish(stoppedBecause:"Test cancelled.")}
+        if running{finish(stoppedBecause:"测试已取消。")}
         timer?.invalidate();timer=nil
     }
 }

@@ -18,6 +18,9 @@ export function rotation(q){
 // Still stretches measure the gyro's resting offset. The first, before any offset is known, allows a
 // hand-held hold; later ones keep a warm sensor's offset current, so they must be steadier.
 const firstStill={span:1.2,gyro:.8,accel:.03},steadyStill={span:1.8,gyro:.35,accel:.015};
+// 普通款 AirPods 的陀螺仪静止噪声约 0.7~1.1°/s，steadyStill 的 0.35°/s 永远达不到，零点会一直不更新、随温度漂走
+// （用户录制数据：99 秒内原标准触发 0 次，这组 37 次）。1.2 秒均值的精度仍约 0.07°/s。由 Swift 设置 noisyGyro。
+const noisySteady={span:1.2,gyro:1.4,accel:.025};
 
 export class Orientation {
  // A saved offset barely moves between connections, so it is used in any pose without a wait.
@@ -77,9 +80,10 @@ export class Orientation {
    return true;
   }
   // A steadier stretch moves the offset halfway, at most 0.1°/s, so a slow steady turn can't pass for it.
-  const still=this.still(stamp,vector,g,magnitude,steadyStill);
+  const noisy=globalThis.noisyGyro===true;
+  const still=this.still(stamp,vector,g,magnitude,noisy?noisySteady:steadyStill);
   if(still){
-   const step=still.bias.map((x,i)=>x-this.bias[i]),k=Math.min(.5,.1/Math.max(norm(step),1e-9));
+   const step=still.bias.map((x,i)=>x-this.bias[i]),k=Math.min(.5,(noisy?.2:.1)/Math.max(norm(step),1e-9));
    this.bias=this.bias.map((x,i)=>x+step[i]*k);this.seed={bias:[...this.bias]};this.measured++;
   }
   if(dt<=0)return false;
@@ -129,6 +133,46 @@ export class Grip {
   if(other&&Math.abs(dot(axis,other)/(norm(axis)*norm(other)))>.88)
    throw Error('Aim in a different direction. Return to center, then aim toward the top.');
   this[name]=axis;
+ }
+ // 拧转轴：用户自然“拧盒子”时实际绕的轴（耳机坐标系）。实测与“往上指”轴只差约 50°，并不垂直于左右/上下两轴，
+ // 所以由 Swift 通过 globalThis.twistAxis 给出实测值；没有时退回两轴的叉积。
+ twistAxis(){
+  const g=globalThis.twistAxis;
+  if(Array.isArray(g)&&g.length===3&&g.every(Number.isFinite)&&norm(g)>.5)return unit(g);
+  const f=cross(this.right,this.up);return norm(f)<1e-9?null:unit(f);
+ }
+ // 把相对转动精确拆成 x·右轴 + y·上轴 + c·拧转轴（三轴不必互相垂直）。纯上下指时 c≈0，纯拧时 x、y≈0。
+ decompose(q){
+  if(!this.center||!this.right||!this.up)return null;
+  const t=this.twistAxis();if(!t)return null;
+  const v=this.relative(q),a=this.right,b=this.up,det=dot(a,cross(b,t));
+  if(Math.abs(det)<1e-9)return null;
+  return [dot(v,cross(b,t))/det,dot(a,cross(v,t))/det,dot(a,cross(b,v))/det];
+ }
+ // 这一帧比上一帧多拧了多少度：把两帧之间的转动增量（盒子自身坐标系）拆成 右/上/拧 三份，只取拧的那份。
+ // 只用增量、不和校准姿态比，所以与躺着、坐着、平放等姿势无关。
+ // 同时给出指向增量 [右, 上]（与 free 同单位：0.5 = 校准时指到屏幕边），供普通款相对移动使用，同样与姿势无关。
+ steps(q){
+  const t=this.twistAxis(),prev=this.lastQ;this.lastQ=[...q];
+  if(!t||!this.right||!this.up||!prev)return [0,0,0];
+  const d=rotation(multiply(inverse(prev),q)),a=this.right,b=this.up,det=dot(a,cross(b,t));
+  if(Math.abs(det)<1e-9)return [0,0,0];
+  return [dot(d,cross(b,t))/det/2,-dot(a,cross(d,t))/det/2,dot(a,cross(b,d))/det*180/Math.PI];
+ }
+ // 上下挥滚动的方向随手心朝上/朝下翻转（2026-12-04 用户录制：手心朝下时方向整个反了）。
+ // 前向轴≈拧转轴，侧轴=上下指向轴×前向轴；比较侧轴在重力里的朝向与校准时是否同号。返回 1 / -1，看不出来（侧轴接近水平）时 0。
+ pitchSign(g){
+  const t=this.twistAxis();if(!t||!this.up||!this.gravity||!g||norm(g)<.5)return 0;
+  const side=unit(cross(unit(this.up),t)),ref=dot(side,this.gravity),k=dot(side,unit(g));
+  if(Math.abs(k)<.3||Math.abs(ref)<.1)return 0;
+  return Math.sign(k)*Math.sign(ref);
+ }
+ // 拧了多少度，用来像旋钮一样滚动页面。
+ twist(q){const p=this.decompose(q);return p?p[2]*180/Math.PI:null;}
+ // 不截断的指向值：普通款的相对移动模式需要超出校准范围的转动量；扣掉拧转分量，拧盒子时光标不乱跑。
+ free(q){
+  const p=this.decompose(q);if(!p)return null;
+  return [.5+p[0]/2,.5-p[1]/2];
  }
  point(q){
   if(!this.center||!this.right||!this.up)return null;

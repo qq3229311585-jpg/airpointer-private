@@ -110,6 +110,10 @@ static const HelperExitInfo *helperExitInfo(int code) {
 }
 
 static BOOL motionOnStdout=NO;
+// 自检用模拟的 Pro 数据（只有 11/12 号），直接按 Pro 布局解析。
+static int defaultSensorLayout=0;
+// 识别出普通款后才需要额外停止 10 号服务；Pro 的清理流程保持原样。
+static BOOL standardLayoutSeen=NO;
 // Session stdout is a bounded OS pipe carrying only motion rows.
 #define printf(...) fprintf(motionOnStdout ? stderr : stdout, __VA_ARGS__)
 #define puts(message) fprintf(motionOnStdout ? stderr : stdout,"%s\n",message)
@@ -203,6 +207,8 @@ static uint32_t le32(const uint8_t *b) {return (uint32_t)b[0] | (uint32_t)b[1]<<
 @property NSString *phase;
 @property NSMutableDictionary *lastSamples;
 @property NSUInteger accelReports,gyroReports,accelFresh,gyroFresh;
+// 传感器编号布局：0 未定，1 = Pro（11 加速度/12 陀螺仪），2 = 普通款（10 加速度/11 陀螺仪）。
+@property int sensorLayout;
 @end
 @implementation ConsoleReader
 - (instancetype)init { if ((self = [super init])) { self.buffer = NSMutableData.data; self.uarpMessages = NSMutableArray.array;self.earbudStateEvents=NSMutableArray.array;self.lastSamples=NSMutableDictionary.dictionary;self.phase=@"open_baseline"; } return self; }
@@ -269,14 +275,52 @@ static uint32_t le32(const uint8_t *b) {return (uint32_t)b[0] | (uint32_t)b[1]<<
                 uint32_t descriptor = b[i+6] | b[i+7]<<8 | b[i+8]<<16 | (uint32_t)b[i+9]<<24;
                 NSUInteger size = b[i+10] | b[i+11]<<8;
                 if (i + 12 + size > count) break;
+                {   // 探测：每种描述符只记前 3 次
+                    static NSMutableDictionary *seenDesc;if(!seenDesc) seenDesc=NSMutableDictionary.dictionary;
+                    NSNumber *k=@(descriptor);NSUInteger n=[seenDesc[k] unsignedIntegerValue];seenDesc[k]=@(n+1);
+                    if(n<3) {
+                        NSMutableString *hex=NSMutableString.string;for(NSUInteger h=0;h<MIN((NSUInteger)size,(NSUInteger)48);h++) [hex appendFormat:@"%02x",b[i+12+h]];
+                        printf("PROBE DESC RX descriptor=0x%08x size=%lu head=%s\n",descriptor,(unsigned long)size,hex.UTF8String);
+                    }
+                }
                 if(descriptor==0x100000) {
                     NSData *payload=[NSData dataWithBytes:b+i+12 length:size];
+                    for(NSDictionary *outer in wireFields(payload)) {
+                        static NSMutableDictionary *seenOuter;if(!seenOuter) seenOuter=NSMutableDictionary.dictionary;
+                        NSNumber *ok=outer[@"number"];NSUInteger on=[seenOuter[ok] unsignedIntegerValue];seenOuter[ok]=@(on+1);
+                        if(on<5) printf("PROBE WX field=%u len=%lu\n",[ok unsignedIntValue],(unsigned long)[outer[@"bytes"] length]);
+                        if([ok unsignedIntValue]==9 && outer[@"bytes"] && on<80) {
+                            NSData *ack=outer[@"bytes"];const uint8_t *ab=ack.bytes;NSMutableString *hex=NSMutableString.string;
+                            for(NSUInteger h=0;h<ack.length;h++) [hex appendFormat:@"%02x",ab[h]];
+                            printf("PROBE ACK %s\n",hex.UTF8String);
+                        }
+                    }
                     for(NSDictionary *outer in wireFields(payload)) if([outer[@"number"] unsignedIntValue]==7 && outer[@"bytes"]) {
                         NSNumber *service=nil;NSData *report=nil;
                         for(NSDictionary *field in wireFields(outer[@"bytes"])) {
                             if([field[@"number"] unsignedIntValue]==1) service=field[@"value"];
                             if([field[@"number"] unsignedIntValue]==3) report=field[@"bytes"];
                         }
+                        {
+                            static NSMutableDictionary *seenSvc;if(!seenSvc) seenSvc=NSMutableDictionary.dictionary;
+                            NSNumber *sk=service?:@(-1);NSUInteger sn=[seenSvc[sk] unsignedIntegerValue];seenSvc[sk]=@(sn+1);
+                            if(sn<3 || sn%200==0) {
+                                NSMutableString *hex=NSMutableString.string;const uint8_t *rb=report.bytes;
+                                for(NSUInteger h=0;h<MIN(report.length,(NSUInteger)60);h++) [hex appendFormat:@"%02x",rb[h]];
+                                printf("PROBE WX service=%d report_len=%lu count=%lu data=%s\n",[sk intValue],(unsigned long)report.length,(unsigned long)sn+1,hex.UTF8String);
+                            }
+                        }
+                        // 普通款 AirPods 的编号比 Pro 小一位：先看到 12 号就是 Pro，先看到 10 号就是普通款。
+                        if(self.sensorLayout==0 && defaultSensorLayout) self.sensorLayout=defaultSensorLayout;
+                        if(report.length==28 && self.sensorLayout==0) {
+                            if([service unsignedIntValue]==12) {self.sensorLayout=1;printf("SENSOR LAYOUT pro (11 accel, 12 gyro)\n");}
+                            else if([service unsignedIntValue]==10) {self.sensorLayout=2;standardLayoutSeen=YES;printf("SENSOR LAYOUT standard (10 accel, 11 gyro)\n");}
+                        }
+                        if(self.sensorLayout==2) {
+                            if([service unsignedIntValue]==11) service=@12;
+                            else if([service unsignedIntValue]==10) service=@11;
+                            else service=@0;
+                        } else if(self.sensorLayout==0) service=@0;
                         if(([service unsignedIntValue]==11 || [service unsignedIntValue]==12) && report.length==28) {
                             const uint8_t *r=report.bytes;uint64_t stamp=le32(r+20) | (uint64_t)le32(r+24)<<32;
                             if(r[0]==1 && stamp>0) {
@@ -295,6 +339,14 @@ static uint32_t le32(const uint8_t *b) {return (uint32_t)b[0] | (uint32_t)b[1]<<
                 }
                 self.controls++; self.scanned += 12 + size;
             } else {
+                {
+                    static NSMutableDictionary *seenOp;if(!seenOp) seenOp=NSMutableDictionary.dictionary;
+                    NSNumber *k=@(opcode);NSUInteger n=[seenOp[k] unsignedIntegerValue];seenOp[k]=@(n+1);
+                    if(n<3) {
+                        NSMutableString *hex=NSMutableString.string;for(NSUInteger h=i;h<MIN(count,i+40);h++) [hex appendFormat:@"%02x",b[h]];
+                        printf("PROBE OPCODE RX 0x%02x bytes=%s\n",opcode,hex.UTF8String);
+                    }
+                }
                 if (opcode==2 || opcode==4 || opcode==6 || opcode==8 || opcode==12 || opcode==14 || opcode==43 || opcode==46 || opcode==79) self.controls++;
                 self.scanned += 6;
             }
@@ -403,11 +455,14 @@ static NSString *foldedModelName(NSString *name) {
 }
 static BOOL earbudModelMatches(NSString *name) {
     NSString *folded=foldedModelName(name);
-    return [folded hasPrefix:@"airpods pro"] && ![folded containsString:@"case"];
+    // 放宽到普通款 AirPods：只要是 AirPods 耳机本体（不是充电盒）就继续往下走。
+    return [folded hasPrefix:@"airpods"] && ![folded containsString:@"case"];
 }
 static BOOL chargingCaseModelMatches(NSString *name) {
     NSString *folded=foldedModelName(name);
-    return [folded hasPrefix:@"airpods"] && [folded containsString:@"charging case"];
+    // 放宽到普通款：盒子名只要以 AirPods 开头、带 case 就算（例如 "AirPods Case"）。
+    // 普通款的盒子报 "Wireless Charging Case"，没有 AirPods 前缀。
+    return ([folded hasPrefix:@"airpods"] && [folded containsString:@"case"]) || [folded isEqualToString:@"wireless charging case"];
 }
 // The ordinary link is reopened with a few spaced attempts: a single failed
 // openConnection used to exit and leave a link this helper closed still down.
@@ -601,6 +656,7 @@ static uint16_t nextIdentifier(uint16_t current) {return current==UINT16_MAX ? 1
     } else if(it==4 && self.caseModelSent && !self.caseModelVerified) {
         if((![self.pending isEqual:@"model"] || self.modelSentAfterVersionFrames!=self.caseVersionFrames)) {[self fail:HelperExitUnexpectedReply reason:@"case identity reply did not match the ordered setup query"];return;}
         self.caseIdentity=modelName(body);
+        printf("CASE MODEL NAME \"%s\"\n",self.caseIdentity.UTF8String?:"(nil)");
         if(!chargingCaseModelMatches(self.caseIdentity)) {[self fail:HelperExitWrongCaseModel reason:@"announced endpoint is not the exact case model"];return;}
         self.caseModelVerified=YES;self.pending=nil;self.unconfirmedBytes=self.unconfirmedBytes>=10?self.unconfirmedBytes-10:0;
         self.caseRouteDrained=self.caseVersionReplies==self.caseVersionFrames;
@@ -736,6 +792,7 @@ static void stopSensorsThenRelease(NSOutputStream *output,CaseSnapshot *transfer
     if(accelAttempted || gyroAttempted) {
         *accelStopped=sendPacket(output,sensorSetting(11,0),"known accelSTOP");
         *gyroStopped=sendPacket(output,sensorSetting(12,0),"known gyroSTOP");
+        if(standardLayoutSeen) sendPacket(output,sensorSetting(10,0),"standard accel (10) STOP");
     }
     [transfer beginCleanup:NSProcessInfo.processInfo.systemUptime];
 }
@@ -786,6 +843,7 @@ static int runPointerSession(CBL2CAPChannel *channel, NSURL *directory) {
     if(setup) setup=sendPacket(output,packet(notifications,sizeof(notifications)),"known notifications");
     if(setup) receiveUntilAnswered(reader,input,.5,7,2);
     step("session setup answered");
+    double sensorsStartedAt=0;BOOL standardStartSent=NO;
     BOOL sensorsStarted=NO,accelStarted=NO,gyroStarted=NO,accelAttempted=NO,gyroAttempted=NO,queryPending=NO,stopped=NO,discoverySent=NO,baselineVerified=NO,motionInputVerified=NO;NSUInteger processed=0,responses=0,queries=0,rootStartupQueries=0,rootUnanswered=0;
     CaseSnapshot *transfer=CaseSnapshot.new;transfer.output=output;transfer.targetBound=YES;double nextQuery=0,lastRootQueryAt=0;
     int exitCode=HelperExitOK;NSString *reason=@"deadline";
@@ -797,7 +855,7 @@ static int runPointerSession(CBL2CAPChannel *channel, NSURL *directory) {
     else {
         accelAttempted=YES;accelStarted=sendPacket(output,sensorSetting(11,5000),"known accel");pump(.2);
         gyroAttempted=YES;gyroStarted=sendPacket(output,sensorSetting(12,5000),"known gyro");
-        sensorsStarted=accelStarted && gyroStarted;
+        sensorsStarted=accelStarted && gyroStarted;sensorsStartedAt=NSProcessInfo.processInfo.systemUptime;
         if(!sensorsStarted) {exitCode=HelperExitWriteFailed;reason=@"sensor start write failed";}
     }
     if(exitCode) printf("Session setup ended: %s\n",reason.UTF8String);
@@ -836,6 +894,11 @@ static int runPointerSession(CBL2CAPChannel *channel, NSURL *directory) {
         }
         [reader.uarpMessages removeAllObjects];processed=0;
         now=NSProcessInfo.processInfo.systemUptime;
+        // Standard AirPods keep their accelerometer on service 10. AirPods Pro answer on 12 well within a second,
+        // so service 10 is only asked for when no Pro gyroscope has shown up by then.
+        if(!standardStartSent && reader.sensorLayout!=1 && now-sensorsStartedAt>=1.5) {
+            standardStartSent=YES;sendPacket(output,sensorSetting(10,5000),"standard accel (10)");
+        }
         if(motionInputVerified) {
             BOOL fresh=YES;
             for(NSString *service in @[@"11",@"12"]) {
@@ -1068,7 +1131,7 @@ static void hardeningChecks(void) {
 
     // Firmware ModelName matching: tolerant, but still tells the earbud from the case.
     check(earbudModelMatches(@"AirPods Pro") && earbudModelMatches(@" airpods pro\n") && earbudModelMatches(@"AirPods Pro 3") && earbudModelMatches(@"AIRPODS PRO\0"),@"earbud ModelName match ignores case, padding and a model suffix");
-    check(!earbudModelMatches(@"AirPods Charging Case") && !earbudModelMatches(@"AirPods") && !earbudModelMatches(@"Invalid model response") && !earbudModelMatches(nil),@"earbud match rejects the case, other models and missing names");
+    check(!earbudModelMatches(@"AirPods Charging Case") && earbudModelMatches(@"AirPods") && earbudModelMatches(@"AirPods 4") && !earbudModelMatches(@"Invalid model response") && !earbudModelMatches(nil),@"earbud match accepts standard AirPods but rejects the case, other models and missing names");
     check(chargingCaseModelMatches(@"AirPods Charging Case") && chargingCaseModelMatches(@"airpods charging case ") && chargingCaseModelMatches(@"AirPods Pro Charging Case"),@"case ModelName match ignores case and padding");
     check(!chargingCaseModelMatches(@"AirPods Pro") && !chargingCaseModelMatches(@"Charging Case") && !chargingCaseModelMatches(nil),@"case match rejects the earbud name and non-AirPods names");
     CaseSnapshot *root=CaseSnapshot.new;root.targetBound=YES;root.rootModelSent=YES;
@@ -1206,6 +1269,7 @@ static void hardeningChecks(void) {
     check(!writeFailureMeansLinkEnded(0,HelperExitWriteFailed,NO) && !writeFailureMeansLinkEnded(HelperExitLeaseExpired,HelperExitWriteFailed,YES) && !writeFailureMeansLinkEnded(0,HelperExitReplyTimeout,YES),@"other failures and write failures on a live channel keep their codes");
 }
 static int offlineSelfTest(void) {
+    defaultSensorLayout=1;
     sessionChecks();
     hardeningChecks();
     ConsoleReader *sensorReader=ConsoleReader.new;sensorReader.motionStream=tmpfile();check(sensorReader.motionStream!=NULL,@"offline sensor stream opened");testSensorWire(sensorReader,100);

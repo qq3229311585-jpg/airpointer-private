@@ -29,6 +29,8 @@ final class CursorSize {
         if let current=size(),let next=Self.restored(Float(saved),current:current){set(next)}
     }
     private func grow() {
+        // 普通款用户觉得放大后的光标太大，不放大。
+        guard !ClosedCaseTapDetector.standardProfile else{return}
         guard UserDefaults.standard.object(forKey:Self.savedKey)==nil,let current=size(),let next=Self.grown(from:current) else{return}
         UserDefaults.standard.set(Double(current),forKey:Self.savedKey)
         set(next)

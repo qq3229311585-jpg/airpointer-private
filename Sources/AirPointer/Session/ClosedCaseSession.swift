@@ -4,9 +4,122 @@ import JavaScriptCore
 import CryptoKit
 import AVFoundation
 
+// 普通款的指针加速：照搬 macOS 触控板的参数化加速曲线（IOHIDFamily IOHIDParametricAcceleration，
+// 参数取自本机 HIDAccelCurves 中“跟踪速度”第 3 档 32768：比第 4 档平缓，快甩时慢约 15%，快慢过渡更顺）。三段：多项式 → 切线 → 平方根。
+// 输入速度按“盒子转 8° ≈ 手指滑 1 英寸”换算；velocity 是指向值速度（校准范围 1 ≈ 40°，每秒）。
+// 速度 2 时，中速 40°/s 的手感与原来“指哪打哪 × 2”相当；慢转对准时细约 4 倍，快甩时更远。45056 这档没有四次项。
+// 普通款的光标输出：独立高优先级线程上 240 Hz 指数追随目标点（时间常数 8 ms），不受主线程上姿态计算卡顿影响。
+// 只在离上次发出的位置超过 0.5 px 时才发事件，慢速微调也连续；发现光标被触控板等别的设备挪动，就以新位置为准。
+final class ClosedCaseCursorRenderer {
+    private let queue=DispatchQueue(label:"airpointer.cursor",qos:.userInteractive)
+    private let lock=NSLock()
+    private var timer:DispatchSourceTimer?
+    // 受锁保护：主线程写入
+    private var target:CGPoint?,bounds:CGRect?,fresh=0.0,snapTo:CGPoint?
+    // 缓冲播放：蓝牙会把数据攒成一批批送来（到达间隔常有 20~40 ms），直接用会一顿一顿。
+    // 这里按耳机自己的时间戳把目标点排好，固定延后 20 ms 匀速“播放”。用户录制数据模拟：帧间步长波动 6.2 → 约 3.5 px。
+    private var timeline:[(stamp:Double,point:CGPoint)]=[],clockOffset:Double?,offsetUpdated=0.0
+    private static let playoutDelay=0.02
+    // 只在 queue 上用
+    private var shown:CGPoint?,lastPosted:CGPoint?,last=0.0
+    var onExternalMove:((CGPoint)->Void)?
+    func start(){
+        guard timer==nil else{return}
+        let t=DispatchSource.makeTimerSource(queue:queue)
+        t.schedule(deadline:.now(),repeating:.nanoseconds(4_166_667),leeway:.microseconds(500))
+        t.setEventHandler{[weak self] in self?.frame()}
+        timer=t;t.resume()
+    }
+    func stop(){
+        timer?.cancel();timer=nil
+        lock.lock();target=nil;snapTo=nil;timeline.removeAll();clockOffset=nil;lock.unlock()
+        queue.async{[weak self] in self?.shown=nil;self?.lastPosted=nil}
+    }
+    func update(target:CGPoint,bounds:CGRect,stamp:Double){
+        let now=ProcessInfo.processInfo.systemUptime
+        lock.lock()
+        // 耳机时钟 → 本机时钟：取最快到达的那批（偏移最小）；允许每秒上浮 1 ms，跟上两边时钟的漂移。
+        let offset=now-stamp
+        if let clockOffset{self.clockOffset=min(clockOffset+(now-offsetUpdated)*0.001,offset)}else{clockOffset=offset}
+        offsetUpdated=now
+        if let last=timeline.last,stamp<=last.stamp{timeline[timeline.count-1].point=target}else{timeline.append((stamp,target))}
+        if let last=timeline.last{timeline.removeAll{last.stamp-$0.stamp>0.5}}
+        self.target=target;self.bounds=bounds;fresh=now
+        lock.unlock()
+    }
+    // 当前该显示的目标：在时间线上按“现在 - 时钟偏移 - 20 ms”插值；数据还没到就停在最后一个点（不预测，不会冲过头）。
+    private func played(at now:Double)->CGPoint?{
+        guard let clockOffset,let first=timeline.first else{return target}
+        let ts=now-clockOffset-Self.playoutDelay
+        if ts<=first.stamp{return first.point}
+        for i in 1..<max(1,timeline.count) where timeline[i].stamp>=ts{
+            let a=timeline[i-1],b=timeline[i],f=(ts-a.stamp)/max(1e-6,b.stamp-a.stamp)
+            return CGPoint(x:a.point.x+(b.point.x-a.point.x)*f,y:a.point.y+(b.point.y-a.point.y)*f)
+        }
+        return timeline.last?.point
+    }
+    // 点击已经发在这个点上：显示位置直接对齐，不再滑行。
+    func snap(_ point:CGPoint){lock.lock();snapTo=point;target=point;timeline.removeAll();lock.unlock()}
+    private func frame(){
+        let now=ProcessInfo.processInfo.systemUptime,dt=min(0.05,max(0,now-last));last=now
+        lock.lock();let played=played(at:now),bounds=self.bounds,fresh=self.fresh,snap=snapTo;snapTo=nil;lock.unlock()
+        guard var target=played,let bounds,now-fresh<0.25 else{return}
+        if let snap{shown=snap;lastPosted=screenPoint(snap,bounds:bounds);target=snap}
+        if let posted=lastPosted,let actual=CGEvent(source:nil)?.location,hypot(actual.x-posted.x,actual.y-posted.y)>3{
+            let n=CGPoint(x:min(1,max(0,(actual.x-bounds.minX-1)/max(1,bounds.width-2))),y:min(1,max(0,(actual.y-bounds.minY-1)/max(1,bounds.height-2))))
+            shown=n;lastPosted=actual
+            lock.lock();self.target=n;timeline.removeAll();lock.unlock()
+            let callback=onExternalMove
+            DispatchQueue.main.async{callback?(n)}
+            return
+        }
+        guard let current=shown else{shown=target;post(target,bounds);return}
+        let k=1-exp(-dt/0.008)  // 8 ms 追随
+        let next=CGPoint(x:current.x+(target.x-current.x)*k,y:current.y+(target.y-current.y)*k)
+        shown=next
+        let b=screenPoint(next,bounds:bounds)
+        if lastPosted.map({hypot($0.x-b.x,$0.y-b.y)>=0.5}) ?? true{post(next,bounds)}
+    }
+    private func post(_ point:CGPoint,_ bounds:CGRect){
+        let p=screenPoint(point,bounds:bounds);lastPosted=p
+        CGEvent(mouseEventSource:nil,mouseType:.mouseMoved,mouseCursorPosition:p,mouseButton:.left)?.post(tap:.cghidEventTap)
+    }
+}
+
+struct ClosedCaseAppleCurve {
+    static let gainLinear=64225/65536.0,gainParabolic=43254/65536.0,gainCubic=6554/65536.0
+    static let tangentLinear=471859/65536.0,tangentRoot=1245184/65536.0
+    static let y0=gainLinear*tangentLinear+pow(gainParabolic*tangentLinear,2)+pow(gainCubic*tangentLinear,3)
+    static let m0=gainLinear+2*tangentLinear*pow(gainParabolic,2)+3*pow(tangentLinear,2)*pow(gainCubic,3)
+    static let b0=y0-m0*tangentLinear
+    static let y1=m0*tangentRoot+b0,m1=2*y1*m0,b1=y1*y1-m1*tangentRoot
+    // 输入英寸/秒，输出“加速后的速度”。
+    static func accelerated(_ v:Double)->Double{
+        if v<=tangentLinear{return gainLinear*v+pow(gainParabolic*v,2)+pow(gainCubic*v,3)}
+        if v<=tangentRoot{return m0*v+b0}
+        return (m1*v+b1).squareRoot()
+    }
+}
+func closedCasePointerGain(velocity v:Double,speed:Double)->Double{
+    func smoothstep(_ a:Double,_ b:Double,_ x:Double)->Double{let t=min(1,max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+    guard v>1e-6 else{return 0}
+    let inches=v*40/8
+    // 只滤掉陀螺仪噪声量级（约 0.2°/s 到 0.8°/s）的微动，其余交给苹果曲线本身的低速平缓段。
+    // 速度已做过约 60 ms 的低通；0.6°/s 以下视为手抖，2.4°/s 以上完全放开。
+    return speed*0.0564*ClosedCaseAppleCurve.accelerated(inches)/v*smoothstep(0.015,0.06,v)
+}
+
 struct ClosedCasePointerFilter{
     private var previous:CGPoint?,filtered:CGPoint?,time:Double?
     private var velocity=CGPoint.zero
+    // 1€ 滤波参数：最小截止频率、速度斜率、上限、导数截止频率。默认是原作者的指哪打哪参数。
+    private var minCutoff=3.5,beta=8.0,maxCutoff=25.0,derivativeCutoff=3.0
+    init(){}
+    init(minCutoff:Double,beta:Double,maxCutoff:Double,derivativeCutoff:Double){
+        self.minCutoff=minCutoff;self.beta=beta;self.maxCutoff=maxCutoff;self.derivativeCutoff=derivativeCutoff
+    }
+    // 普通款相对模式：静止时截止 2 Hz，速度估计 3 Hz（太低会让起步拖后，用户录制数据模拟：起步跟随 65% → 89%）。
+    static var relative:ClosedCasePointerFilter{ClosedCasePointerFilter(minCutoff:2.0,beta:20,maxCutoff:25,derivativeCutoff:3.0)}
     mutating func feed(_ point:CGPoint,at stamp:Double)->CGPoint{
         guard point.x.isFinite,point.y.isFinite,stamp.isFinite else{return filtered ?? CGPoint(x:0.5,y:0.5)}
         guard let previous,let filtered,let time else{
@@ -14,12 +127,12 @@ struct ClosedCasePointerFilter{
         }
         let dt=stamp-time
         guard dt>0 else{return filtered}
-        if dt>0.25{self=ClosedCasePointerFilter();return feed(point,at:stamp)}
+        if dt>0.25{self=ClosedCasePointerFilter(minCutoff:minCutoff,beta:beta,maxCutoff:maxCutoff,derivativeCutoff:derivativeCutoff);return feed(point,at:stamp)}
         func alpha(_ cutoff:Double)->Double{dt/(dt+1/(2 * .pi * cutoff))}
-        let derivativeAlpha=alpha(3)
+        let derivativeAlpha=alpha(derivativeCutoff)
         velocity.x+=derivativeAlpha*((point.x-previous.x)/dt-velocity.x)
         velocity.y+=derivativeAlpha*((point.y-previous.y)/dt-velocity.y)
-        let cutoff=min(25,3.5+8*hypot(velocity.x,velocity.y)),a=alpha(cutoff)
+        let cutoff=min(maxCutoff,minCutoff+beta*hypot(velocity.x,velocity.y)),a=alpha(cutoff)
         let next=CGPoint(x:filtered.x+a*(point.x-filtered.x),y:filtered.y+a*(point.y-filtered.y))
         self.previous=point;self.filtered=next;self.time=stamp;return next
     }
@@ -30,7 +143,7 @@ func readClosedCaseMotionPipe(_ stream:FileHandle) throws ->Data?{
     let count=Darwin.read(stream.fileDescriptor,&bytes,bytes.count)
     if count<0{
         if errno==EAGAIN || errno==EWOULDBLOCK || errno==EINTR{return nil}
-        throw LessonError.message("Motion connection ended.")
+        throw LessonError.message("运动数据连接已结束。")
     }
     return count>0 ? Data(bytes.prefix(count)):nil
 }
@@ -141,6 +254,50 @@ func makeClosedCaseMotionContext(onError:((String)->Void)?=nil) throws -> JSCont
     return context
 }
 
+// 棘轮式上下挥滚动（2026-12-04，算法来自 Opus 对拧盒子数据的分析，改用在上下方向）。
+// 只有快速挥动才出像素（速度门控），慢动作（换姿势、收回手）结构上不会滚；无基准、无积分。
+// 去程/回程状态机：与当前方向同向的笔是去程（滚）；紧跟去程的反向笔是回程（不滚），除非明显比去程还快；
+// 连续第二笔反向且够快才判为真的反向。停 3 秒忘记方向。输入 step 为本帧上下转动（°，正=往下），输出像素（正=往下看）。
+struct ClosedCaseRatchetScroll {
+    // 12-04 用户要求“只有明显上移/下移才翻”：门控 150→300°/s、一笔挥过 12° 才开始出像素；像素倍数相应提高，明显的一下滚动量与之前相近。
+    static var pixelsPerDegree=22.0
+    let minimumOutputAngle=12.0
+    let gateFrom=150.0,gateTo=300.0,strokeSpeed=50.0,minimumAngle=6.0,forget=3.0
+    // 回程升级为反向的门槛比“连挥两下反向”高：12-04 回放里误触都是去程偏弱时、紧跟的快回程被当成反向。
+    let reverseSpeed=200.0,returnReverseSpeed=300.0,reverseAfterReturn=1.5,reverseAfterGo=1.3,directionSpeed=180.0
+    enum Role{case go,back,candidate}
+    // goPeak 取最近 3 笔去程峰速的最大值，一笔偏弱的去程不会让紧跟的回程轻易超过它。
+    var rate=0.0,direction=0,previousRole:Role?=nil,previousPeak=0.0,goPeak=0.0,goPeaks:[Double]=[]
+    var current=0,angle=0.0,peak=0.0,role=Role.go,quiet=0.0
+    mutating func feed(step:Double,dt:Double,frozen:Bool)->Double{
+        guard dt>0,step.isFinite else{return 0}
+        rate+=(1-exp(-dt/0.03))*(step/dt-rate)
+        let sign=abs(rate)>strokeSpeed ? (rate>0 ? 1:-1):0
+        quiet=sign==0 ? quiet+dt:0
+        if quiet>forget{direction=0;previousRole=nil;goPeaks=[];goPeak=0}
+        if sign != current{
+            if current != 0,abs(angle)>=minimumAngle{
+                previousRole=role == .candidate ? .back:role;previousPeak=peak
+                if role == .go{goPeaks.append(peak);if goPeaks.count>3{goPeaks.removeFirst()};goPeak=goPeaks.max() ?? peak}
+            }
+            current=sign;angle=0;peak=0
+            if sign != 0{
+                if direction==0 || sign==direction{role = .go}
+                else if previousRole == .back{role = .candidate}
+                else{role = .back}
+            }
+        }
+        guard current != 0 else{return 0}
+        angle+=step;peak=max(peak,abs(rate))
+        if role == .candidate,abs(rate)>=max(reverseSpeed,reverseAfterReturn*previousPeak){role = .go}
+        if role == .back,abs(rate)>=max(returnReverseSpeed,reverseAfterGo*goPeak){role = .go}
+        guard role == .go else{return 0}
+        if abs(angle)>=minimumAngle,peak>=directionSpeed{direction=current}
+        if frozen || step*Double(current)<=0 || abs(angle)<minimumOutputAngle{return 0}
+        return Self.pixelsPerDegree*step*min(1,max(0,(abs(rate)-gateFrom)/(gateTo-gateFrom)))
+    }
+}
+
 final class ClosedCaseMotion {
     let context:JSContext
     static func make(onError:((String)->Void)?=nil) throws -> ClosedCaseMotion {
@@ -189,11 +346,14 @@ final class ClosedCaseMotion {
     }
     func feed(_ rows:[[Double]])->[String:Any]?{
         context.setObject(rows,forKeyedSubscript:"rawRows" as NSString)
+        context.setObject(ClosedCaseTapDetector.standardProfile,forKeyedSubscript:"noisyGyro" as NSString)
+        // 普通款：用户实测的自然拧转轴（耳机坐标系，2026-12-03 顺/逆时针各拧 10 次，转动 95% 以上集中在这根轴）。
+        if ClosedCaseTapDetector.standardProfile{context.setObject([-0.26,-0.135,0.955],forKeyedSubscript:"twistAxis" as NSString)}
         return run("""
         for(const row of rawRows)rawFusion.feed(row);
         ({ready:rawFusion.ready,generation:rawFusion.generation,measured:rawFusion.measured,
           gyro:rawFusion.last[12] || {},accel:rawFusion.last[11] || {},g:rawFusion.accel&&rawFusion.accel.vector,
-          point:rawGrip.point(rawFusion.q),q:rawFusion.q,edges:rawGrip.edges!==null})
+          point:rawGrip.point(rawFusion.q),free:rawGrip.free(rawFusion.q),twist:rawGrip.twist(rawFusion.q),steps:rawGrip.steps(rawFusion.q),upDegrees:rawGrip.up?norm(rawGrip.up)*360/Math.PI:null,pitchSign:rawGrip.pitchSign(rawFusion.accel&&rawFusion.accel.vector),q:rawFusion.q,edges:rawGrip.edges!==null})
         """)?.toDictionary() as? [String:Any]
     }
 }
@@ -492,7 +652,7 @@ final class ClosedCaseSession: NSObject {
     }
     // How far the first measure of the sensor has got: it fills while the case stays still and empties if it moves.
     var holdProgress:Double{stage == .holding ? motion?.settling?["progress"] as? Double ?? 0:0}
-    var endReason:String?{stage == .off && !userEnded && endMessage != "Paused" ? endMessage:nil}
+    var endReason:String?{stage == .off && !userEnded && endMessage != "已暂停" ? endMessage:nil}
     var homePhase:HomeControlPhase{
         switch stage {
         case .off:return .needsInputs
@@ -514,11 +674,24 @@ final class ClosedCaseSession: NSObject {
     private var helper:Process?, bootstrap:Process?, log:FileHandle?, stream:FileHandle?
     private var capture:URL?, pending=Data(), timer:Timer?, motion:ClosedCaseMotion?
     private var connected=false, confirmed=false, ready=false, stopping=false, held=false
-    private var enabled=false{didSet{if enabled != oldValue{CursorSize.shared.pointingChanged(enabled)}}}
+    private var enabled=false{didSet{if enabled != oldValue{CursorSize.shared.pointingChanged(enabled);updateRenderLoop()}}}
     private var generation=0, lastStatus=0.0, lastHost=0.0, pressedAt=0.0, loggedReady=false
     private var smooth=CGPoint(x:0.5,y:0.5), feedError:String?
     private var pointerFilter=ClosedCasePointerFilter()
     private var readStats=(count:0,total:0.0,longest:0.0,since:0.0)
+    // 普通款的相对移动（指针加速）状态：上一帧经过滤波的指向值。
+    private var relativeFilter=ClosedCasePointerFilter.relative,relativePrevious:(t:Double,p:CGPoint)?,relativeAim=CGPoint(x:0.5,y:0.5)
+    // 普通款：光标由独立的 240 Hz 循环匀速追向 smooth，不再跟着数据批次一跳一跳。
+    private let renderer=ClosedCaseCursorRenderer()
+    private var relativeSpeedState=0.0,relativeGainState=0.0
+    // 拧盒子滚动：twistBase 是“没拧”时的角度，会在死区内慢慢跟随握姿；scrollCarry 累积不足 1 像素的滚动量。
+    private var twistBase:Double?,twistScrolling=false,scrollCarry=0.0
+    private var twistPrevious:Double?,twistRateState=0.0,pointRateState=0.0,twistDirection=0,twistLock=0,twistSettledSince:Double?
+    private var twistLastFlick = -Double.infinity,pendingScroll=0.0
+    // 滚动模式：连敲三下进入，光标钉在 scrollAnchor，拧盒子按角度连续滚动；再敲一下退出（不点击）。
+    private var scrollMode=false,scrollAnchor=CGPoint(x:0.5,y:0.5),scrollEntryTwist:Double?,tapTimes:[Double]=[],scrollTwistTotal=0.0,scrollLastDirection=0.0,scrollQuietFor=0.0,lastBackTap:Double?
+    var scrollPerFlick=350.0
+    var scrollSign = -1.0  // 12-04 用户试过：+1 方向反了
     private var tapDetector=ClosedCaseTapDetector(),recentPoints:[(t:Double,point:CGPoint)]=[],tapHold:CGPoint?
     private var lastClick:(uptime:Double,position:CGPoint,count:Int64)?
     private var closedAt=0.0,startedAt=0.0,helperStartedAt=0.0,stoppedAt=0.0,busyRetries=0
@@ -528,11 +701,14 @@ final class ClosedCaseSession: NSObject {
     private var cachedCalibration:[String:Any]?,cachedGrip:[String:Any]?,targetHash:String?
     private var silentOutput:PointerSilentOutput?
     private var motionRecord:FileHandle?
+    // 动作录制窗口用：原始运动数据到达时回调，当前会话文件夹（取日志）。
+    static var rowSink:((Data)->Void)?
+    static var currentFolder:URL?
     private var lastLease=0.0
-    private var endMessage="Paused"
+    private var endMessage="已暂停"
     static let pointerSessions=airPointerDataFolder.appendingPathComponent("PointerSessions",isDirectory:true)
     static let keptSessions=10
-    private var userEnded=false,hasPointed=false,pauseReason="Paused"
+    private var userEnded=false,hasPointed=false,pauseReason="已暂停"
     private var preparing=false,preparation=0,signalled=false
     private var lidWatcher:ClosedCaseLidWatcher?,lidTimeout:Timer?
     private let bluetooth=ClosedCaseBluetoothAccess()
@@ -554,20 +730,20 @@ final class ClosedCaseSession: NSObject {
     private func setAim(_ point:CGPoint){aimPoint=point}
     func confirmLidClosed(){guard helper?.isRunning == true,!confirmed,ready else{return};confirmClosed()}
     func applyCalibration(center:Pose,right:Pose,up:Pose) throws {
-        guard confirmed,held,let motion else{throw LessonError.message("The case lost its connection. Connect again, then open the lid.")}
+        guard confirmed,held,let motion else{throw LessonError.message("充电盒断开了。请重新连接，然后打开盖子。")}
         let resume=resumeAfterDrop;pause()
         if let error=motion.applyOverlayPoses(center:center,right:right,up:up){
             feedError=nil;motion.resetGrip()
-            throw LessonError.message(error.isEmpty ? "Calibration didn’t take. Point at the center to try again.":error)
+            throw LessonError.message(error.isEmpty ? "校准没成功。指向中央再试一次。":error)
         }
         finishCalibration(resume:resume);saveCalibration();saveGrip()
     }
     func applyCenter(_ center:Pose) throws -> Bool {
-        guard confirmed,held,let motion else{throw LessonError.message("The case lost its connection. Connect again, then open the lid.")}
+        guard confirmed,held,let motion else{throw LessonError.message("充电盒断开了。请重新连接，然后打开盖子。")}
         let resume=resumeAfterDrop;pause()
         guard let kept=motion.recenter(to:[center.w,center.x,center.y,center.z]) else{
             feedError=nil;motion.resetGrip(keepingEdges:true)
-            throw LessonError.message("Calibration didn’t take. Point at the center to try again.")
+            throw LessonError.message("校准没成功。指向中央再试一次。")
         }
         resumeAfterDrop=resume
         guard kept else{return false}
@@ -575,7 +751,7 @@ final class ClosedCaseSession: NSObject {
         return true
     }
     private func finishCalibration(resume:Bool){
-        calibrated=true;hasPointed=false;smooth=CGPoint(x:0.5,y:0.5);pointerFilter=ClosedCasePointerFilter();setAim(smooth)
+        calibrated=true;hasPointed=false;smooth=CGPoint(x:0.5,y:0.5);pointerFilter=ClosedCasePointerFilter();relativeFilter=ClosedCasePointerFilter.relative;relativePrevious=nil;twistBase=nil;twistPrevious=nil;twistScrolling=false;twistLock=0;twistSettledSince=nil;twistRateState=0;pendingScroll=0;scrollMode=false;scrollEntryTwist=nil;tapTimes=[];setAim(smooth)
         step("pointing")
         readStatus()
         if resume || pointsWhenReady{resumeAfterDrop=false;toggleCursor()}
@@ -591,7 +767,7 @@ final class ClosedCaseSession: NSObject {
     func resumeCursor(){toggleCursor()}
     func recenter(){if calibrated && inputReady{let resume=enabled;setPose();if resume{toggleCursor()}}else{changed()}}
     func recalibrate(){pause();hasPointed=false;calibrated=false;motion?.resetGrip();changed()}
-    func pause(_ reason:String="Paused"){pauseReason=reason;enabled=false;resumeAfterDrop=false;changed()}
+    func pause(_ reason:String="已暂停"){pauseReason=reason;enabled=false;resumeAfterDrop=false;changed()}
     func disconnect(then done:(()->Void)?=nil){
         if let done{if isActive{afterEnd.append(done)}else{done();return}}
         userEnded=true;stop()
@@ -609,7 +785,7 @@ final class ClosedCaseSession: NSObject {
         }
         if let savedGrip=cachedGrip{motion?.loadGrip(savedGrip)}
         calibrated=false;generation=0;lastHost=0;pending=Data();smooth=CGPoint(x:0.5,y:0.5)
-        pointerFilter=ClosedCasePointerFilter()
+        pointerFilter=ClosedCasePointerFilter();relativeFilter=ClosedCasePointerFilter.relative;relativePrevious=nil;twistBase=nil;twistPrevious=nil;twistScrolling=false;twistLock=0;twistSettledSince=nil;twistRateState=0;pendingScroll=0;scrollMode=false;scrollEntryTwist=nil;tapTimes=[]
         setAim(smooth);feedError=nil;savedMeasure=0
     }
     private func saveCalibration(){
@@ -633,12 +809,12 @@ final class ClosedCaseSession: NSObject {
             turned=false;uprightSince=nil;settle=nil
             closedGravity=motion?.accelVector
             heldGravity=motion?.gripGravity
-            pointerFilter=ClosedCasePointerFilter()
+            pointerFilter=ClosedCasePointerFilter();relativeFilter=ClosedCasePointerFilter.relative;relativePrevious=nil;twistBase=nil;twistPrevious=nil;twistScrolling=false;twistLock=0;twistSettledSince=nil;twistRateState=0;pendingScroll=0;scrollMode=false;scrollEntryTwist=nil;tapTimes=[]
         }catch{fail(error.localizedDescription)}
     }
     private func start(){
         guard !preparing else{return}
-        preparing=true;preparation+=1;userEnded=false;lostContact=false;feedError=nil;endMessage="Paused";pressedAt=ProcessInfo.processInfo.systemUptime;loggedReady=false;busyRetries=0
+        preparing=true;preparation+=1;userEnded=false;lostContact=false;feedError=nil;endMessage="已暂停";pressedAt=ProcessInfo.processInfo.systemUptime;loggedReady=false;busyRetries=0
         if clickSound{_=TapClickSound.shared}
         AudioOutputGuard.shared.sessionStarted(target:ClosedCaseAirPods.saved)
         changed()
@@ -653,8 +829,9 @@ final class ClosedCaseSession: NSObject {
                 guard let self,self.preparing,self.preparation==token else{return}
                 let choice=ClosedCaseAirPods.choose(survey,saved:ClosedCaseAirPods.saved)
                 guard case .chosen(let pair)=choice else{self.finished(choice.failure ?? "");return}
-                do{try ClosedCaseAirPods.save(pair)}catch{self.finished("AirPointer couldn’t save which AirPods to use. Connect again.");return}
+                do{try ClosedCaseAirPods.save(pair)}catch{self.finished("AirPointer 没能保存要用哪副 AirPods，请重新连接。");return}
                 AudioOutputGuard.shared.sessionStarted(target:pair.address)
+                ClosedCaseTapDetector.standardProfile = ![0x200E,0x2014,0x2024,0x2027].contains(pair.productID)
                 loadClosedCaseCalibration(from:self.calibrationURL,grip:self.gripURL,target:self.target){[weak self] hash,saved,grip in
                     guard let self,self.preparing,self.preparation==token else{return}
                     self.targetHash=hash;self.cachedCalibration=saved;self.cachedGrip=grip
@@ -671,14 +848,14 @@ final class ClosedCaseSession: NSObject {
         lidWatcher=watcher;watcher.start()
         lidTimeout=Timer.scheduledTimer(withTimeInterval:120,repeats:false){[weak self] _ in
             guard let self,self.preparing,self.preparation==token else{return}
-            self.endLidWait();self.finished("AirPointer stopped waiting for the lid. Connect again when you’re ready.")
+            self.endLidWait();self.finished("AirPointer 不再等待开盖了。准备好后再连接。")
         }
         changed()
     }
     private func endLidWait(){lidTimeout?.invalidate();lidTimeout=nil;lidWatcher?.stop();lidWatcher=nil}
     private func launch(){
         guard let restore=Bundle.main.url(forResource:"ClosedCaseRestore",withExtension:"bin") else{
-            finished("AirPods connection setup is missing from this build.");return
+            finished("这个版本缺少 AirPods 连接组件。");return
         }
         do{
             try resetFusion();confirmed=false;connected=false;ready=false;stopping=false;closedAt=0;stoppedAt=0;userEnded=false;hasPointed=false;pause()
@@ -690,18 +867,19 @@ final class ClosedCaseSession: NSObject {
             let folder=root.appendingPathComponent(UUID().uuidString,isDirectory:true)
             try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
             capture=folder.appendingPathComponent("recording",isDirectory:true)
-            lastLease=0;endMessage="Paused";try renewSessionLease()
+            lastLease=0;endMessage="已暂停";try renewSessionLease()
             if let address=try? String(contentsOf:target,encoding:.utf8){
                 silentOutput=PointerSilentOutput(targetAddress:address)
             }
             log=try closedCaseAppendingHandle(folder.appendingPathComponent("native.log"))
+            ClosedCaseSession.currentFolder=folder
             motionRecord=UserDefaults.standard.bool(forKey:"recordMotion") ? try? closedCaseAppendingHandle(folder.appendingPathComponent("motion-rows.csv")):nil
             step("connect pressed",at:pressedAt);step("restore started")
             let process=Process();bootstrap=process;process.executableURL=restore;process.arguments=[target.path]
             process.standardOutput=log;process.standardError=log
             process.terminationHandler={ [weak self] process in DispatchQueue.main.async{
                 guard let self,self.bootstrap === process else{return};self.bootstrap=nil
-                if self.stopping{self.finished(self.feedError ?? "Stopped. Reopen the lid.");return}
+                if self.stopping{self.finished(self.feedError ?? "已停止。请重新打开盖子。");return}
                 if process.terminationStatus==0{self.launchHelper()}else{self.finished(ClosedCaseAirPods.restoreFailure(process.terminationStatus))}
             }}
             try process.run()
@@ -718,7 +896,7 @@ final class ClosedCaseSession: NSObject {
         var errorPipe:Pipe?
         let motionPipe=Pipe();stream=motionPipe.fileHandleForReading
         let flags=fcntl(motionPipe.fileHandleForReading.fileDescriptor,F_GETFL)
-        guard flags>=0,fcntl(motionPipe.fileHandleForReading.fileDescriptor,F_SETFL,flags|O_NONBLOCK)==0 else{finished("Couldn’t open the motion connection.");return}
+        guard flags>=0,fcntl(motionPipe.fileHandleForReading.fileDescriptor,F_SETFL,flags|O_NONBLOCK)==0 else{finished("没能打开运动数据连接。");return}
         process.standardOutput=motionPipe
         if let helperLog=try? ClosedCaseHelperLog(folder:capture.deletingLastPathComponent()){
             let errors=Pipe();errorPipe=errors;helperLog.attach(errors);process.standardError=errors
@@ -736,7 +914,7 @@ final class ClosedCaseSession: NSObject {
             }
             self.lostContact = !self.userEnded && self.hasPointed && ClosedCaseAirPods.lostContact(status)
             self.finished(ClosedCaseAirPods.helperFailure(status,stopping:self.stopping) ?? self.feedError ??
-                (self.stopping ? "Paused":"AirPods disconnected. Connect again, then open the lid."))
+                (self.stopping ? "已暂停":"AirPods 已断开。请重新连接，然后打开盖子。"))
         }}
         do{
             helperStartedAt=ProcessInfo.processInfo.systemUptime
@@ -752,16 +930,16 @@ final class ClosedCaseSession: NSObject {
     }
     private func tick(){
         let now=ProcessInfo.processInfo.systemUptime
-        if isActive && !stopping{do{try renewSessionLease()}catch{fail("Couldn’t keep the pointer connection active.");return}}
-        if bootstrap?.isRunning == true && now-startedAt>30{feedError="AirPods did not connect. Open the lid, wake one earbud, then reconnect.";stop();return}
+        if isActive && !stopping{do{try renewSessionLease()}catch{fail("没能保持指针连接。");return}}
+        if bootstrap?.isRunning == true && now-startedAt>30{feedError="AirPods 没有连上。打开盖子，唤醒一只耳机，再重新连接。";stop();return}
         if !stopping && helper?.isRunning == true && !confirmed && lastHost==0 && now-helperStartedAt>20{
-            fail("No fresh motion arrived. Open the lid, wake one earbud, then reconnect.");return
+            fail("没有收到新的运动数据。打开盖子，唤醒一只耳机，再重新连接。");return
         }
         if stopping && stoppedAt>0 && now-stoppedAt>3{if !signalled{signalled=true;helper?.terminate()};return}
         if now-lastStatus>0.2{lastStatus=now;readStatus()}
         if !stopping && helper?.isRunning == true{readMotion()}
         if enabled && closedCaseShouldPause(motionAge:now-lastHost){
-            pause("Lost the case’s motion. Pointing resumes when it’s back.");resumeAfterDrop=true
+            pause("暂时收不到盒子的运动数据，恢复后会继续指向。");resumeAfterDrop=true
         }
         if resumeAfterDrop && !enabled && calibrated && connected && now-lastHost<0.25{resumeAfterDrop=false;toggleCursor()}
         if feedError != nil  &&  !stopping{stop()}
@@ -794,7 +972,7 @@ final class ClosedCaseSession: NSObject {
         }
         if let error=cs["error"] as? String,!error.isEmpty,feedError==nil{
             try? log?.write(contentsOf:Data("helper error: \(error)\n".utf8))
-            feedError="The case stopped responding. Connect again, then open the lid."
+            feedError="充电盒不响应了。请重新连接，然后打开盖子。"
         }
         changed()
     }
@@ -804,13 +982,14 @@ final class ClosedCaseSession: NSObject {
         do{
             guard let stream,let fresh=try readClosedCaseMotionPipe(stream),!fresh.isEmpty else{return}
             try? motionRecord?.write(contentsOf:fresh)
-            pending.append(fresh);guard pending.count<=65536 else{throw LessonError.message("Motion input fell behind.")}
+            ClosedCaseSession.rowSink?(fresh)
+            pending.append(fresh);guard pending.count<=65536 else{throw LessonError.message("运动数据跟不上了。")}
             var rows=[[Double]]()
             while let end=pending.firstIndex(of:10){
                 let line=pending.prefix(upTo:end);pending.removeSubrange(...end)
-                guard let text=String(data:line,encoding:.utf8) else{throw LessonError.message("Invalid motion input.")}
+                guard let text=String(data:line,encoding:.utf8) else{throw LessonError.message("运动数据无效。")}
                 let values=text.split(separator:",").compactMap{Double($0)}
-                guard values.count==7,values.allSatisfy(\.isFinite) else{throw LessonError.message("Invalid motion input.")}
+                guard values.count==7,values.allSatisfy(\.isFinite) else{throw LessonError.message("运动数据无效。")}
                 rows.append(values)
             }
             guard !rows.isEmpty else{return}
@@ -828,11 +1007,28 @@ final class ClosedCaseSession: NSObject {
             for event in tapEvents{
                 switch event {
                 case .release:tapHold=nil
+                case .backTap(let at):
+                    // 敲两下背面（间隔 0.1~0.6 秒）进出滚动模式；正面单击、双击始终照常点击。
+                    guard enabled,ClosedCaseTapDetector.standardProfile,tapTest==nil else{break}
+                    try? log?.write(contentsOf:Data(String(format:"back tap at %.2f\n",at).utf8))
+                    if let last=lastBackTap,at-last>=0.1,at-last<=0.6{
+                        lastBackTap=nil
+                        if scrollMode{
+                            scrollMode=false;scrollEntryTwist=nil;pendingScroll=0;scrollCarry=0;tapHold=nil
+                            NSSound(named:"Tink")?.play()
+                            try? log?.write(contentsOf:Data("scroll mode: off\n".utf8))
+                        }else{
+                            scrollMode=true;scrollEntryTwist=nil;scrollTwistTotal=0;scrollRatchet=ClosedCaseRatchetScroll();pendingScroll=0;scrollCarry=0
+                            scrollAnchor=smooth;tapHold=nil;renderer.snap(scrollAnchor)
+                            NSSound(named:"Pop")?.play()
+                            try? log?.write(contentsOf:Data("scroll mode: on\n".utf8))
+                        }
+                    }else{lastBackTap=at}
                 case .tap(let since,let jolt,let repeated):
                     let at=recentPoints.last{$0.t<since}?.point ?? smooth;tapHold=at
                     if enabled{
                         let decided=ProcessInfo.processInfo.systemUptime
-                        if let tapTest{tapTest(.click)}else{postClick(at)}
+                        if let tapTest{tapTest(.click)}else{postClick(at);if ClosedCaseTapDetector.standardProfile{renderer.snap(at)}}
                         let clicked=ProcessInfo.processInfo.systemUptime
                         if clickSound{TapClickSound.shared.play()}
                         let sounded=ProcessInfo.processInfo.systemUptime
@@ -862,7 +1058,7 @@ final class ClosedCaseSession: NSObject {
                 motion.resetGrip(keepingEdges:true)
                 generation=nextGeneration;calibrated=false;pause();resumeAfterDrop=resume
                 smooth=CGPoint(x:0.5,y:0.5);setAim(smooth)
-                pointerFilter=ClosedCasePointerFilter();recentPoints=[];tapHold=nil;settle=nil
+                pointerFilter=ClosedCasePointerFilter();relativeFilter=ClosedCasePointerFilter.relative;relativePrevious=nil;twistBase=nil;twistPrevious=nil;twistScrolling=false;twistLock=0;twistSettledSince=nil;twistRateState=0;pendingScroll=0;scrollMode=false;scrollEntryTwist=nil;tapTimes=[];recentPoints=[];tapHold=nil;settle=nil
             }
             guard host>lastHost,abs(host-accelHost)<0.25 else{return}
             lastHost=host
@@ -878,6 +1074,58 @@ final class ClosedCaseSession: NSObject {
             }
             guard calibrated,let point=result["point"] as? [Double],point.count==2,point.allSatisfy(\.isFinite) else{return}
             let x=0.5+(point[0]-0.5)*speed,y=0.5+(point[1]-0.5)*speed
+            if ClosedCaseTapDetector.standardProfile,let steps=result["steps"] as? [Double],steps.count==3,steps.allSatisfy(\.isFinite){
+                // 指针加速：慢转精细、快甩到边；几乎不动时完全静止。光标位置就是 smooth 本身，别处把它重置到中央即可重新对齐。
+                // 指向用逐帧转动增量累加（与躺着、坐着、平放等姿势无关），不再和校准姿态比。
+                let t=stamp*1e-6
+                // 方向修正（2026-12-04 用户录制“右上左下各 10 次”，转手腕+平移共 57 笔拟合）：往右转时光标系统性地往右上偏约 30°、
+                // 往左则往左下偏，上下也略带倾斜。用 2×2 矩阵把实测方向掰回本意，平均偏角 18.7°→12.3°，增益基本不变。
+                // 这是相对当前握持校准测的；重新校准后若又觉得斜，需要重新录一组“右上左下”再拟合。
+                if abs(steps[0])<0.5,abs(steps[1])<0.5{
+                    relativeAim.x+=1.0*steps[0]-0.08*steps[1]
+                    relativeAim.y+=0.35*steps[0]+0.94*steps[1]
+                }
+                let aim=relativeFilter.feed(relativeAim,at:t)
+                defer{relativePrevious=(t,aim)}
+                if scrollMode{smooth=scrollAnchor}
+                if let tapHold,!scrollMode{smooth=tapHold}
+                else if let previous=relativePrevious,t>previous.t,t-previous.t<0.25{
+                    let dt=t-previous.t,dx=aim.x-previous.p.x,dy=aim.y-previous.p.y,v=hypot(dx,dy)/dt
+                    relativeSpeedState+=(v-relativeSpeedState)*(1-exp(-dt/0.03))
+                    if scrollMode{
+                        // 滚动模式：棘轮式上下挥。只有快速挥才滚，慢慢收回不滚（详见 ClosedCaseRatchetScroll）。敲击后的冻结期不滚。
+                        // 手心翻过来时上下方向跟着翻：新朝向持续 0.3 秒才切换，挥动途中的瞬时加速度不会把它带偏。
+                        if let sign=result["pitchSign"] as? Double,sign != 0,sign != scrollFlip{
+                            if let since=scrollFlipSince{if t-since>=0.3{scrollFlip=sign;scrollFlipSince=nil}}else{scrollFlipSince=t}
+                        }else{scrollFlipSince=nil}
+                        if let upDegrees=result["upDegrees"] as? Double,upDegrees.isFinite,upDegrees>0{
+                            scrollModeMove(scrollRatchet.feed(step:steps[1]*upDegrees*scrollFlip,dt:dt,frozen:tapHold != nil))
+                        }
+                    }else if hypot(dx,dy)<0.2{
+                        // 倍数升得快（15 ms）、降得慢（60 ms）：从快到慢自然收住，不像突然踩刹车。
+                        let wanted=closedCasePointerGain(velocity:relativeSpeedState,speed:speed)
+                        relativeGainState+=(wanted-relativeGainState)*(1-exp(-dt/(wanted>relativeGainState ? 0.015:0.06)))
+                        let gain=relativeGainState
+                        // 向下助力：手正着拿盒子时往下压手腕别扭。屏幕 y 向下增大。
+                        // 下半屏往下移时稍微加速（1.35 倍），往上不加速（用户要求）。只在明显往下移（约 6~14°/s 以上）时生效，
+                        // 手抖那种小幅慢晃不触发，否则往下多、往上少，会像棘轮一样慢慢往下溜。
+                        func smoothstep(_ a:Double,_ b:Double,_ x:Double)->Double{let t=min(1,max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+                        let intent=smoothstep(0.15,0.35,relativeSpeedState)
+                        let downBoost=dy>0 ? 1.0+0.35*smoothstep(0.45,0.55,smooth.y)*intent:1.0
+                        // 向右助力：右手拿盒子时手自然偏左。只看光标位置、不看方向：右半屏左右都 1.35 倍。
+                        // 倍数只随位置变化时，来回晃动会精确回到原处，不会积累偏移；往右到边依然更省手腕。
+                        let rightBoost=1.0+0.35*smoothstep(0.45,0.55,smooth.x)
+                        smooth=CGPoint(x:min(1,max(0,smooth.x+dx*gain*rightBoost)),y:min(1,max(0,smooth.y+dy*gain*downBoost)))
+                    }
+                    recentPoints.append((t,smooth));while let first=recentPoints.first,t-first.t>0.5{recentPoints.removeFirst()}
+                }
+                setAim(smooth);onPoint?(smooth)
+                if enabled{
+                    guard let bounds=pointerBounds() else{pause();return}
+                    renderer.update(target:smooth,bounds:bounds,stamp:t)
+                }
+                return
+            }
             if let tapHold{smooth=tapHold}else{
                 smooth=pointerFilter.feed(CGPoint(x:min(1,max(0,x)),y:min(1,max(0,y))),at:stamp*1e-6)
                 recentPoints.append((stamp*1e-6,smooth));while let first=recentPoints.first,stamp*1e-6-first.t>0.5{recentPoints.removeFirst()}
@@ -903,7 +1151,7 @@ final class ClosedCaseSession: NSObject {
         pause()
         _=motion.run("rawGrip.center=[...rawFusion.q]")
         if motion.lastException != nil{feedError=nil;return}
-        smooth=CGPoint(x:0.5,y:0.5);pointerFilter=ClosedCasePointerFilter();setAim(smooth);readStatus()
+        smooth=CGPoint(x:0.5,y:0.5);pointerFilter=ClosedCasePointerFilter();relativeFilter=ClosedCasePointerFilter.relative;relativePrevious=nil;twistBase=nil;twistPrevious=nil;twistScrolling=false;twistLock=0;twistSettledSince=nil;twistRateState=0;pendingScroll=0;scrollMode=false;scrollEntryTwist=nil;tapTimes=[];setAim(smooth);readStatus()
         saveCalibration()
     }
     private func toggleCursor(){
@@ -919,6 +1167,89 @@ final class ClosedCaseSession: NSObject {
         guard AXIsProcessTrusted(),NSScreen.screens.indices.contains(screenIndex),
               let number=NSScreen.screens[screenIndex].deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else{return nil}
         return CGDisplayBounds(CGDirectDisplayID(number.uint32Value))
+    }
+    // 拧盒子翻页：按“动作”识别，不依赖“没拧”的基准角度（基准会被握姿、指向串扰、回拧过头带偏）。
+    // 一次快拧 = 拧转速度冲到 200°/s 以上、且至少是指向速度的 2 倍；方向取第一下冲的方向，
+    // 0.8 秒内反方向的那一下是拧回来，忽略。每次快拧平滑滚动约三分之一屏。
+    // 用户录制数据验证（2026-12-03）：顺/逆时针各 10 次全部认对、无一次反向。
+    // 返回 true 表示正在拧（这时光标停住）。
+    private func handleTwist(_ twist:Double?,dt:Double,pointRate:Double)->Bool{
+        defer{emitScroll(dt:dt)}
+        guard let twist,twist.isFinite else{return false}
+        guard let previous=twistPrevious else{twistPrevious=twist;return false}
+        twistPrevious=twist
+        let k=1-exp(-dt/0.05)
+        twistRateState+=((twist-previous)/max(dt,1e-3)-twistRateState)*k
+        pointRateState+=(pointRate-pointRateState)*k
+        let now=ProcessInfo.processInfo.systemUptime,rate=abs(twistRateState),direction=twistRateState>0 ? 1:-1
+        if rate>=200 && rate>=2*max(pointRateState,10){
+            if now-twistLastFlick<0.8{
+                if direction==twistDirection{twistLastFlick=now}   // 同方向还在拧：延长
+            }else{
+                twistDirection=direction;twistLastFlick=now
+                pendingScroll+=Double(-direction)*scrollSign*scrollPerFlick
+                try? log?.write(contentsOf:Data(String(format:"scroll: flick %@ (twist %.0f°/s, point %.0f°/s)\n",direction>0 ? "+":"-",rate,pointRateState).utf8))
+            }
+        }
+        // 拧和拧回来的过程中光标停住。
+        return now-twistLastFlick<0.8 && rate>60
+    }
+    // 滚动模式里拧盒子：从进入那一刻起累加逐帧拧转增量（与姿势无关），拧过 8° 开始连续滚动，拧得越多越快，拧回来就停。
+    // scrollEntryTwist 是“正”的基准：没在滚时以 4 秒时间常数跟上累计角度，吸收残留漂移。
+    private var scrollRatchet=ClosedCaseRatchetScroll(),scrollFlip=1.0,scrollFlipSince:Double?
+    // 往下挥 = 往下看（像滚轮往下拨）；方向反了把 scrollSign 改成 -1。
+    private func scrollModeMove(_ pixels:Double){
+        scrollCarry+=(-pixels)*scrollSign
+        let whole=Int(scrollCarry.rounded(.towardZero))
+        if whole != 0,enabled{
+            scrollCarry-=Double(whole)
+            CGEvent(scrollWheelEvent2Source:nil,units:.pixel,wheelCount:1,wheel1:Int32(whole),wheel2:0,wheel3:0)?.post(tap:.cghidEventTap)
+        }
+    }
+    // （旧）滚动模式：拧过去就滚，拧得越多越快。基准一直以约 1.2 秒跟上当前角度，所以拧住不动、换姿势、重新握，
+    // 都只会滚一小下就停（之前基准只在死区内跟随，偏出去就永远滚）。拧回来越过起点时不反滚，直接把起点挪过来。
+    private func scrollModeTwist(_ step:Double?,dt:Double)->Bool{
+        guard let step,step.isFinite,abs(step)<45 else{return true}
+        scrollTwistTotal+=step
+        var base=scrollEntryTwist ?? scrollTwistTotal
+        var relative=scrollTwistTotal-base
+        if scrollLastDirection != 0,relative*scrollLastDirection<0{base=scrollTwistTotal;relative=0}
+        if abs(relative)<8{
+            scrollCarry=0
+            scrollQuietFor+=dt;if scrollQuietFor>0.5{scrollLastDirection=0}
+        }else{
+            scrollQuietFor=0;scrollLastDirection=relative>0 ? 1:-1
+            let excess=abs(relative)-8,pixelsPerSecond=min(4000,20*excess+1.5*excess*excess)
+            scrollCarry+=(relative>0 ? -1:1)*scrollSign*pixelsPerSecond*dt
+            let whole=Int(scrollCarry.rounded(.towardZero))
+            if whole != 0,enabled{
+                scrollCarry-=Double(whole)
+                CGEvent(scrollWheelEvent2Source:nil,units:.pixel,wheelCount:1,wheel1:Int32(whole),wheel2:0,wheel3:0)?.post(tap:.cghidEventTap)
+            }
+        }
+        scrollEntryTwist=base+(scrollTwistTotal-base)*(1-exp(-dt/1.2))
+        return true
+    }
+    // 把待滚动量平滑地发出去（时间常数 80 ms，约 0.25 秒滚完）。
+    private func emitScroll(dt:Double){
+        guard abs(pendingScroll)>=0.5 else{pendingScroll=0;return}
+        let take=pendingScroll*(1-exp(-dt/0.08))
+        pendingScroll-=take
+        let step=take+scrollCarry,whole=Int(step.rounded(.towardZero))
+        scrollCarry=step-Double(whole)
+        if whole != 0,enabled{
+            CGEvent(scrollWheelEvent2Source:nil,units:.pixel,wheelCount:1,wheel1:Int32(whole),wheel2:0,wheel3:0)?.post(tap:.cghidEventTap)
+        }
+    }
+    private func updateRenderLoop(){
+        if enabled && ClosedCaseTapDetector.standardProfile{
+            renderer.onExternalMove={[weak self] n in
+                guard let self,self.enabled else{return}
+                // 触控板挪过光标：以实际位置为新起点，盒子接着从这里相对移动。
+                self.smooth=n;self.setAim(n)
+            }
+            relativeSpeedState=0;relativeGainState=0;twistBase=nil;twistPrevious=nil;twistScrolling=false;twistLock=0;twistSettledSince=nil;twistRateState=0;pendingScroll=0;scrollMode=false;scrollEntryTwist=nil;tapTimes=[];renderer.start()
+        }else{renderer.stop()}
     }
     private func postCursor(){
         guard let bounds=pointerBounds(),
@@ -937,10 +1268,10 @@ final class ClosedCaseSession: NSObject {
     func stop(){
         silentOutput?.stop();silentOutput=nil;TapClickSound.shared.stop()
         pause();if !stopping{stoppedAt=ProcessInfo.processInfo.systemUptime;step("disconnect pressed")};stopping=true;ready=false
-        endMessage="Paused";changed()
+        endMessage="已暂停";changed()
         if let capture{try? Data("stop\n".utf8).write(to:capture.appendingPathComponent("phase.txt"),options:.atomic)}
         if bootstrap?.isRunning == true{bootstrap?.terminate();return}
-        if helper?.isRunning != true{finished(feedError ?? "Stopped. Reopen the lid.")}
+        if helper?.isRunning != true{finished(feedError ?? "已停止。请重新打开盖子。")}
     }
     private func finished(_ message:String){
         step("session ended");endMessage=message;preparing=false;signalled=false;endLidWait()

@@ -1,0 +1,28 @@
+import subprocess, time, json, sys
+out=sys.argv[1]; marks=[]
+def say(t,wait=True):
+    p=subprocess.Popen(["say","-v","Eddy (中文（中国大陆）)","-r","220",t])
+    if wait: p.wait()
+def mark(n):
+    marks.append({"name":n,"t":time.monotonic()}); json.dump(marks,open(out,"w"),ensure_ascii=False,indent=1)
+say("敲背面录制准备。先把光标移到桌面空白处，正常拿着盒子。十五秒后开始。")
+time.sleep(12)
+for n in ("三","二","一"): say(n); time.sleep(0.3)
+say("拿稳不动。"); mark("still_1_start"); time.sleep(3); mark("still_1_end")
+say("用手指敲盒子背面，一下一下，跟着我数。")
+mark("back_single_start")
+for i in range(1,11): mark(f"back_{i}"); say(str(i),False); time.sleep(1.6)
+mark("back_single_end")
+say("停。现在两下两下地敲背面，听到敲，就快敲两下。")
+mark("back_double_start")
+for i in range(1,6): mark(f"back_double_{i}"); say("敲",False); time.sleep(2.6)
+mark("back_double_end")
+say("停。现在正常指来指去，随便移动光标，十秒。")
+mark("move_start"); time.sleep(10); mark("move_end")
+say("停。现在快速上下挥，像翻页那样，十秒。")
+mark("flick_start"); time.sleep(10); mark("flick_end")
+say("停。最后敲盒子正面，平时点击那样，跟着我数。")
+mark("front_start")
+for i in range(1,6): mark(f"front_{i}"); say(str(i),False); time.sleep(1.6)
+mark("front_end")
+say("录完了，谢谢。"); mark("done")

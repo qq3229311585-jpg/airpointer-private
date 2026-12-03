@@ -13,11 +13,19 @@ import Foundation
 struct ClosedCaseTapDetector {
     // tap: click where the pointer was before `since` (sensor seconds), and keep it there through the wobble.
     // repeated means it counted only because it came soon after another tap. release: the pointer can move again.
-    enum Event:Equatable{case tap(since:Double,jolt:Double,repeated:Bool),release}
+    // backTap：敲盒子背面（普通款，用来进出滚动模式，不点击）。
+    enum Event:Equatable{case tap(since:Double,jolt:Double,repeated:Bool),release,backTap(at:Double)}
     // Accelerations in g, rotation in degrees per second, times in seconds, so any sample rate works.
-    static let jolt=0.2,softJolt=0.12,repeatJolt=0.22,stillAcceleration=0.08,minimumAlignment=0.9
+    // 普通款 AirPods 在盒子里更松，敲击方向更散、传过来的力度更小：识别到非 Pro 型号时用宽松一档。
+    // 自检始终用 Pro 原值。
+    static var standardProfile=false
+    static var jolt:Double{standardProfile ? 0.14:0.2}
+    static var softJolt:Double{standardProfile ? 0.09:0.12}
+    static var minimumAlignment:Double{standardProfile ? 0.75:0.9}
+    static let repeatJolt=0.22,stillAcceleration=0.08
     static let stillRotation=40.0,calmLead=30.0,leadRotation=60.0,calmRepeat=45.0,repeatRotation=90.0,fastRotation=35.0,runStartRotation=150.0
-    static let firmJolt=0.3,firmAlignment=0.95,echoShare=0.7
+    static var firmAlignment:Double{standardProfile ? 0.85:0.95}
+    static let firmJolt=0.3,echoShare=0.7
     static let tapDirection:SIMD3<Double>={let v=SIMD3(-0.84,0.29,-0.46);return v/(v*v).sum().squareRoot()}()
     // A spike is the change over spikeOver, measured across a gap of at most spikeGap.
     static let spikeOver=0.015,spikeGap=0.05,stillFor=0.13,stillWindow=0.15,leadIn=0.1,peakWithin=0.03,refractory=0.25,fastRefractory=0.12
@@ -30,6 +38,7 @@ struct ClosedCaseTapDetector {
     var direction=Self.tapDirection
     private var recent:[Sample]=[],rotation:(t:Double,w:SIMD3<Double>)?
     private var lastTap = -Double.infinity,tapPeak=0.0,runFrom = -Double.infinity,steadyUntil:Double?
+    private var lastBack = -Double.infinity,backQuietUntil = -Double.infinity
     // Jolts that didn't click, for the session log. The reader empties it.
     var ignored:[String]=[]
     private var lastIgnored = -Double.infinity,ignoredSize=0.0
@@ -66,6 +75,22 @@ struct ClosedCaseTapDetector {
     private mutating func step(_ s:Sample)->[Event]{
         var events:[Event]=[]
         if let steadyUntil,s.t>=steadyUntil{self.steadyUntil=nil;events.append(.release)}
+        // 敲背面（2026-12-04 用户录制，加速度计 200 Hz）：沿正面方向反向骤降 ≥0.5 g（1~2 个样本内），骤降前平稳，
+        // 下一样本立刻回弹（冲击是几毫秒的尖脉冲；快速挥动是几十毫秒的平滑变化，不会回弹）。正面敲击的回弹起点本身不平稳，不会误判。
+        // 背面冲击之后会往回弹，会被下面的正面判定当成点击；连敲两下背面期间也不该点击，所以之后 0.6 秒不判正面敲击。
+        if Self.standardProfile,recent.count>=4{
+            let n=recent.count,p=recent[n-1],q=recent[n-2],r=recent[n-3],r0=recent[n-4]
+            func along(_ x:Sample)->Double{(x.a*direction).sum()}
+            let calmQ=length(q.a-r.a)<0.2,calmR=length(r.a-r0.a)<0.2
+            let one=calmQ ? along(p)-along(q):0,two=calmR && along(p)<along(q) ? along(p)-along(r):0
+            let drop=min(one,two)
+            if s.t-r.t<=0.03,drop <= -0.5,along(s)-along(p) >= 0.4*(-drop){
+                backQuietUntil=s.t+0.6
+                if s.t-lastBack>0.08{lastBack=s.t;events.append(.backTap(at:p.t))}
+                return events
+            }
+        }
+        if s.t<backQuietUntil{return events}
         guard let before=recent.last(where:{s.t-$0.t>=Self.spikeOver}) ?? recent.first,s.t-before.t<=Self.spikeGap else{return events}
         let spike=s.a-before.a,size=length(spike),along=(spike*direction).sum()
         if s.t-lastTap<=Self.peakWithin{tapPeak=max(tapPeak,along)}
@@ -191,7 +216,9 @@ struct ClosedCaseTapLearner {
         var events:[Event]=[.tap(agreeing:group.count,total:pushes.count)]
         if group.count>=Self.taps{
             let mean=Self.unit(group.reduce(.zero,+))
-            done=true;events.append(.finished(direction:(mean*Detector.tapDirection).sum()>=Self.keepDefault ? Detector.tapDirection:mean))
+            // 普通款始终用这个人自己敲出来的方向：Pro 的默认方向只是近似，套用它会让真实敲击的一致度偏低。
+            let keep = !Detector.standardProfile && (mean*Detector.tapDirection).sum()>=Self.keepDefault
+            done=true;events.append(.finished(direction:keep ? Detector.tapDirection:mean))
         }else if pushes.count>=Self.mostTaps{done=true;events.append(.failed)}
         return events
     }
@@ -228,7 +255,7 @@ func runClosedCaseTapChecks(fixtures:URL?) throws {
     func balanced(_ events:[ClosedCaseTapDetector.Event])->Bool{
         var held=false
         for event in events{
-            switch event{case .tap:if held{return false};held=true;case .release:if !held{return false};held=false}
+            switch event{case .tap:if held{return false};held=true;case .release:if !held{return false};held=false;case .backTap:break}
         }
         return !held
     }

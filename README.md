@@ -1,3 +1,10 @@
+> **出处 / Attribution**：本仓库是 [musubipapi/airpointer](https://github.com/musubipapi/airpointer)（作者 Andy Gao，MIT 许可证）的修改版。
+> 在原版基础上增加了普通款（非 Pro）AirPods 支持、相对指向手感调整、敲背面进出滚动模式、棘轮式上下挥滚动、动作录制窗口和中文界面。
+> 原作者的版权声明与 [LICENSE](LICENSE) 保持不变；`Assets/` 不在 MIT 范围内，见 [Assets/LICENSE.md](Assets/LICENSE.md)。
+> 修改过程见 [Docs/项目过程记录.md](Docs/项目过程记录.md)。
+>
+> This is a modified fork of [musubipapi/airpointer](https://github.com/musubipapi/airpointer) by Andy Gao (MIT License), adding standard AirPods support, scrolling, a motion recorder and a Chinese UI.
+
 <p align="center">
   <img src="Assets/Readme/icon.png" width="112" alt="The AirPointer icon: the closed case, upright, on a dark tile">
 </p>
