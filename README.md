@@ -4,6 +4,20 @@
 > 修改过程见 [Docs/项目过程记录.md](Docs/项目过程记录.md)。
 >
 > This is a modified fork of [musubipapi/airpointer](https://github.com/musubipapi/airpointer) by Andy Gao (MIT License), adding standard AirPods support, scrolling, a motion recorder and a Chinese UI.
+>
+> ### 本仓库原创的用法 / Original interactions in this fork
+> 以下用法由 **[qq3229311585-jpg](https://github.com/qq3229311585-jpg)** 设计并实现（原版没有）：
+> 1. **普通款 AirPods 支持**：识别 10/11 号传感器布局、"Wireless Charging Case" 盒子、高噪声陀螺的零点校正、更灵敏的敲击档。
+> 2. **敲两下盒子背面进出滚动模式**：用“沿正面方向反向的尖脉冲 + 立刻回弹”区分背面敲击，与正面点击、挥动互不干扰。
+> 3. **棘轮式上下挥滚动**：只有快速挥才滚、慢慢收回不滚，去程/回程状态机区分方向。
+> 4. **手心朝上/朝下自动换滚动方向**：按重力判断手的朝向。
+> 5. **姿势无关的相对指向**：逐帧转动增量 + macOS 触控板加速曲线 + 从录制拟合的方向修正矩阵。
+> 6. **动作录制窗口**：带动作名称和说明导出原始运动数据，用于分析和调参。
+> 7. **桌面模式研究**（暂停）：见 [Docs/desk-mode](Docs/desk-mode/README.md)。
+>
+> **欢迎使用、修改和转载，但请注明出处**：保留 [LICENSE](LICENSE) 中的版权声明，并在你的项目说明里写明 “基于 qq3229311585-jpg/airpointer-private（以及 musubipapi/airpointer）”。
+>
+> **You're welcome to use and adapt these, but please credit the authors**: keep the copyright notices in [LICENSE](LICENSE) (required by the MIT License) and mention *qq3229311585-jpg/airpointer-private* (and *musubipapi/airpointer*) in your project.
 
 <p align="center">
   <img src="Assets/Readme/icon.png" width="112" alt="The AirPointer icon: the closed case, upright, on a dark tile">

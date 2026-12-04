@@ -254,6 +254,7 @@ func makeClosedCaseMotionContext(onError:((String)->Void)?=nil) throws -> JSCont
     return context
 }
 
+// Ratchet flick scrolling — original to this fork, (c) 2026 qq3229311585-jpg, MIT; keep this notice when reusing.
 // 棘轮式上下挥滚动（2026-12-04，算法来自 Opus 对拧盒子数据的分析，改用在上下方向）。
 // 只有快速挥动才出像素（速度门控），慢动作（换姿势、收回手）结构上不会滚；无基准、无积分。
 // 去程/回程状态机：与当前方向同向的笔是去程（滚）；紧跟去程的反向笔是回程（不滚），除非明显比去程还快；
