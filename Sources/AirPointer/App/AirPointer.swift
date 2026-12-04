@@ -97,6 +97,7 @@ final class App: NSObject, NSApplicationDelegate {
         file.addItem(item("重新校准…",#selector(recalibrate)))
         let disconnect=item("断开连接",#selector(disconnectClosedCase));file.addItem(disconnect);disconnectMenuItem=disconnect
         let recorder=item("动作录制…",#selector(showMotionRecorder),"r");recorder.keyEquivalentModifierMask=[.command,.shift];file.addItem(recorder)
+        let deskItem=item("桌面模式（盒子平放推动）",#selector(toggleDeskMode));deskItem.state=ClosedCaseDeskTracker.enabled ? .on:.off;file.addItem(deskItem)
         file.addItem(.separator())
         let developer=NSMenu(title:"开发者"),developerItem=NSMenuItem(title:"开发者",action:nil,keyEquivalent:"")
         developerItem.submenu=developer;file.addItem(developerItem)
@@ -127,6 +128,10 @@ final class App: NSObject, NSApplicationDelegate {
         macAudioProtectionEnabled.toggle()
         macAudioProtectionItem?.state=macAudioProtectionEnabled ? .on:.off
         AudioOutputGuard.shared.protects=macAudioProtectionEnabled
+    }
+    @objc func toggleDeskMode(_ sender:NSMenuItem){
+        let on = !ClosedCaseDeskTracker.enabled
+        UserDefaults.standard.set(on,forKey:"deskMode");sender.state=on ? .on:.off
     }
     @objc func showMotionRecorder(){
         if motionRecorder==nil{

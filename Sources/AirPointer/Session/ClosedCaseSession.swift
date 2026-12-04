@@ -995,6 +995,11 @@ final class ClosedCaseSession: NSObject {
             guard !rows.isEmpty else{return}
             defer{noteRead(from:readAt)}
             let tapEvents=tapLearner==nil && enabled && calibrated ? tapDetector.feed(rows):tapDetector.reset()
+            // 桌面模式（普通款）：盒子平放桌上时按加速度推着走。
+            if ClosedCaseTapDetector.standardProfile{
+                desk.feed(rows)
+                for change in desk.takeChanges(){try? log?.write(contentsOf:Data((change+"\n").utf8))}
+            }
             for event in tapLearner?.feed(rows) ?? []{
                 if case .tap=event,clickSound{TapClickSound.shared.play()}
                 try? log?.write(contentsOf:Data("TAPLEARN \(event)\n".utf8))
@@ -1088,6 +1093,7 @@ final class ClosedCaseSession: NSObject {
                 let aim=relativeFilter.feed(relativeAim,at:t)
                 defer{relativePrevious=(t,aim)}
                 if scrollMode{smooth=scrollAnchor}
+                let deskMove=desk.take()
                 if let tapHold,!scrollMode{smooth=tapHold}
                 else if let previous=relativePrevious,t>previous.t,t-previous.t<0.25{
                     let dt=t-previous.t,dx=aim.x-previous.p.x,dy=aim.y-previous.p.y,v=hypot(dx,dy)/dt
@@ -1100,6 +1106,11 @@ final class ClosedCaseSession: NSObject {
                         }else{scrollFlipSince=nil}
                         if let upDegrees=result["upDegrees"] as? Double,upDegrees.isFinite,upDegrees>0{
                             scrollModeMove(scrollRatchet.feed(step:steps[1]*upDegrees*scrollFlip,dt:dt,frozen:tapHold != nil))
+                        }
+                    }else if desk.mode != .air{
+                        // 桌面模式：用桌上推动算出的位移，空中转动不再移动光标；抬起时 deskMove 为 0（像真鼠标抬起）。
+                        if let bounds=pointerBounds(),bounds.width>0,bounds.height>0{
+                            smooth=CGPoint(x:min(1,max(0,smooth.x+deskMove.dx/bounds.width)),y:min(1,max(0,smooth.y+deskMove.dy/bounds.height)))
                         }
                     }else if hypot(dx,dy)<0.2{
                         // 倍数升得快（15 ms）、降得慢（60 ms）：从快到慢自然收住，不像突然踩刹车。
@@ -1196,6 +1207,7 @@ final class ClosedCaseSession: NSObject {
     }
     // 滚动模式里拧盒子：从进入那一刻起累加逐帧拧转增量（与姿势无关），拧过 8° 开始连续滚动，拧得越多越快，拧回来就停。
     // scrollEntryTwist 是“正”的基准：没在滚时以 4 秒时间常数跟上累计角度，吸收残留漂移。
+    private var desk=ClosedCaseDeskTracker()
     private var scrollRatchet=ClosedCaseRatchetScroll(),scrollFlip=1.0,scrollFlipSince:Double?
     // 往下挥 = 往下看（像滚轮往下拨）；方向反了把 scrollSign 改成 -1。
     private func scrollModeMove(_ pixels:Double){
