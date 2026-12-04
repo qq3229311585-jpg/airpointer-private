@@ -1,9 +1,9 @@
-> **出处 / Attribution**：本仓库是 [musubipapi/airpointer](https://github.com/musubipapi/airpointer)（作者 Andy Gao，MIT 许可证）的修改版。
+> **出处 / Attribution**：本仓库是 [musubipapi/airpointer](https://github.com/musubipapi/airpointer)（作者 Andy Gao，MIT 许可证）的修改版。**本仓库自 2026-12-04 起整体采用 GPL v3（或更新版本）**，见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。
 > 在原版基础上增加了普通款（非 Pro）AirPods 支持、相对指向手感调整、敲背面进出滚动模式、棘轮式上下挥滚动、动作录制窗口和中文界面。
-> 原作者的版权声明与 [LICENSE](LICENSE) 保持不变；`Assets/` 不在 MIT 范围内，见 [Assets/LICENSE.md](Assets/LICENSE.md)。
+> 原作者的版权声明与 MIT 原文保留在 [LICENSE-MIT](LICENSE-MIT)；`Assets/` 不在两种许可证范围内，见 [Assets/LICENSE.md](Assets/LICENSE.md)。
 > 修改过程见 [Docs/项目过程记录.md](Docs/项目过程记录.md)。
 >
-> This is a modified fork of [musubipapi/airpointer](https://github.com/musubipapi/airpointer) by Andy Gao (MIT License), adding standard AirPods support, scrolling, a motion recorder and a Chinese UI.
+> This is a modified fork of [musubipapi/airpointer](https://github.com/musubipapi/airpointer) by Andy Gao (MIT License). Since 2026-12-04 this fork as a whole is licensed under the **GNU GPL v3 or later** (see [LICENSE](LICENSE), [NOTICE](NOTICE)); upstream's MIT notice is kept in [LICENSE-MIT](LICENSE-MIT). It adds standard AirPods support, scrolling, a motion recorder and a Chinese UI.
 >
 > ### 本仓库原创的用法 / Original interactions in this fork
 > 以下用法由 **[qq3229311585-jpg](https://github.com/qq3229311585-jpg)** 设计并实现（原版没有）：
@@ -15,9 +15,9 @@
 > 6. **动作录制窗口**：带动作名称和说明导出原始运动数据，用于分析和调参。
 > 7. **桌面模式研究**（暂停）：见 [Docs/desk-mode](Docs/desk-mode/README.md)。
 >
-> **欢迎使用、修改和转载，但请注明出处**：保留 [LICENSE](LICENSE) 中的版权声明，并在你的项目说明里写明 “基于 qq3229311585-jpg/airpointer-private（以及 musubipapi/airpointer）”。
+> **欢迎使用、修改和转载（包括商用），但请遵守 GPL v3 并注明出处**：如果你发布基于本仓库代码的软件，需同样以 GPL v3 开源并提供源码，保留 [NOTICE](NOTICE) 和 [LICENSE-MIT](LICENSE-MIT) 中的版权声明，并在你的项目说明里写明 “基于 qq3229311585-jpg/airpointer-private（以及 musubipapi/airpointer）”。
 >
-> **You're welcome to use and adapt these, but please credit the authors**: keep the copyright notices in [LICENSE](LICENSE) (required by the MIT License) and mention *qq3229311585-jpg/airpointer-private* (and *musubipapi/airpointer*) in your project.
+> **You're welcome to use and adapt these, but please credit the authors**: if you distribute software built on this code, it must also be released under the GPL v3 with its source; keep the copyright notices in [NOTICE](NOTICE) and [LICENSE-MIT](LICENSE-MIT) and mention *qq3229311585-jpg/airpointer-private* (and *musubipapi/airpointer*) in your project.
 
 <p align="center">
   <img src="Assets/Readme/icon.png" width="112" alt="The AirPointer icon: the closed case, upright, on a dark tile">
@@ -306,6 +306,7 @@ tccutil reset BluetoothAlways local.airpointer
 
 ## License
 
-The code uses the [MIT License](LICENSE). The license does not cover `Assets/`.
+This fork is licensed under the [GNU GPL v3 or later](LICENSE) (see [NOTICE](NOTICE)). The original
+AirPointer code by Andy Gao is under the [MIT License](LICENSE-MIT). Neither license covers `Assets/`.
 Apple owns the AirPods model that the case images are made from, and the sounds
 have their own license. See [Assets/LICENSE.md](Assets/LICENSE.md).

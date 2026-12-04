@@ -75,7 +75,7 @@ struct ClosedCaseTapDetector {
     private mutating func step(_ s:Sample)->[Event]{
         var events:[Event]=[]
         if let steadyUntil,s.t>=steadyUntil{self.steadyUntil=nil;events.append(.release)}
-        // Back-tap detection — original to this fork, (c) 2026 qq3229311585-jpg, MIT; keep this notice when reusing.
+        // Back-tap detection — original to this fork, (c) 2026 qq3229311585-jpg, GPL-3.0-or-later; keep this notice when reusing.
         // 敲背面（2026-12-04 用户录制，加速度计 200 Hz）：沿正面方向反向骤降 ≥0.5 g（1~2 个样本内），骤降前平稳，
         // 下一样本立刻回弹（冲击是几毫秒的尖脉冲；快速挥动是几十毫秒的平滑变化，不会回弹）。正面敲击的回弹起点本身不平稳，不会误判。
         // 背面冲击之后会往回弹，会被下面的正面判定当成点击；连敲两下背面期间也不该点击，所以之后 0.6 秒不判正面敲击。

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 qq3229311585-jpg (https://github.com/qq3229311585-jpg). MIT License — keep this notice when reusing.
+// Copyright (c) 2026 qq3229311585-jpg (https://github.com/qq3229311585-jpg). SPDX-License-Identifier: GPL-3.0-or-later — keep this notice when reusing.
 import Foundation
 import CoreGraphics
 import simd

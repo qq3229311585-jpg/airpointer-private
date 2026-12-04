@@ -1,7 +1,7 @@
 # License for this folder
 
-The MIT License at the top of this project does not cover the files in this
-folder.
+The code licenses of this project (GPL v3 for this fork, MIT for the original
+AirPointer code) do not cover the files in this folder.
 
 - Apple owns the AirPods Pro 3 AR model. The case images and the images in
   `Readme/` include renders of it.

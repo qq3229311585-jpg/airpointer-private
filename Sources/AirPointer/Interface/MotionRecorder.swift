@@ -1,4 +1,4 @@
-// Copyright (c) 2026 qq3229311585-jpg (https://github.com/qq3229311585-jpg). MIT License — keep this notice when reusing.
+// Copyright (c) 2026 qq3229311585-jpg (https://github.com/qq3229311585-jpg). SPDX-License-Identifier: GPL-3.0-or-later — keep this notice when reusing.
 import AppKit
 
 // 动作录制（2026-12-04 用户要求）：开始/结束录一段原始运动数据，填上动作名称和说明，导出到共享文件夹给 Claude 分析。

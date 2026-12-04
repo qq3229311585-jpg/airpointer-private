@@ -1,0 +1,21 @@
+AirPointer (standard AirPods fork)
+
+Copyright (c) 2026 qq3229311585-jpg (https://github.com/qq3229311585-jpg)
+  — modifications and new features in this fork.
+Based on musubipapi/airpointer, Copyright (c) 2026 Andy Gao.
+
+From 2026-12-04 on, this fork as a whole is distributed under the
+GNU General Public License, version 3 or (at your option) any later
+version. See LICENSE.
+
+The original AirPointer code by Andy Gao was released under the MIT
+License. Its copyright notice and license text are kept in LICENSE-MIT,
+and the parts that come from upstream remain available under the MIT
+License from https://github.com/musubipapi/airpointer.
+
+Releases and commits of this fork published before the switch to the GPL
+(up to commit e66eff8, including release v0.2-standard-1) were offered
+under the MIT License, and that grant stays valid for those versions.
+
+The files in Assets/ are not covered by either license. See
+Assets/LICENSE.md.

@@ -16,7 +16,7 @@ case images come from, and the README's images.
 
 ## Sources and licenses
 
-The MIT License at the top of this project does not cover this folder.
+The code licenses of this project (GPL v3 / MIT) do not cover this folder.
 
 - The case images are renders of Apple's AirPods Pro 3 AR model. Apple owns the
   model and its materials. The images in `Readme/` include these renders.
