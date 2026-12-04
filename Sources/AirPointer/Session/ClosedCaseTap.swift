@@ -90,6 +90,30 @@ struct ClosedCaseTapDetector {
                 if s.t-lastBack>0.08{lastBack=s.t;events.append(.backTap(at:p.t))}
                 return events
             }
+            // 钝一些的背面冲击（12-04 傍晚，重连后换成另一只耳机上报时录制）：从平稳处起 ≤30 ms 里一路降 ≥0.45 g、
+            // 方向对准正面反向，最低点后 12 ms 内回弹过半。挥动和指向是几十毫秒的平滑变化，回弹慢，不会过。
+            let all=recent+[s],m=all.count
+            var pi=m-2
+            while pi>=max(2,m-7),s.t-all[pi].t<=0.012{
+                defer{pi-=1}
+                let low=along(all[pi])
+                if (pi+1..<m).contains(where:{along(all[$0])<low}){continue}
+                var start = -1,ki=pi-1
+                while ki>=2,all[pi].t-all[ki].t<=0.03{
+                    if length(all[ki].a-all[ki-1].a)<0.08,length(all[ki-1].a-all[ki-2].a)<0.08{start=ki;break}
+                    ki-=1
+                }
+                guard start>=0 else{continue}
+                let change=all[pi].a-all[start].a,fall = -(change*direction).sum()
+                if fall<0.45 || fall<0.75*length(change){continue}
+                if along(s)-low>=0.5*fall{
+                    // 这种形状偶尔会在挥动里单独出现一次，只压住它自己的回弹（0.2 s），免得吃掉紧跟着的正面点击。
+                    backQuietUntil=s.t+0.2
+                    if s.t-lastBack>0.08{lastBack=s.t;events.append(.backTap(at:all[pi].t))}
+                    return events
+                }
+                break
+            }
         }
         if s.t<backQuietUntil{return events}
         guard let before=recent.last(where:{s.t-$0.t>=Self.spikeOver}) ?? recent.first,s.t-before.t<=Self.spikeGap else{return events}
