@@ -1,0 +1,59 @@
+{
+  "updated_unix" : 1796345460.9743629,
+  "sensors" : [
+    {
+      "age_seconds" : 0.17777208333336603
+    },
+    {
+      "age_seconds" : 0.17780412500007969
+    }
+  ],
+  "open_baseline_verified" : true,
+  "earbud_state_events" : [
+    {
+      "received_uptime" : 821.75913224999999,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 825.84051941666667,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 825.95813720833337,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 829.97010166666666,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 992.07585737500006,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 992.48431437500005,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 993.12845533333336,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 996.65229158333341,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    }
+  ],
+  "case_snapshot" : {
+    "root_identity_verified" : true,
+    "error" : "case solicit response timed out",
+    "case_identity_verified" : true
+  }
+}

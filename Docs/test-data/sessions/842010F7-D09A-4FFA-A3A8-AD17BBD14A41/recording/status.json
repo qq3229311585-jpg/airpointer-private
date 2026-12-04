@@ -1,0 +1,17 @@
+{
+  "sensors" : [
+    {
+      "age_seconds" : -1
+    },
+    {
+      "age_seconds" : -1
+    }
+  ],
+  "updated_unix" : 1796348622.8277988,
+  "open_baseline_verified" : false,
+  "case_snapshot" : {
+    "root_identity_verified" : false,
+    "error" : "AirPods input connection ended",
+    "case_identity_verified" : false
+  }
+}

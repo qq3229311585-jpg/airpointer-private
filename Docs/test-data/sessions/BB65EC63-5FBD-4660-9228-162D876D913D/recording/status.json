@@ -1,0 +1,84 @@
+{
+  "updated_unix" : 1796345570.8871741,
+  "sensors" : [
+    {
+      "age_seconds" : 4.5454897500001152
+    },
+    {
+      "age_seconds" : 4.5454745416668629
+    }
+  ],
+  "open_baseline_verified" : true,
+  "earbud_state_events" : [
+    {
+      "received_uptime" : 1002.4197723333334,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1006.0374880416667,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1007.0735279166668,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1007.2747389166667,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1007.3235065,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1011.3467592500001,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1102.31067125,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1103.3186886666667,
+      "secondary_code" : 1,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1104.4168772916667,
+      "secondary_code" : 2,
+      "primary_code" : 1
+    },
+    {
+      "received_uptime" : 1104.5299465000001,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1104.5574791250001,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1105.3762783750001,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 1105.4874992500002,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    }
+  ],
+  "case_snapshot" : {
+    "root_identity_verified" : true,
+    "error" : "Motion stopped arriving",
+    "case_identity_verified" : true
+  }
+}

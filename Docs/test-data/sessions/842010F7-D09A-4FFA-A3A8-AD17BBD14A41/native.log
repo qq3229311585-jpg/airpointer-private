@@ -1,0 +1,30 @@
+STEP connect pressed uptime=4158.259
+STEP restore started uptime=4158.436
+STEP restore finished uptime=4158.458
+Target connected=true
+Classic manager state=5; target connected=1
+STEP classic manager ready uptime=4158.530
+One exact-target reconnect: close=0x00000000
+STEP link closed uptime=4158.585
+Ordinary target reopen attempt 1/3=0x00000000
+Ordinary target reopen accepted after 1 attempt(s); link connected=0
+STEP link reopened uptime=4158.585
+Target peer class=CBClassicPeer, state=2, internalState=2, owning manager state=5
+Opening PSM 0x1001 in this helper's own session; no device commands
+Underlying channel callback: channel_present=1, error=0
+Channel class=CBL2CAPChannel
+STEP channel opened uptime=4158.637
+Send known handshake: bytes=16/16
+PROBE OPCODE RX 0x2b bytes=040004002b000177002fdb624b0000000081c52a01000000009e9ad284043805000025f635010000
+Send known flags: bytes=14/14
+PROBE OPCODE RX 0x2e bytes=040004002e00010001c0c7dbbb9c310206
+Send known notifications: bytes=0/10
+STEP session setup answered uptime=4159.750
+Session setup ended: AACP session setup write failed
+Cleanup: input ended (AACP session setup write failed); stopping sensors
+Cleanup finished in 0.00 s: accel_stop=0 gyro_stop=0 mtic_release=none held; AACP 0x4d/0x0f session settings left as set (no prior values are reported to restore)
+helper error: AirPods input connection ended
+STEP disconnect pressed uptime=4159.881
+Result: completed=1, opened=1, exit=44, target_connected=0
+EXIT code=44 INPUT_ENDED: AirPods channel ended
+STEP session ended uptime=4160.016

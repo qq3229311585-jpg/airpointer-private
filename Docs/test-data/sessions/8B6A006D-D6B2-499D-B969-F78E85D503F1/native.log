@@ -1,0 +1,62 @@
+STEP connect pressed uptime=765.194
+STEP restore started uptime=767.323
+Ordinary target connection=0x00000000
+STEP restore finished uptime=771.167
+Target connected=true
+Classic manager state=5; target connected=1
+STEP classic manager ready uptime=771.259
+One exact-target reconnect: close=0x00000000
+STEP link closed uptime=771.369
+Ordinary target reopen attempt 1/3=0x00000000
+Ordinary target reopen accepted after 1 attempt(s); link connected=0
+STEP link reopened uptime=771.369
+Target peer class=CBClassicPeer, state=2, internalState=2, owning manager state=5
+Opening PSM 0x1001 in this helper's own session; no device commands
+Underlying channel callback: channel_present=1, error=0
+Channel class=CBL2CAPChannel
+STEP channel opened uptime=771.423
+Send known handshake: bytes=16/16
+PROBE OPCODE RX 0x2b bytes=040004002b000155003f31e06100000000f9b17e5f000000008a8854363fcc09000059cf965f0000
+Send known flags: bytes=14/14
+PROBE OPCODE RX 0x2e bytes=040004002e00010002cc3f3654888a0203c0c7dbbb9c310205
+PROBE OPCODE RX 0x11 bytes=0400040011008a8854363fcc700001e54a706c6179696e6741707047556e6b6e6f776e52686f7374
+PROBE OPCODE RX 0x11 bytes=0400040011008a8854363fcc530001e54869646c6554696d6531fc04476e65775469706901496274
+Send known notifications: bytes=10/10
+PROBE OPCODE RX 0x04 bytes=0400040004000302014d0101040164010108015f0201
+PROBE OPCODE RX 0x08 bytes=04000400080002000100
+PROBE OPCODE RX 0x0c bytes=040004000c009e9ad28404380102
+PROBE OPCODE RX 0x0c bytes=040004000c008a8854363fcc0101
+PROBE OPCODE RX 0x0e bytes=040004000e00319cbbdbc7c000
+PROBE OPCODE RX 0x2e bytes=040004002e00010002cc3f3654888a0203c0c7dbbb9c310205
+EARBUD STATE RX uptime=772.647835 primary_code=2 secondary_code=2
+Input status=2 output received chunks=12 after 0.55 s
+STEP session setup answered uptime=773.084
+Send known accel: bytes=28/28
+Send known gyro: bytes=28/28
+UARP TX uptime=773.296052 type=1 ID=1 body=2
+Send verified UARP request: bytes=16/16
+HOLD phase=open_baseline seconds=1.9 versions=0/1 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=2.9 versions=0/1 accel=0 arrival_minus_sensor=0.000
+Send standard accel (10): bytes=28/28
+HOLD phase=open_baseline seconds=3.9 versions=0/1 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=5.0 versions=0/1 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=6.0 versions=0/1 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=7.0 versions=0/1 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=8.0 versions=0/1 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=9.0 versions=0/1 accel=0 arrival_minus_sensor=0.000
+UARP TX uptime=781.318904 type=1 ID=2 body=2
+Send verified UARP request: bytes=16/16
+HOLD phase=open_baseline seconds=10.0 versions=0/2 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=11.1 versions=0/2 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=12.1 versions=0/2 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=13.1 versions=0/2 accel=0 arrival_minus_sensor=0.000
+HOLD phase=open_baseline seconds=14.1 versions=0/2 accel=0 arrival_minus_sensor=0.000
+Cleanup: open baseline unavailable; stopping sensors
+Send known accelSTOP: bytes=28/28
+Send known gyroSTOP: bytes=28/28
+Cleanup finished in 0.21 s: accel_stop=1 gyro_stop=1 mtic_release=none held; AACP 0x4d/0x0f session settings left as set (no prior values are reported to restore)
+helper error: open baseline unavailable
+STEP disconnect pressed uptime=786.700
+Result: completed=1, opened=1, exit=30, target_connected=0
+EXIT code=30 BASELINE_UNAVAILABLE: no fresh open-lid motion
+STEP session ended uptime=786.912

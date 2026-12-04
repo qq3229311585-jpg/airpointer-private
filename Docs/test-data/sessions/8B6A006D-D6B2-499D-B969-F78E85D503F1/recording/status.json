@@ -1,0 +1,24 @@
+{
+  "updated_unix" : 1796345249.744158,
+  "sensors" : [
+    {
+      "age_seconds" : -1
+    },
+    {
+      "age_seconds" : -1
+    }
+  ],
+  "open_baseline_verified" : false,
+  "earbud_state_events" : [
+    {
+      "received_uptime" : 772.64783525000007,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    }
+  ],
+  "case_snapshot" : {
+    "root_identity_verified" : false,
+    "error" : "open baseline unavailable",
+    "case_identity_verified" : false
+  }
+}

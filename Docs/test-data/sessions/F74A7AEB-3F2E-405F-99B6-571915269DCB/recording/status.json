@@ -1,0 +1,39 @@
+{
+  "updated_unix" : 1796349304.6005712,
+  "sensors" : [
+    {
+      "age_seconds" : 0.046229999999923166
+    },
+    {
+      "age_seconds" : 0.046234000000367814
+    }
+  ],
+  "open_baseline_verified" : true,
+  "earbud_state_events" : [
+    {
+      "received_uptime" : 4441.0116597083334,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 4444.9004577083333,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 4445.0627933750002,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 4449.0429173333332,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    }
+  ],
+  "case_snapshot" : {
+    "root_identity_verified" : true,
+    "error" : "",
+    "case_identity_verified" : true
+  }
+}

@@ -1,0 +1,1681 @@
+STEP connect pressed uptime=12363.671
+STEP restore started uptime=12446.134
+Ordinary target connection=0x00000000
+STEP restore finished uptime=12449.916
+Target connected=true
+Classic manager state=5; target connected=1
+STEP classic manager ready uptime=12450.037
+One exact-target reconnect: close=0x00000000
+STEP link closed uptime=12450.145
+Ordinary target reopen attempt 1/3=0x00000000
+Ordinary target reopen accepted after 1 attempt(s); link connected=0
+STEP link reopened uptime=12450.146
+Target peer class=CBClassicPeer, state=2, internalState=2, owning manager state=5
+Opening PSM 0x1001 in this helper's own session; no device commands
+Underlying channel callback: channel_present=1, error=0
+Channel class=CBL2CAPChannel
+STEP channel opened uptime=12450.199
+Send known handshake: bytes=16/16
+PROBE OPCODE RX 0x2b bytes=040004002b00012200aa11f90c000000009390b50c000000009e9ad28404380500009781ba0c0000
+Send known flags: bytes=14/14
+PROBE OPCODE RX 0x2e bytes=040004002e00010001c0c7dbbb9c310206
+Send known notifications: bytes=10/10
+PROBE OPCODE RX 0x04 bytes=04000400040003040164010102016401010801360201
+PROBE OPCODE RX 0x08 bytes=04000400080001000100
+PROBE OPCODE RX 0x0c bytes=040004000c00e4cfd48404380102
+PROBE OPCODE RX 0x0e bytes=040004000e00319cbbdbc7c000
+PROBE OPCODE RX 0x2e bytes=040004002e00010001c0c7dbbb9c310206
+EARBUD STATE RX uptime=12451.347344 primary_code=2 secondary_code=2
+Input status=2 output received chunks=9 after 0.54 s
+STEP session setup answered uptime=12451.853
+Send known accel: bytes=28/28
+PROBE DESC RX descriptor=0x00100000 size=8 head=080b10034a02080b
+PROBE WX field=1 len=0
+PROBE WX field=2 len=0
+PROBE WX field=9 len=2
+PROBE ACK 080b
+PROBE DESC RX descriptor=0x00100000 size=38 head=080c10033a20080b1a1c01990300003c520200c1b30100fd0a0000000500cd880e0d00000000
+PROBE WX field=1 len=0
+PROBE WX field=2 len=0
+PROBE WX field=7 len=32
+PROBE WX service=11 report_len=28 count=1 data=01990300003c520200c1b30100fd0a0000000500cd880e0d00000000
+PROBE DESC RX descriptor=0x00100000 size=38 head=080d10033a20080b1a1c01b8caffff517d0200f4200200fd0a00000009005c9c0e0d00000000
+PROBE WX field=1 len=0
+PROBE WX field=2 len=0
+PROBE WX field=7 len=32
+PROBE WX service=11 report_len=28 count=2 data=01b8caffff517d0200f4200200fd0a00000009005c9c0e0d00000000
+PROBE WX field=1 len=0
+PROBE WX field=2 len=0
+PROBE WX field=7 len=32
+PROBE WX service=11 report_len=28 count=3 data=01fe2cffff8789020050ca0200fd0a0000000d00ebaf0e0d00000000
+PROBE WX field=1 len=0
+PROBE WX field=2 len=0
+PROBE WX field=7 len=32
+PROBE WX field=7 len=32
+Send known gyro: bytes=28/28
+PROBE WX field=9 len=2
+PROBE ACK 080c
+Send standard accel (10): bytes=28/28
+UARP TX uptime=12452.265023 type=1 ID=1 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12452.276117 type=2 length=6 ID=1
+PROBE WX field=9 len=2
+PROBE ACK 080a
+UARP TX uptime=12452.285147 type=3 ID=2 body=4
+Send verified UARP request: bytes=18/18
+HOLD phase=open_baseline seconds=2.1 versions=1/1 accel=0 arrival_minus_sensor=0.000
+PROBE WX service=10 report_len=28 count=1 data=01fb4f0000015e01008d940000ff0a000000805a1504140d00000000
+SENSOR LAYOUT standard (10 accel, 11 gyro)
+PROBE WX service=10 report_len=28 count=2 data=01525000009c5d0100c5930000ff0a000000845aa417140d00000000
+READS 1, mean 3.0 ms, longest 3.0 ms
+UARP RX uptime=12452.307457 type=4 length=17 ID=2
+UARP TX uptime=12452.307681 type=21 ID=3 body=0
+Send verified UARP request: bytes=14/14
+PROBE WX service=10 report_len=28 count=3 data=01d44f0000f45d0100c1930000ff0a000000885a332b140d00000000
+UARP RX uptime=12452.322427 type=22 length=2 ID=3
+STEP open baseline verified uptime=12452.434
+HOLD phase=open_baseline seconds=2.2 versions=1/1 accel=29 arrival_minus_sensor=12232.878
+STEP close lid shown uptime=12452.583
+UARP RX uptime=12452.759835 type=23 length=2 ID=4
+UARP TX uptime=12452.774382 type=24 ID=4 body=4
+Send verified UARP request: bytes=18/18
+PROBE WX service=11 report_len=28 count=201 data=01b0d101001f0e01001d50feff030b000000250361d01d0d00000000
+UARP TX uptime=12453.291277 type=1 ID=5 body=2
+Send verified UARP request: bytes=16/16
+EARBUD STATE RX uptime=12453.388664 primary_code=2 secondary_code=2
+UARP RX uptime=12453.389784 type=5 length=30 ID=5
+UARP RX uptime=12453.401142 type=2 length=6 ID=6
+HOLD phase=open_baseline seconds=3.2 versions=2/2 accel=197 arrival_minus_sensor=12232.893
+PROBE WX service=10 report_len=28 count=201 data=01317500004d4c0100bf960000ff0a000000045e9c34250d00000000
+EARBUD STATE RX uptime=12453.662368 primary_code=2 secondary_code=2
+HOLD phase=open_baseline seconds=3.5 versions=2/2 accel=245 arrival_minus_sensor=12232.899
+STEP lid closed uptime=12453.805
+PROBE WX service=11 report_len=28 count=401 data=01d0f05a01ccc07aff2dd23701000b000000a5065aed2e0d00000000
+PROBE WX service=10 report_len=28 count=401 data=01e58001006a83ffffd9c8ffff030b0000002461317c340d00000000
+UARP TX uptime=12454.428044 type=1 ID=6 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12454.443643 type=2 length=6 ID=7
+HOLD phase=closed_confirmed seconds=4.5 versions=3/3 accel=452 arrival_minus_sensor=12232.896
+PROBE WX service=11 report_len=28 count=601 data=017b0fb8ff5b2fd6fffc35b8ff010b000000c509ef343e0d00000000
+UARP RX uptime=12455.246093 type=23 length=2 ID=8
+UARP TX uptime=12455.266212 type=24 ID=7 body=4
+Send verified UARP request: bytes=18/18
+CASE TX uptime=12455.266255 type=1 ID=1 bytes=8 total_bytes=8
+UARP TX uptime=12455.266274 type=27 ID=8 body=10
+Send verified UARP request: bytes=24/24
+CASE HEADER RX uptime=12455.374816 endpoint=1 type=2 ID=1 body=6
+UARP RX uptime=12455.374826 type=27 length=14 ID=9
+CASE HEADER RX uptime=12455.376014 endpoint=1 type=5 ID=2 body=30 MTIC
+UARP RX uptime=12455.376023 type=27 length=38 ID=10
+CASE TX uptime=12455.394801 type=3 ID=2 bytes=10 total_bytes=18
+UARP TX uptime=12455.394812 type=27 ID=9 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=10 report_len=28 count=601 data=01b36301004ef300001de8feffff0a0000004464c6c3430d00000000
+UARP TX uptime=12455.459651 type=1 ID=10 body=2
+Send verified UARP request: bytes=16/16
+CASE HEADER RX uptime=12455.469851 endpoint=1 type=4 ID=3 body=32
+UARP RX uptime=12455.469859 type=27 length=40 ID=11
+UARP RX uptime=12455.471086 type=2 length=6 ID=12
+CASE MODEL NAME "Wireless Charging Case"
+CASE TX uptime=12455.480046 type=13 ID=3 bytes=36 total_bytes=54
+UARP TX uptime=12455.480055 type=27 ID=11 body=38
+Send verified UARP request: bytes=52/52
+CASE MTIC receipt ACK asset=1 length=189; analytics may be consumed
+HOLD phase=closed_confirmed seconds=5.5 versions=4/4 accel=656 arrival_minus_sensor=12232.876
+PROBE WX service=11 report_len=28 count=801 data=01fca00300e8e0fbff29f0feff030b000000e50c847c4d0d00000000
+PROBE WX service=10 report_len=28 count=801 data=01d75b0100a48c0000ae72ffff020b00000064675b0b530d00000000
+CASE TX uptime=12456.498636 type=3 ID=4 bytes=10 total_bytes=64
+UARP TX uptime=12456.498671 type=27 ID=12 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12456.498936 type=1 ID=13 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12456.517350 type=2 length=6 ID=13
+CASE HEADER RX uptime=12456.596106 endpoint=1 type=4 ID=4 body=32
+UARP RX uptime=12456.596121 type=27 length=40 ID=14
+HOLD phase=closed_confirmed seconds=6.5 versions=5/5 accel=859 arrival_minus_sensor=12232.875
+PROBE WX service=11 report_len=28 count=1001 data=01afa21500daac9c00943c2f00020b000000051019c45c0d00000000
+PROBE DESC RX descriptor=0x00000400 size=52 head=060000064150000000800000414f500000800000525450000080000042544d0000800000445350310080000044535032
+PROBE WX service=10 report_len=28 count=1001 data=016d470100406a0000803e0000000b000000846af052620d00000000
+PROBE OPCODE RX 0x0c bytes=040004000c009e9ad28404380002
+PROBE OPCODE RX 0x08 bytes=04000400080001000000
+CASE TX uptime=12457.498902 type=3 ID=5 bytes=10 total_bytes=74
+UARP TX uptime=12457.498926 type=27 ID=14 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12457.524068 type=1 ID=15 body=2
+Send verified UARP request: bytes=16/16
+EARBUD STATE RX uptime=12457.535781 primary_code=2 secondary_code=3
+HOLD phase=closed_confirmed seconds=7.3 versions=5/6 accel=1013 arrival_minus_sensor=12232.880
+UARP RX uptime=12457.553689 type=2 length=6 ID=15
+CASE HEADER RX uptime=12457.602373 endpoint=1 type=4 ID=5 body=32
+UARP RX uptime=12457.602385 type=27 length=40 ID=16
+PROBE OPCODE RX 0x04 bytes=04000400040003040164010102016401010801360201
+PROBE WX service=11 report_len=28 count=1201 data=015dac0000589a02005a160000010b0000005d137e1d6d0d00000000
+STEP pointing uptime=12458.439
+CASE TX uptime=12458.523844 type=3 ID=6 bytes=10 total_bytes=84
+UARP TX uptime=12458.523859 type=27 ID=16 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=10 report_len=28 count=1201 data=016b540100ecf2ffff1bbd0000000b000000dc6d55ac720d00000000
+HOLD phase=closed_confirmed seconds=8.4 versions=6/6 accel=1211 arrival_minus_sensor=12232.890
+CASE HEADER RX uptime=12458.573508 endpoint=1 type=4 ID=6 body=32
+UARP RX uptime=12458.573516 type=27 length=40 ID=17
+UARP TX uptime=12458.587029 type=1 ID=17 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12458.598529 type=2 length=6 ID=18
+PROBE WX service=11 report_len=28 count=1401 data=01641b00000dad0100e64a0100020b0000007d1612657c0d00000000
+PROBE WX service=10 report_len=28 count=1401 data=017a4f0100f5eaffff2dc60000fd0a000000fc70eaf3810d00000000
+CASE TX uptime=12459.539313 type=3 ID=7 bytes=10 total_bytes=94
+UARP TX uptime=12459.539328 type=27 ID=18 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=9.4 versions=7/7 accel=1417 arrival_minus_sensor=12232.874
+UARP TX uptime=12459.632508 type=1 ID=19 body=2
+Send verified UARP request: bytes=16/16
+CASE HEADER RX uptime=12459.674811 endpoint=1 type=4 ID=7 body=32
+UARP RX uptime=12459.674821 type=27 length=40 ID=19
+UARP RX uptime=12459.719963 type=2 length=6 ID=20
+PROBE WX service=11 report_len=28 count=1601 data=01367100007fe001004cdc0000020b0000009d19a7ac8b0d00000000
+PROBE WX service=10 report_len=28 count=1601 data=01dd4f010061eaffffbbc60000000b0000001c747e3b910d00000000
+CASE TX uptime=12460.541046 type=3 ID=8 bytes=10 total_bytes=104
+UARP TX uptime=12460.541077 type=27 ID=20 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=10.4 versions=8/8 accel=1607 arrival_minus_sensor=12232.876
+CASE HEADER RX uptime=12460.653631 endpoint=1 type=4 ID=8 body=32
+UARP RX uptime=12460.653651 type=27 length=40 ID=21
+UARP TX uptime=12460.737958 type=1 ID=21 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12460.757370 type=2 length=6 ID=22
+PROBE OPCODE RX 0x04 bytes=04000400040003040164010102010004010801360201
+PROBE WX service=11 report_len=28 count=1801 data=01177e000000880100df7d0000020b000000bd1c3cf49a0d00000000
+PROBE WX service=10 report_len=28 count=1801 data=01584d010025ecffffb9c40000000b0000003c771383a00d00000000
+CASE TX uptime=12461.541676 type=3 ID=9 bytes=10 total_bytes=114
+UARP TX uptime=12461.541703 type=27 ID=22 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12461.581144 endpoint=1 type=4 ID=9 body=32
+UARP RX uptime=12461.581164 type=27 length=40 ID=23
+HOLD phase=closed_confirmed seconds=11.4 versions=9/9 accel=1819 arrival_minus_sensor=12232.870
+UARP TX uptime=12461.764557 type=1 ID=23 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12461.774969 type=2 length=6 ID=24
+PROBE WX service=11 report_len=28 count=2001 data=01ae5600000cfa00007dc60100ff0a000000dd1fd03baa0d00000000
+READS 1050, mean 0.5 ms, longest 8.4 ms
+PROBE WX service=10 report_len=28 count=2001 data=01ed55010045f6ffff69c30000020b0000005c7aa8caaf0d00000000
+CASE TX uptime=12462.547819 type=3 ID=10 bytes=10 total_bytes=124
+UARP TX uptime=12462.547846 type=27 ID=24 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12462.591163 endpoint=1 type=4 ID=10 body=32
+UARP RX uptime=12462.591179 type=27 length=40 ID=25
+HOLD phase=closed_confirmed seconds=12.4 versions=10/10 accel=2022 arrival_minus_sensor=12232.874
+UARP TX uptime=12462.788415 type=1 ID=25 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12462.796149 type=2 length=6 ID=26
+PROBE WX service=11 report_len=28 count=2201 data=017b9906000adbfaff80370500fe0a000000fd226583b90d00000000
+PROBE WX service=10 report_len=28 count=2201 data=018a560100d2eaffffc08c0000fe0a0000007c7d3c12bf0d00000000
+CASE TX uptime=12463.568152 type=3 ID=11 bytes=10 total_bytes=134
+UARP TX uptime=12463.568179 type=27 ID=26 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=13.4 versions=11/11 accel=2223 arrival_minus_sensor=12232.871
+CASE HEADER RX uptime=12463.636119 endpoint=1 type=4 ID=11 body=32
+UARP RX uptime=12463.636135 type=27 length=40 ID=27
+UARP TX uptime=12463.809359 type=1 ID=27 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12463.818046 type=2 length=6 ID=28
+PROBE WX service=11 report_len=28 count=2401 data=016615ffffddf32100be180400fe0a0000001d26f9cac80d00000000
+PROBE WX service=10 report_len=28 count=2401 data=01625401006bf8ffffc9ba0000000b0000009c80d059ce0d00000000
+CASE TX uptime=12464.579751 type=3 ID=12 bytes=10 total_bytes=144
+UARP TX uptime=12464.579767 type=27 ID=28 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=14.4 versions=12/12 accel=2425 arrival_minus_sensor=12232.874
+CASE HEADER RX uptime=12464.682298 endpoint=1 type=4 ID=12 body=32
+UARP RX uptime=12464.682309 type=27 length=40 ID=29
+UARP TX uptime=12464.838419 type=1 ID=29 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12464.862298 type=2 length=6 ID=30
+PROBE WX service=11 report_len=28 count=2601 data=0157090000eab9010020000100ff0a0000003d298e12d80d00000000
+PROBE WX service=10 report_len=28 count=2601 data=0183570100c6f3ffff2abc0000fd0a000000bc8365a1dd0d00000000
+CASE TX uptime=12465.594098 type=3 ID=13 bytes=10 total_bytes=154
+UARP TX uptime=12465.594141 type=27 ID=30 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=15.4 versions=13/13 accel=2625 arrival_minus_sensor=12232.875
+CASE HEADER RX uptime=12465.723658 endpoint=1 type=4 ID=13 body=32
+UARP RX uptime=12465.723677 type=27 length=40 ID=31
+UARP TX uptime=12465.894367 type=1 ID=31 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12465.913693 type=2 length=6 ID=32
+PROBE WX service=11 report_len=28 count=2801 data=01d212ffff598b00003be0f9ffff0a0000005d2c225ae70d00000000
+PROBE WX service=10 report_len=28 count=2801 data=015155010052fbffff75b90000010b000000dc86f9e8ec0d00000000
+CASE TX uptime=12466.605957 type=3 ID=14 bytes=10 total_bytes=164
+UARP TX uptime=12466.605983 type=27 ID=32 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=16.5 versions=14/14 accel=2828 arrival_minus_sensor=12232.884
+CASE HEADER RX uptime=12466.652364 endpoint=1 type=4 ID=14 body=32
+UARP RX uptime=12466.652373 type=27 length=40 ID=33
+UARP TX uptime=12466.934585 type=1 ID=33 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12466.954996 type=2 length=6 ID=34
+PROBE WX service=11 report_len=28 count=3001 data=01fe9902005be9080066000400fd0a0000007d2fb6a1f60d00000000
+PROBE WX service=10 report_len=28 count=3001 data=010f4d01009bffffff5bc10000fd0a000000fc898d30fc0d00000000
+CASE TX uptime=12467.625481 type=3 ID=15 bytes=10 total_bytes=174
+UARP TX uptime=12467.625507 type=27 ID=34 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=17.5 versions=15/15 accel=3034 arrival_minus_sensor=12232.871
+CASE HEADER RX uptime=12467.692467 endpoint=1 type=4 ID=15 body=32
+UARP RX uptime=12467.692485 type=27 length=40 ID=35
+UARP TX uptime=12467.968335 type=1 ID=35 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12467.984972 type=2 length=6 ID=36
+PROBE WX service=11 report_len=28 count=3201 data=0125d3ffffb327020033c40100fc0a0000009d324ae9050e00000000
+PROBE WX service=10 report_len=28 count=3201 data=01c15601003ff5ffffc2be0000000b0000001c8d21780b0e00000000
+CASE TX uptime=12468.632239 type=3 ID=16 bytes=10 total_bytes=184
+UARP TX uptime=12468.632268 type=27 ID=36 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=18.5 versions=16/16 accel=3234 arrival_minus_sensor=12232.873
+CASE HEADER RX uptime=12468.732295 endpoint=1 type=4 ID=16 body=32
+UARP RX uptime=12468.732302 type=27 length=40 ID=37
+UARP TX uptime=12468.998342 type=1 ID=37 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12469.011077 type=2 length=6 ID=38
+PROBE WX service=11 report_len=28 count=3401 data=014eedffff660d0300152a0100fe0a000000bd35de30150e00000000
+PROBE WX service=10 report_len=28 count=3401 data=0166540100e1f2ffff65ba0000010b0000003c90b5bf1a0e00000000
+CASE TX uptime=12469.653212 type=3 ID=17 bytes=10 total_bytes=194
+UARP TX uptime=12469.653245 type=27 ID=38 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=19.5 versions=17/17 accel=3431 arrival_minus_sensor=12232.875
+CASE HEADER RX uptime=12469.773636 endpoint=1 type=4 ID=17 body=32
+UARP RX uptime=12469.773650 type=27 length=40 ID=39
+UARP TX uptime=12470.023048 type=1 ID=39 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12470.056075 type=2 length=6 ID=40
+PROBE WX service=11 report_len=28 count=3601 data=01aeeb000052190100d2c7feff000b000000dd387278240e00000000
+PROBE WX service=10 report_len=28 count=3601 data=01ca56010098f4ffffe4b80000ff0a0000005c9349072a0e00000000
+CASE TX uptime=12470.656962 type=3 ID=18 bytes=10 total_bytes=204
+UARP TX uptime=12470.656977 type=27 ID=40 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=20.5 versions=18/18 accel=3631 arrival_minus_sensor=12232.886
+CASE HEADER RX uptime=12470.733880 endpoint=1 type=4 ID=18 body=32
+UARP RX uptime=12470.733889 type=27 length=40 ID=41
+PROBE OPCODE RX 0x0c bytes=040004000c00319cbbdbc7c00101
+PROBE OPCODE RX 0x02 bytes=0400040002001e010e020204010000001002400103020000000a010f0109010b0107010000005002
+PROBE OPCODE RX 0x1d bytes=040004001d0002ed000800485541574549004133343431004170706c6520496e632e004d35483947
+PROBE OPCODE RX 0x1d bytes=040004001d0002e2000400485541574549004133343431004170706c6520496e632e004d35483947
+PROBE OPCODE RX 0x09 bytes=0400040009000d030000000400040009001800000000
+PROBE OPCODE RX 0x09 bytes=0400040009001800000000
+PROBE OPCODE RX 0x09 bytes=0400040009001700000000
+PROBE OPCODE RX 0x4e bytes=040004004e000200000000000000
+PROBE OPCODE RX 0x63 bytes=04000400630005000102336434
+UARP TX uptime=12471.069591 type=1 ID=41 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12471.102385 type=2 length=6 ID=42
+PROBE WX service=11 report_len=28 count=3801 data=019cc4000006000100368f0000ff0a000000353cd5d1340e00000000
+PROBE WX service=10 report_len=28 count=3801 data=01ec5501005ff0ffff83b90000fd0a000000b8963b743a0e00000000
+CASE TX uptime=12471.658794 type=3 ID=19 bytes=10 total_bytes=214
+UARP TX uptime=12471.658808 type=27 ID=42 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=21.5 versions=19/19 accel=3819 arrival_minus_sensor=12232.875
+CASE HEADER RX uptime=12471.733706 endpoint=1 type=4 ID=19 body=32
+UARP RX uptime=12471.733725 type=27 length=40 ID=43
+UARP TX uptime=12472.132444 type=1 ID=43 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12472.154929 type=2 length=6 ID=44
+PROBE WX service=11 report_len=28 count=4001 data=011ecbffff79480100751a0100fe0a000000553f6919440e00000000
+READS 1201, mean 0.6 ms, longest 7.6 ms
+PROBE WX service=10 report_len=28 count=4001 data=0159550100bef1ffff39c40000fd0a000000d899cfbb490e00000000
+CASE TX uptime=12472.668163 type=3 ID=20 bytes=10 total_bytes=224
+UARP TX uptime=12472.668193 type=27 ID=44 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=22.5 versions=20/20 accel=4019 arrival_minus_sensor=12232.873
+CASE HEADER RX uptime=12472.758705 endpoint=1 type=4 ID=20 body=32
+UARP RX uptime=12472.758721 type=27 length=40 ID=45
+UARP TX uptime=12473.188489 type=1 ID=45 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12473.204840 type=2 length=6 ID=46
+PROBE WX service=11 report_len=28 count=4201 data=013a4b0000f8d901009b9f0000fd0a0000007542fd60530e00000000
+PROBE WX service=10 report_len=28 count=4201 data=012c530100a2f4fffffdc10000fa0a000000f89c6203590e00000000
+CASE TX uptime=12473.669964 type=3 ID=21 bytes=10 total_bytes=234
+UARP TX uptime=12473.669982 type=27 ID=46 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=23.5 versions=21/21 accel=4220 arrival_minus_sensor=12232.874
+CASE HEADER RX uptime=12473.734908 endpoint=1 type=4 ID=21 body=32
+UARP RX uptime=12473.734914 type=27 length=40 ID=47
+UARP TX uptime=12474.218490 type=1 ID=47 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=11 report_len=28 count=4401 data=01e94d0100d4c30900a4090600fd0a000000954590a8620e00000000
+UARP RX uptime=12474.243617 type=2 length=6 ID=48
+PROBE WX service=10 report_len=28 count=4401 data=014c5a010078fcfffffdd30000fe0a00000018a0f64a680e00000000
+CASE TX uptime=12474.681981 type=3 ID=22 bytes=10 total_bytes=244
+UARP TX uptime=12474.682004 type=27 ID=48 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=24.5 versions=22/22 accel=4423 arrival_minus_sensor=12232.875
+CASE HEADER RX uptime=12474.731180 endpoint=1 type=4 ID=22 body=32
+UARP RX uptime=12474.731198 type=27 length=40 ID=49
+UARP TX uptime=12475.267050 type=1 ID=49 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=11 report_len=28 count=4601 data=01f99d170088e07900bf59d3fffc0a000000b54824f0710e00000000
+UARP RX uptime=12475.298675 type=2 length=6 ID=50
+PROBE WX service=10 report_len=28 count=4601 data=0112d90000db1b000073620100fd0a00000038a38992770e00000000
+CASE TX uptime=12475.698870 type=3 ID=23 bytes=10 total_bytes=254
+UARP TX uptime=12475.698901 type=27 ID=50 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=25.5 versions=23/23 accel=4626 arrival_minus_sensor=12232.878
+CASE HEADER RX uptime=12475.781133 endpoint=1 type=4 ID=23 body=32
+UARP RX uptime=12475.781150 type=27 length=40 ID=51
+PROBE WX service=11 report_len=28 count=4801 data=01f1e61800ef9dc7ff30afeefffc0a000000d54bb737810e00000000
+UARP TX uptime=12476.320009 type=1 ID=51 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12476.351207 type=2 length=6 ID=52
+PROBE WX service=10 report_len=28 count=4801 data=01c0fe00005979000059420100fc0a00000058a61cda860e00000000
+CASE TX uptime=12476.698958 type=3 ID=24 bytes=10 total_bytes=264
+UARP TX uptime=12476.698982 type=27 ID=52 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=26.5 versions=24/24 accel=4829 arrival_minus_sensor=12232.874
+CASE HEADER RX uptime=12476.819924 endpoint=1 type=4 ID=24 body=32
+UARP RX uptime=12476.819942 type=27 length=40 ID=53
+PROBE WX service=11 report_len=28 count=5001 data=011e1cffff8085f9ffcd410600fb0a000000f54e4a7f900e00000000
+UARP TX uptime=12477.377877 type=1 ID=53 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12477.438677 type=2 length=6 ID=54
+PROBE WX service=10 report_len=28 count=5001 data=018bf80000354e000028250100fc0a000000aca9f01f970e00000000
+CASE TX uptime=12477.707201 type=3 ID=25 bytes=10 total_bytes=274
+UARP TX uptime=12477.707229 type=27 ID=54 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=27.6 versions=25/25 accel=5018 arrival_minus_sensor=12232.871
+CASE HEADER RX uptime=12477.771234 endpoint=1 type=4 ID=25 body=32
+UARP RX uptime=12477.771253 type=27 length=40 ID=55
+PROBE WX service=11 report_len=28 count=5201 data=01c302020084c4fbff9478f9fffc0a00000049521ec5a00e00000000
+UARP TX uptime=12478.449014 type=1 ID=55 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12478.464932 type=2 length=6 ID=56
+PROBE WX service=10 report_len=28 count=5201 data=0177f80000345f0000620f0100fb0a000000ccac8367a60e00000000
+CASE TX uptime=12478.721105 type=3 ID=26 bytes=10 total_bytes=284
+UARP TX uptime=12478.721132 type=27 ID=56 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=28.6 versions=26/26 accel=5222 arrival_minus_sensor=12232.871
+CASE HEADER RX uptime=12478.782436 endpoint=1 type=4 ID=26 body=32
+UARP RX uptime=12478.782452 type=27 length=40 ID=57
+PROBE WX service=11 report_len=28 count=5401 data=018f5c0700e743080069580000fc0a0000006955b10cb00e00000000
+UARP TX uptime=12479.487020 type=1 ID=57 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12479.538698 type=2 length=6 ID=58
+PROBE WX service=10 report_len=28 count=5401 data=0147da0000636e000027f40000fc0a000000ecaf16afb50e00000000
+CASE TX uptime=12479.740545 type=3 ID=27 bytes=10 total_bytes=294
+UARP TX uptime=12479.740575 type=27 ID=58 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=29.6 versions=27/27 accel=5425 arrival_minus_sensor=12232.873
+CASE HEADER RX uptime=12479.793655 endpoint=1 type=4 ID=27 body=32
+UARP RX uptime=12479.793673 type=27 length=40 ID=59
+PROBE WX service=11 report_len=28 count=5601 data=01375d16005b265d0052dee3fffb0a00000089584454bf0e00000000
+UARP TX uptime=12480.571917 type=1 ID=59 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12480.583689 type=2 length=6 ID=60
+PROBE WX service=10 report_len=28 count=5601 data=01e82001002e380000e5f70000fa0a0000000cb3a9f6c40e00000000
+CASE TX uptime=12480.750945 type=3 ID=28 bytes=10 total_bytes=304
+UARP TX uptime=12480.750981 type=27 ID=60 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=30.6 versions=28/28 accel=5626 arrival_minus_sensor=12232.873
+CASE HEADER RX uptime=12480.866181 endpoint=1 type=4 ID=28 body=32
+UARP RX uptime=12480.866199 type=27 length=40 ID=61
+PROBE WX service=11 report_len=28 count=5801 data=01a3c9feffad4e0d00278a0200fc0a000000a95bd79bce0e00000000
+UARP TX uptime=12481.600308 type=1 ID=61 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12481.627481 type=2 length=6 ID=62
+PROBE WX service=10 report_len=28 count=5801 data=01e7060100dd090000dd220100fb0a0000002cb63c3ed40e00000000
+CASE TX uptime=12481.769492 type=3 ID=29 bytes=10 total_bytes=314
+UARP TX uptime=12481.769520 type=27 ID=62 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12481.794994 endpoint=1 type=4 ID=29 body=32
+UARP RX uptime=12481.795012 type=27 length=40 ID=63
+HOLD phase=closed_confirmed seconds=31.6 versions=29/29 accel=5829 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=6001 data=0162c10700c6a80300686ffafff80a000000c95e6ae3dd0e00000000
+READS 1208, mean 0.5 ms, longest 2.0 ms
+UARP TX uptime=12482.647567 type=1 ID=63 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=10 report_len=28 count=6001 data=01c2f80000d3200000352a0100f90a0000004cb9cf85e30e00000000
+UARP RX uptime=12482.693619 type=2 length=6 ID=64
+CASE TX uptime=12482.776484 type=3 ID=30 bytes=10 total_bytes=324
+UARP TX uptime=12482.776516 type=27 ID=64 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=32.6 versions=30/30 accel=6030 arrival_minus_sensor=12232.870
+CASE HEADER RX uptime=12482.820125 endpoint=1 type=4 ID=30 body=32
+UARP RX uptime=12482.820133 type=27 length=40 ID=65
+PROBE WX service=11 report_len=28 count=6201 data=018a97010034bf0200b533fefffa0a000000e961fd2aed0e00000000
+PROBE WX service=10 report_len=28 count=6201 data=01abf30000351700003b290100fa0a0000006cbc62cdf20e00000000
+UARP TX uptime=12483.716939 type=1 ID=65 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12483.731257 type=2 length=6 ID=66
+CASE TX uptime=12483.780539 type=3 ID=31 bytes=10 total_bytes=334
+UARP TX uptime=12483.780573 type=27 ID=66 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=33.6 versions=31/31 accel=6232 arrival_minus_sensor=12232.873
+CASE HEADER RX uptime=12483.852472 endpoint=1 type=4 ID=31 body=32
+UARP RX uptime=12483.852492 type=27 length=40 ID=67
+PROBE WX service=11 report_len=28 count=6401 data=0174fbfeff8fce01002b6e0500f80a00000009658f72fc0e00000000
+PROBE WX service=10 report_len=28 count=6401 data=01e5f80000fb050000d82a0100f90a0000008cbff414020f00000000
+UARP TX uptime=12484.745351 type=1 ID=67 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12484.781208 type=2 length=6 ID=68
+CASE TX uptime=12484.790552 type=3 ID=32 bytes=10 total_bytes=344
+UARP TX uptime=12484.790584 type=27 ID=68 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=34.6 versions=32/32 accel=6430 arrival_minus_sensor=12232.897
+CASE HEADER RX uptime=12484.882459 endpoint=1 type=4 ID=32 body=32
+UARP RX uptime=12484.882472 type=27 length=40 ID=69
+PROBE WX service=11 report_len=28 count=6601 data=01242ffeffe43c01004eaafffffa0a000000296822ba0b0f00000000
+PROBE WX service=10 report_len=28 count=6601 data=01ccf90000ad000000e22c0100fa0a000000acc2875c110f00000000
+CASE TX uptime=12485.790825 type=3 ID=33 bytes=10 total_bytes=354
+UARP TX uptime=12485.790857 type=27 ID=69 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12485.791172 type=1 ID=70 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12485.827442 type=2 length=6 ID=70
+HOLD phase=closed_confirmed seconds=35.7 versions=33/33 accel=6638 arrival_minus_sensor=12232.875
+CASE HEADER RX uptime=12485.923612 endpoint=1 type=4 ID=33 body=32
+UARP RX uptime=12485.923620 type=27 length=40 ID=71
+PROBE WX service=11 report_len=28 count=6801 data=012ba50000485b0000a49ffffff70a000000496bb4011b0f00000000
+PROBE WX service=10 report_len=28 count=6801 data=01f4f80000870300002a2b0100f50a000000ccc519a4200f00000000
+CASE TX uptime=12486.802598 type=3 ID=34 bytes=10 total_bytes=364
+UARP TX uptime=12486.802614 type=27 ID=71 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12486.843971 type=1 ID=72 body=2
+Send verified UARP request: bytes=16/16
+HOLD phase=closed_confirmed seconds=36.7 versions=33/34 accel=6836 arrival_minus_sensor=12232.871
+CASE HEADER RX uptime=12486.873709 endpoint=1 type=4 ID=34 body=32
+UARP RX uptime=12486.873723 type=27 length=40 ID=72
+UARP RX uptime=12486.874889 type=2 length=6 ID=73
+PROBE WX service=11 report_len=28 count=7001 data=01a1fa0000416d0100a5bc0100f80a000000696e47492a0f00000000
+PROBE WX service=10 report_len=28 count=7001 data=01bbf900003d010000532d0100fa0a000000ecc8aceb2f0f00000000
+CASE TX uptime=12487.817113 type=3 ID=35 bytes=10 total_bytes=374
+UARP TX uptime=12487.817141 type=27 ID=73 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12487.883629 endpoint=1 type=4 ID=35 body=32
+UARP RX uptime=12487.883640 type=27 length=40 ID=74
+HOLD phase=closed_confirmed seconds=37.7 versions=34/34 accel=7043 arrival_minus_sensor=12232.877
+UARP TX uptime=12487.908013 type=1 ID=74 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12487.928693 type=2 length=6 ID=75
+PROBE WX service=11 report_len=28 count=7201 data=0186d8ffffa1300200ff4cfefff60a0000008971d990390f00000000
+PROBE WX service=10 report_len=28 count=7201 data=013cf900001c0700009d2a0100fa0a0000000ccc3e333f0f00000000
+CASE TX uptime=12488.817906 type=3 ID=36 bytes=10 total_bytes=384
+UARP TX uptime=12488.817943 type=27 ID=75 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=38.7 versions=35/35 accel=7241 arrival_minus_sensor=12232.892
+CASE HEADER RX uptime=12488.932439 endpoint=1 type=4 ID=36 body=32
+UARP RX uptime=12488.932457 type=27 length=40 ID=76
+UARP TX uptime=12488.951203 type=1 ID=76 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12488.982422 type=2 length=6 ID=77
+PROBE WX service=11 report_len=28 count=7401 data=0142b300006a0f0200c2dafffff60a000000a9746bd8480f00000000
+PROBE WX service=10 report_len=28 count=7401 data=01dcf90000ce090000ff290100f70a0000002ccfd17a4e0f00000000
+CASE TX uptime=12489.821327 type=3 ID=37 bytes=10 total_bytes=394
+UARP TX uptime=12489.821354 type=27 ID=77 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12489.847473 endpoint=1 type=4 ID=37 body=32
+UARP RX uptime=12489.847491 type=27 length=40 ID=78
+HOLD phase=closed_confirmed seconds=39.7 versions=36/36 accel=7445 arrival_minus_sensor=12232.874
+UARP TX uptime=12490.017117 type=1 ID=78 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12490.027473 type=2 length=6 ID=79
+PROBE WX service=11 report_len=28 count=7601 data=01388e0000f5bf02007fb60000f80a000000c977fe1f580f00000000
+PROBE WX service=10 report_len=28 count=7601 data=01c2f80000640c0000ed2a0100f80a0000004cd263c25d0f00000000
+CASE TX uptime=12490.841034 type=3 ID=38 bytes=10 total_bytes=404
+UARP TX uptime=12490.841063 type=27 ID=79 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12490.897481 endpoint=1 type=4 ID=38 body=32
+UARP RX uptime=12490.897501 type=27 length=40 ID=80
+HOLD phase=closed_confirmed seconds=40.7 versions=37/37 accel=7653 arrival_minus_sensor=12232.882
+UARP TX uptime=12491.053144 type=1 ID=80 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12491.062459 type=2 length=6 ID=81
+PROBE WX service=11 report_len=28 count=7801 data=016c4b00006da20200f8db0000f80a000000e97a9067670f00000000
+PROBE WX service=10 report_len=28 count=7801 data=01eff70000040c00008b2c0100f60a0000006cd5f5096d0f00000000
+CASE TX uptime=12491.852876 type=3 ID=39 bytes=10 total_bytes=414
+UARP TX uptime=12491.852907 type=27 ID=81 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12491.928733 endpoint=1 type=4 ID=39 body=32
+UARP RX uptime=12491.928751 type=27 length=40 ID=82
+HOLD phase=closed_confirmed seconds=41.8 versions=38/38 accel=7857 arrival_minus_sensor=12232.872
+UARP TX uptime=12492.092509 type=1 ID=82 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12492.127503 type=2 length=6 ID=83
+READS 1165, mean 0.7 ms, longest 7.7 ms
+PROBE WX service=11 report_len=28 count=8001 data=01559f000042d0010043ec0100f50a000000097e22af760f00000000
+PROBE WX service=10 report_len=28 count=8001 data=01e1fd000064070000bd2a0100f70a0000008cd887517c0f00000000
+CASE TX uptime=12492.860188 type=3 ID=40 bytes=10 total_bytes=424
+UARP TX uptime=12492.860204 type=27 ID=83 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=42.8 versions=39/39 accel=8054 arrival_minus_sensor=12232.889
+CASE HEADER RX uptime=12492.987496 endpoint=1 type=4 ID=40 body=32
+UARP RX uptime=12492.987505 type=27 length=40 ID=84
+UARP TX uptime=12493.149139 type=1 ID=84 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12493.186239 type=2 length=6 ID=85
+PROBE WX service=11 report_len=28 count=8201 data=01975d0000332b02009bff0000f70a0000002981b4f6850f00000000
+PROBE WX service=10 report_len=28 count=8201 data=0172f9000037060000792c0100f70a000000acdb19998b0f00000000
+CASE TX uptime=12493.881394 type=3 ID=41 bytes=10 total_bytes=434
+UARP TX uptime=12493.881418 type=27 ID=85 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12493.908757 endpoint=1 type=4 ID=41 body=32
+UARP RX uptime=12493.908773 type=27 length=40 ID=86
+HOLD phase=closed_confirmed seconds=43.8 versions=40/40 accel=8260 arrival_minus_sensor=12232.883
+UARP TX uptime=12494.203802 type=1 ID=86 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12494.242514 type=2 length=6 ID=87
+PROBE WX service=11 report_len=28 count=8401 data=01a1ebfbff82720a008f0f0500f60a0000004984463e950f00000000
+PROBE WX service=10 report_len=28 count=8401 data=01c2ea000077f1ffffd5360100f70a000000ccdeabe09a0f00000000
+CASE TX uptime=12494.883630 type=3 ID=42 bytes=10 total_bytes=444
+UARP TX uptime=12494.883658 type=27 ID=87 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12494.930008 endpoint=1 type=4 ID=42 body=32
+UARP RX uptime=12494.930028 type=27 length=40 ID=88
+HOLD phase=closed_confirmed seconds=44.8 versions=41/41 accel=8463 arrival_minus_sensor=12232.873
+UARP TX uptime=12495.254013 type=1 ID=88 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12495.262507 type=2 length=6 ID=89
+PROBE WX service=11 report_len=28 count=8601 data=010924feff5c0e070082da0200f60a0000006987d885a40f00000000
+PROBE WX service=10 report_len=28 count=8601 data=0184df0000d5efffff043d0100f70a000000ece13d28aa0f00000000
+CASE TX uptime=12495.887711 type=3 ID=43 bytes=10 total_bytes=454
+UARP TX uptime=12495.887735 type=27 ID=89 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12495.973743 endpoint=1 type=4 ID=43 body=32
+UARP RX uptime=12495.973768 type=27 length=40 ID=90
+HOLD phase=closed_confirmed seconds=45.8 versions=42/42 accel=8663 arrival_minus_sensor=12232.871
+UARP TX uptime=12496.277493 type=1 ID=90 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12496.307478 type=2 length=6 ID=91
+PROBE WX service=11 report_len=28 count=8801 data=01052e03007e8efefff1c60100f60a000000898a6acdb30f00000000
+PROBE WX service=10 report_len=28 count=8801 data=017f0a010029d5ffff3d230100f70a0000000ce5ce6fb90f00000000
+CASE TX uptime=12496.895387 type=3 ID=44 bytes=10 total_bytes=464
+UARP TX uptime=12496.895418 type=27 ID=91 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=46.8 versions=43/43 accel=8862 arrival_minus_sensor=12232.875
+CASE HEADER RX uptime=12497.023801 endpoint=1 type=4 ID=44 body=32
+UARP RX uptime=12497.023817 type=27 length=40 ID=92
+UARP TX uptime=12497.327274 type=1 ID=92 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=11 report_len=28 count=9001 data=01c586000046a8ffff33d30000f60a000000a98dfb14c30f00000000
+UARP RX uptime=12497.337525 type=2 length=6 ID=93
+PROBE WX service=10 report_len=28 count=9001 data=013fdf000031f1ffffe83d0100f40a0000002ce860b7c80f00000000
+CASE TX uptime=12497.902681 type=3 ID=45 bytes=10 total_bytes=474
+UARP TX uptime=12497.902709 type=27 ID=93 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=47.8 versions=44/44 accel=9065 arrival_minus_sensor=12232.871
+CASE HEADER RX uptime=12498.036229 endpoint=1 type=4 ID=45 body=32
+UARP RX uptime=12498.036245 type=27 length=40 ID=94
+UARP TX uptime=12498.355441 type=1 ID=94 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=11 report_len=28 count=9201 data=01fce9ffffb16902000f400100f80a000000c9908d5cd20f00000000
+UARP RX uptime=12498.376232 type=2 length=6 ID=95
+PROBE WX service=10 report_len=28 count=9201 data=01c0e5000001f7ffff603a0100f50a0000004cebf2fed70f00000000
+CASE TX uptime=12498.908843 type=3 ID=46 bytes=10 total_bytes=484
+UARP TX uptime=12498.908874 type=27 ID=95 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12498.954978 endpoint=1 type=4 ID=46 body=32
+UARP RX uptime=12498.954997 type=27 length=40 ID=96
+HOLD phase=closed_confirmed seconds=48.8 versions=45/45 accel=9261 arrival_minus_sensor=12232.893
+PROBE WX service=11 report_len=28 count=9401 data=01e6e5000017f30100d3acfffff60a000000e9931fa4e10f00000000
+UARP TX uptime=12499.407478 type=1 ID=96 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12499.428636 type=2 length=6 ID=97
+PROBE WX service=10 report_len=28 count=9401 data=0129ea000001f7fffff9360100f60a0000006cee8346e70f00000000
+CASE TX uptime=12499.919135 type=3 ID=47 bytes=10 total_bytes=494
+UARP TX uptime=12499.919164 type=27 ID=97 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12499.988695 endpoint=1 type=4 ID=47 body=32
+UARP RX uptime=12499.988708 type=27 length=40 ID=98
+HOLD phase=closed_confirmed seconds=49.8 versions=46/46 accel=9468 arrival_minus_sensor=12232.871
+PROBE WX service=11 report_len=28 count=9601 data=01fb4e0000fa580100af7e0000f60a0000000997b0ebf00f00000000
+UARP TX uptime=12500.452905 type=1 ID=98 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12500.496406 type=2 length=6 ID=99
+PROBE WX service=10 report_len=28 count=9601 data=017de9000013eeffff13380100f60a0000008cf1158ef60f00000000
+CASE TX uptime=12500.921157 type=3 ID=48 bytes=10 total_bytes=504
+UARP TX uptime=12500.921184 type=27 ID=99 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12501.038720 endpoint=1 type=4 ID=48 body=32
+UARP RX uptime=12501.038740 type=27 length=40 ID=100
+HOLD phase=closed_confirmed seconds=50.8 versions=47/47 accel=9671 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=9801 data=01503900007ad601001d350000f50a000000299a4233001000000000
+UARP TX uptime=12501.521346 type=1 ID=100 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12501.538640 type=2 length=6 ID=101
+PROBE WX service=10 report_len=28 count=9801 data=012fed0000abf9ffff07360100f70a000000acf4a6d5051000000000
+CASE TX uptime=12501.923856 type=3 ID=49 bytes=10 total_bytes=514
+UARP TX uptime=12501.923883 type=27 ID=101 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12501.978743 endpoint=1 type=4 ID=49 body=32
+UARP RX uptime=12501.978759 type=27 length=40 ID=102
+HOLD phase=closed_confirmed seconds=51.9 versions=48/48 accel=9873 arrival_minus_sensor=12232.872
+PROBE WX service=11 report_len=28 count=10001 data=01ba660000263d0100cd5a0000f60a000000499dd37a0f1000000000
+READS 1191, mean 0.6 ms, longest 5.2 ms
+UARP TX uptime=12502.544386 type=1 ID=102 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12502.565013 type=2 length=6 ID=103
+PROBE WX service=10 report_len=28 count=10001 data=01bcec0000abf8ffff7c350100f50a000000ccf7381d151000000000
+CASE TX uptime=12502.941358 type=3 ID=50 bytes=10 total_bytes=524
+UARP TX uptime=12502.941380 type=27 ID=103 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12503.020026 endpoint=1 type=4 ID=50 body=32
+UARP RX uptime=12503.020044 type=27 length=40 ID=104
+HOLD phase=closed_confirmed seconds=52.9 versions=49/49 accel=10076 arrival_minus_sensor=12232.872
+PROBE WX service=11 report_len=28 count=10201 data=01fd1600001dbd01000aaa0000f60a00000069a064c21e1000000000
+UARP TX uptime=12503.588592 type=1 ID=104 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12503.621371 type=2 length=6 ID=105
+PROBE WX service=10 report_len=28 count=10201 data=015fec000047f8ffff2e360100f40a000000ecfac964241000000000
+CASE TX uptime=12503.944033 type=3 ID=51 bytes=10 total_bytes=534
+UARP TX uptime=12503.944063 type=27 ID=105 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12504.062514 endpoint=1 type=4 ID=51 body=32
+UARP RX uptime=12504.062533 type=27 length=40 ID=106
+HOLD phase=closed_confirmed seconds=53.9 versions=50/50 accel=10276 arrival_minus_sensor=12232.875
+PROBE WX service=11 report_len=28 count=10401 data=01fbe9ffff82b1010071550100f50a00000089a3f5092e1000000000
+UARP TX uptime=12504.648576 type=1 ID=106 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12504.661209 type=2 length=6 ID=107
+PROBE WX service=10 report_len=28 count=10401 data=0153ed000067f6ffffba340100f30a0000000cfe5aac331000000000
+CASE TX uptime=12504.945664 type=3 ID=52 bytes=10 total_bytes=544
+UARP TX uptime=12504.945682 type=27 ID=107 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12504.997512 endpoint=1 type=4 ID=52 body=32
+UARP RX uptime=12504.997529 type=27 length=40 ID=108
+HOLD phase=closed_confirmed seconds=54.9 versions=51/51 accel=10474 arrival_minus_sensor=12232.870
+PROBE WX service=11 report_len=28 count=10601 data=015a240000714e0200a051fffff40a000000a9a687513d1000000000
+UARP TX uptime=12505.670525 type=1 ID=108 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=10 report_len=28 count=10601 data=01a0ef000064f8ffffdc320100f40a0000002c01ebf3421000000000
+UARP RX uptime=12505.736254 type=2 length=6 ID=109
+CASE TX uptime=12505.947637 type=3 ID=53 bytes=10 total_bytes=554
+UARP TX uptime=12505.947652 type=27 ID=109 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12506.043781 endpoint=1 type=4 ID=53 body=32
+UARP RX uptime=12506.043799 type=27 length=40 ID=110
+HOLD phase=closed_confirmed seconds=55.9 versions=52/52 accel=10675 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=10801 data=01784001000c1f01001f8afbfff80a000000c9a918994c1000000000
+PROBE WX service=10 report_len=28 count=10801 data=01efee000009f9ffff04340100f40a0000004c047c3b521000000000
+UARP TX uptime=12506.758363 type=1 ID=110 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12506.765001 type=2 length=6 ID=111
+CASE TX uptime=12506.954644 type=3 ID=54 bytes=10 total_bytes=564
+UARP TX uptime=12506.954660 type=27 ID=111 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12507.033746 endpoint=1 type=4 ID=54 body=32
+UARP RX uptime=12507.033760 type=27 length=40 ID=112
+HOLD phase=closed_confirmed seconds=56.9 versions=53/53 accel=10877 arrival_minus_sensor=12232.875
+PROBE WX service=11 report_len=28 count=11001 data=0174bcffff830c020006fa0000f40a000000e9aca9e05b1000000000
+PROBE WX service=10 report_len=28 count=11001 data=01dfef000042f6ffffe2310100f30a0000006c070d83611000000000
+UARP TX uptime=12507.782795 type=1 ID=112 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12507.806261 type=2 length=6 ID=113
+CASE TX uptime=12507.973293 type=3 ID=55 bytes=10 total_bytes=574
+UARP TX uptime=12507.973310 type=27 ID=113 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12508.020016 endpoint=1 type=4 ID=55 body=32
+UARP RX uptime=12508.020032 type=27 length=40 ID=114
+HOLD phase=closed_confirmed seconds=57.9 versions=54/54 accel=11080 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=11201 data=01de87000074b1010071cd0000f20a00000009b03a286b1000000000
+PROBE WX service=10 report_len=28 count=11201 data=01b8ed0000b3f5ffffb1340100f20a0000008c0a9eca701000000000
+UARP TX uptime=12508.843993 type=1 ID=114 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12508.868705 type=2 length=6 ID=115
+CASE TX uptime=12508.993811 type=3 ID=56 bytes=10 total_bytes=584
+UARP TX uptime=12508.993824 type=27 ID=115 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12509.056285 endpoint=1 type=4 ID=56 body=32
+UARP RX uptime=12509.056300 type=27 length=40 ID=116
+HOLD phase=closed_confirmed seconds=58.9 versions=55/55 accel=11277 arrival_minus_sensor=12232.875
+PROBE WX service=11 report_len=28 count=11401 data=019b35000055b2010056d90000f30a00000029b3cb6f7a1000000000
+PROBE WX service=10 report_len=28 count=11401 data=0114ee000053f5ffffba330100f40a000000ac0d2f12801000000000
+UARP TX uptime=12509.890269 type=1 ID=116 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12509.902491 type=2 length=6 ID=117
+CASE TX uptime=12510.015530 type=3 ID=57 bytes=10 total_bytes=594
+UARP TX uptime=12510.015568 type=27 ID=117 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12510.097418 endpoint=1 type=4 ID=57 body=32
+UARP RX uptime=12510.097435 type=27 length=40 ID=118
+HOLD phase=closed_confirmed seconds=59.9 versions=56/56 accel=11482 arrival_minus_sensor=12232.885
+PROBE WX service=11 report_len=28 count=11601 data=016458000023c2010025990000f70a00000049b65cb7891000000000
+PROBE WX service=10 report_len=28 count=11601 data=0162f4000073edffff29330100f40a000000cc10c0598f1000000000
+UARP TX uptime=12510.931620 type=1 ID=118 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12510.952576 type=2 length=6 ID=119
+CASE TX uptime=12511.018225 type=3 ID=58 bytes=10 total_bytes=604
+UARP TX uptime=12511.018262 type=27 ID=119 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12511.046249 endpoint=1 type=4 ID=58 body=32
+UARP RX uptime=12511.046266 type=27 length=40 ID=120
+HOLD phase=closed_confirmed seconds=60.9 versions=57/57 accel=11685 arrival_minus_sensor=12232.871
+PROBE WX service=11 report_len=28 count=11801 data=01ac8e0000be740400c7250000f20a00000069b9edfe981000000000
+PROBE WX service=10 report_len=28 count=11801 data=0117e90000daf4ffff7f3a0100f10a000000ec1351a19e1000000000
+UARP TX uptime=12511.990140 type=1 ID=120 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12512.006260 type=2 length=6 ID=121
+CASE TX uptime=12512.032202 type=3 ID=59 bytes=10 total_bytes=614
+UARP TX uptime=12512.032232 type=27 ID=121 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12512.083779 endpoint=1 type=4 ID=59 body=32
+UARP RX uptime=12512.083797 type=27 length=40 ID=122
+HOLD phase=closed_confirmed seconds=61.9 versions=58/58 accel=11888 arrival_minus_sensor=12232.872
+READS 1171, mean 0.6 ms, longest 6.3 ms
+PROBE WX service=11 report_len=28 count=12001 data=01d13b00008ec70100eec70000f20a00000089bc7d46a81000000000
+PROBE WX service=10 report_len=28 count=12001 data=01b5e900003df5ffff28360100f30a0000000c17e2e8ad1000000000
+UARP TX uptime=12513.017524 type=1 ID=122 body=2
+Send verified UARP request: bytes=16/16
+CASE TX uptime=12513.037627 type=3 ID=60 bytes=10 total_bytes=624
+UARP TX uptime=12513.037649 type=27 ID=123 body=12
+Send verified UARP request: bytes=26/26
+UARP RX uptime=12513.051371 type=2 length=6 ID=123
+CASE HEADER RX uptime=12513.123813 endpoint=1 type=4 ID=60 body=32
+UARP RX uptime=12513.123824 type=27 length=40 ID=124
+HOLD phase=closed_confirmed seconds=62.9 versions=59/59 accel=12088 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=12201 data=014a21000065e1010001d30000f30a000000a9bf0e8eb71000000000
+PROBE WX service=10 report_len=28 count=12201 data=01f8e3000009f5ffffdb370100f40a0000002c1a7230bd1000000000
+CASE TX uptime=12514.057207 type=3 ID=61 bytes=10 total_bytes=634
+UARP TX uptime=12514.057240 type=27 ID=124 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12514.078761 type=1 ID=125 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12514.098770 type=2 length=6 ID=125
+HOLD phase=closed_confirmed seconds=64.0 versions=60/60 accel=12292 arrival_minus_sensor=12232.872
+CASE HEADER RX uptime=12514.163789 endpoint=1 type=4 ID=61 body=32
+UARP RX uptime=12514.163802 type=27 length=40 ID=126
+PROBE WX service=11 report_len=28 count=12401 data=019c750000305a01007d920000f30a000000c9c29fd5c61000000000
+PROBE WX service=10 report_len=28 count=12401 data=0174ef0000eff2ffff5a350100f40a0000004c1d0378cc1000000000
+CASE TX uptime=12515.068251 type=3 ID=62 bytes=10 total_bytes=644
+UARP TX uptime=12515.068282 type=27 ID=126 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12515.118741 type=1 ID=127 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12515.150071 type=2 length=6 ID=127
+HOLD phase=closed_confirmed seconds=65.0 versions=61/61 accel=12488 arrival_minus_sensor=12232.882
+CASE HEADER RX uptime=12515.221323 endpoint=1 type=4 ID=62 body=32
+UARP RX uptime=12515.221340 type=27 length=40 ID=128
+PROBE WX service=11 report_len=28 count=12601 data=01dd340000ff5c0200ef290100f30a000000e9c52f1dd61000000000
+PROBE WX service=10 report_len=28 count=12601 data=0193eb000042f4ffffa2360100f20a0000006c2094bfdb1000000000
+CASE TX uptime=12516.074196 type=3 ID=63 bytes=10 total_bytes=654
+UARP TX uptime=12516.074223 type=27 ID=128 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12516.163212 type=1 ID=129 body=2
+Send verified UARP request: bytes=16/16
+CASE HEADER RX uptime=12516.186305 endpoint=1 type=4 ID=63 body=32
+UARP RX uptime=12516.186320 type=27 length=40 ID=129
+UARP RX uptime=12516.191286 type=2 length=6 ID=130
+HOLD phase=closed_confirmed seconds=66.0 versions=62/62 accel=12699 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=12801 data=0197770000d1ad02006ba00000f10a00000009c9c064e51000000000
+PROBE WX service=10 report_len=28 count=12801 data=0129ea00009ff4ffff75380100f00a0000008c232407eb1000000000
+CASE TX uptime=12517.087571 type=3 ID=64 bytes=10 total_bytes=664
+UARP TX uptime=12517.087592 type=27 ID=130 body=12
+Send verified UARP request: bytes=26/26
+HOLD phase=closed_confirmed seconds=67.0 versions=62/62 accel=12890 arrival_minus_sensor=12232.878
+UARP TX uptime=12517.223319 type=1 ID=131 body=2
+Send verified UARP request: bytes=16/16
+CASE HEADER RX uptime=12517.248674 endpoint=1 type=4 ID=64 body=32
+UARP RX uptime=12517.248689 type=27 length=40 ID=131
+UARP RX uptime=12517.260037 type=2 length=6 ID=132
+PROBE WX service=11 report_len=28 count=13001 data=01cf890000ba310300b0f10500f20a00000029cc50acf41000000000
+PROBE WX service=10 report_len=28 count=13001 data=01c3ea000099feffff12370100f20a000000ac26b54efa1000000000
+CASE TX uptime=12518.093017 type=3 ID=65 bytes=10 total_bytes=674
+UARP TX uptime=12518.093046 type=27 ID=132 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12518.122587 endpoint=1 type=4 ID=65 body=32
+UARP RX uptime=12518.122602 type=27 length=40 ID=133
+HOLD phase=closed_confirmed seconds=68.0 versions=63/63 accel=13099 arrival_minus_sensor=12232.875
+UARP TX uptime=12518.270929 type=1 ID=133 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12518.291682 type=2 length=6 ID=134
+PROBE WX service=11 report_len=28 count=13201 data=01d2120000908501005a220100f10a00000049cfe1f3031100000000
+PROBE WX service=10 report_len=28 count=13201 data=01d7eb00007ffaffffae380100ef0a000000cc294596091100000000
+CASE TX uptime=12519.102458 type=3 ID=66 bytes=10 total_bytes=684
+UARP TX uptime=12519.102481 type=27 ID=134 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12519.196278 endpoint=1 type=4 ID=66 body=32
+UARP RX uptime=12519.196290 type=27 length=40 ID=135
+HOLD phase=closed_confirmed seconds=69.0 versions=64/64 accel=13304 arrival_minus_sensor=12232.872
+UARP TX uptime=12519.326776 type=1 ID=135 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12519.346230 type=2 length=6 ID=136
+PROBE WX service=11 report_len=28 count=13401 data=01c0f9ffffcadd0100dd3c0200f40a00000069d2713b131100000000
+PROBE WX service=10 report_len=28 count=13401 data=01f0ec000091fcffff45370100f10a000000ec2cd5dd181100000000
+CASE TX uptime=12520.118838 type=3 ID=67 bytes=10 total_bytes=694
+UARP TX uptime=12520.118877 type=27 ID=136 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12520.221370 endpoint=1 type=4 ID=67 body=32
+UARP RX uptime=12520.221386 type=27 length=40 ID=137
+HOLD phase=closed_confirmed seconds=70.0 versions=65/65 accel=13504 arrival_minus_sensor=12232.875
+UARP TX uptime=12520.358357 type=1 ID=137 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=11 report_len=28 count=13601 data=01fd60000038250200c5f40000f10a00000089d50183221100000000
+UARP RX uptime=12520.382542 type=2 length=6 ID=138
+PROBE WX service=10 report_len=28 count=13601 data=0120ea00005efbffffb1350100f00a0000000c306625281100000000
+CASE TX uptime=12521.124832 type=3 ID=68 bytes=10 total_bytes=704
+UARP TX uptime=12521.124861 type=27 ID=138 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12521.148795 endpoint=1 type=4 ID=68 body=32
+UARP RX uptime=12521.148816 type=27 length=40 ID=139
+HOLD phase=closed_confirmed seconds=71.1 versions=66/66 accel=13707 arrival_minus_sensor=12232.873
+PROBE WX service=11 report_len=28 count=13801 data=019bd6000052880100a7c5fffff30a000000a9d892ca311100000000
+UARP TX uptime=12521.406945 type=1 ID=139 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12521.450031 type=2 length=6 ID=140
+PROBE WX service=10 report_len=28 count=13801 data=013fec0000a7f7ffff3a380100f20a0000002c33f66c371100000000
+CASE TX uptime=12522.124929 type=3 ID=69 bytes=10 total_bytes=714
+UARP TX uptime=12522.124963 type=27 ID=140 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12522.192585 endpoint=1 type=4 ID=69 body=32
+UARP RX uptime=12522.192605 type=27 length=40 ID=141
+HOLD phase=closed_confirmed seconds=72.1 versions=67/67 accel=13912 arrival_minus_sensor=12232.873
+READS 1154, mean 0.6 ms, longest 2.9 ms
+PROBE WX service=11 report_len=28 count=14001 data=015dbe0000bd0a020025eefffff20a000000c9db2212411100000000
+UARP TX uptime=12522.476088 type=1 ID=141 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12522.487552 type=2 length=6 ID=142
+PROBE WX service=10 report_len=28 count=14001 data=014bec0000e6ffffff90370100f10a0000004c3686b4461100000000
+CASE TX uptime=12523.140644 type=3 ID=70 bytes=10 total_bytes=724
+UARP TX uptime=12523.140665 type=27 ID=142 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12523.236340 endpoint=1 type=4 ID=70 body=32
+UARP RX uptime=12523.236356 type=27 length=40 ID=143
+HOLD phase=closed_confirmed seconds=73.1 versions=68/68 accel=14111 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=14201 data=0131f0ffff063a010017870100f00a000000e9deb259501100000000
+UARP TX uptime=12523.511680 type=1 ID=143 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12523.535050 type=2 length=6 ID=144
+PROBE WX service=10 report_len=28 count=14201 data=01b4ea00003ffeffffbe330100f10a0000006c3916fc551100000000
+CASE TX uptime=12524.143679 type=3 ID=71 bytes=10 total_bytes=734
+UARP TX uptime=12524.143695 type=27 ID=144 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12524.278802 endpoint=1 type=4 ID=71 body=32
+UARP RX uptime=12524.278816 type=27 length=40 ID=145
+HOLD phase=closed_confirmed seconds=74.1 versions=69/69 accel=14317 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=14401 data=015b880000c95f02002a7b0000f10a00000009e242a15f1100000000
+UARP TX uptime=12524.572272 type=1 ID=145 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12524.585060 type=2 length=6 ID=146
+PROBE WX service=10 report_len=28 count=14401 data=01f6eb000085feffff9b360100f20a0000008c3ca643651100000000
+CASE TX uptime=12525.153907 type=3 ID=72 bytes=10 total_bytes=744
+UARP TX uptime=12525.153934 type=27 ID=146 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12525.202559 endpoint=1 type=4 ID=72 body=32
+UARP RX uptime=12525.202573 type=27 length=40 ID=147
+HOLD phase=closed_confirmed seconds=75.1 versions=70/70 accel=14519 arrival_minus_sensor=12232.881
+PROBE WX service=11 report_len=28 count=14601 data=011ddbffffe9ea020007c50100ee0a00000029e5d2e86e1100000000
+UARP TX uptime=12525.600609 type=1 ID=147 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12525.645009 type=2 length=6 ID=148
+PROBE WX service=10 report_len=28 count=14601 data=011feb0000d6fbffff96370100f00a000000ac3f368b741100000000
+CASE TX uptime=12526.174336 type=3 ID=73 bytes=10 total_bytes=754
+UARP TX uptime=12526.174358 type=27 ID=148 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12526.235102 endpoint=1 type=4 ID=73 body=32
+UARP RX uptime=12526.235118 type=27 length=40 ID=149
+HOLD phase=closed_confirmed seconds=76.1 versions=71/71 accel=14720 arrival_minus_sensor=12232.876
+PROBE WX service=11 report_len=28 count=14801 data=0167af0000049401003ac7fffff10a00000049e862307e1100000000
+UARP TX uptime=12526.665845 type=1 ID=149 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12526.678782 type=2 length=6 ID=150
+PROBE WX service=10 report_len=28 count=14801 data=0166e9000076f9ffff1e380100f00a000000cc42c6d2831100000000
+CASE TX uptime=12527.193748 type=3 ID=74 bytes=10 total_bytes=764
+UARP TX uptime=12527.193771 type=27 ID=150 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12527.272570 endpoint=1 type=4 ID=74 body=32
+UARP RX uptime=12527.272585 type=27 length=40 ID=151
+HOLD phase=closed_confirmed seconds=77.1 versions=72/72 accel=14924 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=15001 data=01ac4c000099ff010068b70000f00a00000069ebf2778d1100000000
+UARP TX uptime=12527.688355 type=1 ID=151 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12527.735062 type=2 length=6 ID=152
+PROBE WX service=10 report_len=28 count=15001 data=01d1ea000083fbffffb6370100f00a000000ec45561a931100000000
+CASE TX uptime=12528.197174 type=3 ID=75 bytes=10 total_bytes=774
+UARP TX uptime=12528.197202 type=27 ID=152 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12528.321284 endpoint=1 type=4 ID=75 body=32
+UARP RX uptime=12528.321301 type=27 length=40 ID=153
+HOLD phase=closed_confirmed seconds=78.1 versions=73/73 accel=15122 arrival_minus_sensor=12232.871
+PROBE WX service=11 report_len=28 count=15201 data=01830900006c050200e1e80000f10a00000089ee82bf9c1100000000
+UARP TX uptime=12528.756296 type=1 ID=153 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=10 report_len=28 count=15201 data=0116eb0000eafaffff19370100ef0a0000000c49e661a21100000000
+UARP RX uptime=12528.825135 type=2 length=6 ID=154
+CASE TX uptime=12529.202829 type=3 ID=76 bytes=10 total_bytes=784
+UARP TX uptime=12529.202857 type=27 ID=154 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12529.240073 endpoint=1 type=4 ID=76 body=32
+UARP RX uptime=12529.240088 type=27 length=40 ID=155
+HOLD phase=closed_confirmed seconds=79.2 versions=74/74 accel=15326 arrival_minus_sensor=12232.872
+PROBE WX service=11 report_len=28 count=15401 data=01517300003c5202000c720000f30a000000a9f11207ac1100000000
+PROBE WX service=10 report_len=28 count=15401 data=013bea000000fcffffbc360100f00a0000002c4c76a9b11100000000
+UARP TX uptime=12529.850647 type=1 ID=155 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12529.878796 type=2 length=6 ID=156
+CASE TX uptime=12530.212355 type=3 ID=77 bytes=10 total_bytes=794
+UARP TX uptime=12530.212381 type=27 ID=156 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12530.276373 endpoint=1 type=4 ID=77 body=32
+UARP RX uptime=12530.276388 type=27 length=40 ID=157
+HOLD phase=closed_confirmed seconds=80.2 versions=75/75 accel=15526 arrival_minus_sensor=12232.875
+PROBE WX service=11 report_len=28 count=15601 data=017591ffff0f56020081ef0200f10a000000c9f4a24ebb1100000000
+PROBE WX service=10 report_len=28 count=15601 data=01cfed000059faffff96350100f00a0000004c4f06f1c01100000000
+UARP TX uptime=12530.909297 type=1 ID=157 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12530.945070 type=2 length=6 ID=158
+CASE TX uptime=12531.216441 type=3 ID=78 bytes=10 total_bytes=804
+UARP TX uptime=12531.216475 type=27 ID=158 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12531.338806 endpoint=1 type=4 ID=78 body=32
+UARP RX uptime=12531.338818 type=27 length=40 ID=159
+PROBE WX service=11 report_len=28 count=15801 data=0162990000e448010072be0000f00a000000e9f73196ca1100000000
+HOLD phase=closed_confirmed seconds=81.2 versions=76/76 accel=15728 arrival_minus_sensor=12232.874
+PROBE WX service=10 report_len=28 count=15801 data=013dea00003bf8ffff13380100f00a0000006c529538d01100000000
+UARP TX uptime=12531.972613 type=1 ID=159 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12532.023868 type=2 length=6 ID=160
+CASE TX uptime=12532.228230 type=3 ID=79 bytes=10 total_bytes=814
+UARP TX uptime=12532.228260 type=27 ID=160 body=12
+Send verified UARP request: bytes=26/26
+READS 1143, mean 0.6 ms, longest 2.7 ms
+CASE HEADER RX uptime=12532.346334 endpoint=1 type=4 ID=79 body=32
+UARP RX uptime=12532.346350 type=27 length=40 ID=161
+PROBE WX service=11 report_len=28 count=16001 data=01512100009ebc010087d10000f00a00000009fbc1ddd91100000000
+HOLD phase=closed_confirmed seconds=82.2 versions=77/77 accel=15928 arrival_minus_sensor=12232.874
+PROBE WX service=10 report_len=28 count=16001 data=01c7ec0000f5f6ffff47360100ef0a0000008c552580df1100000000
+UARP TX uptime=12533.053005 type=1 ID=161 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12533.061376 type=2 length=6 ID=162
+CASE TX uptime=12533.247695 type=3 ID=80 bytes=10 total_bytes=824
+UARP TX uptime=12533.247731 type=27 ID=162 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12533.281353 endpoint=1 type=4 ID=80 body=32
+UARP RX uptime=12533.281372 type=27 length=40 ID=163
+PROBE WX service=11 report_len=28 count=16201 data=01295e02005b31080048d9fefff00a00000029fe5125e91100000000
+HOLD phase=closed_confirmed seconds=83.2 versions=78/78 accel=16129 arrival_minus_sensor=12232.873
+PROBE WX service=10 report_len=28 count=16201 data=0134e5000021fffffff53b0100f00a000000ac58b5c7ee1100000000
+UARP TX uptime=12534.080850 type=1 ID=163 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12534.092636 type=2 length=6 ID=164
+CASE TX uptime=12534.248174 type=3 ID=81 bytes=10 total_bytes=834
+UARP TX uptime=12534.248201 type=27 ID=164 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12534.323801 endpoint=1 type=4 ID=81 body=32
+UARP RX uptime=12534.323808 type=27 length=40 ID=165
+PROBE WX service=11 report_len=28 count=16401 data=01bb1d00006369010015340100f00a0000004901e06cf81100000000
+HOLD phase=closed_confirmed seconds=84.2 versions=79/79 accel=16329 arrival_minus_sensor=12232.874
+PROBE WX service=10 report_len=28 count=16401 data=019ae6000048020000b33a0100f00a000000cc5b440ffe1100000000
+UARP TX uptime=12535.102321 type=1 ID=165 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12535.121352 type=2 length=6 ID=166
+CASE TX uptime=12535.249230 type=3 ID=82 bytes=10 total_bytes=844
+UARP TX uptime=12535.249255 type=27 ID=166 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12535.352640 endpoint=1 type=4 ID=82 body=32
+UARP RX uptime=12535.352659 type=27 length=40 ID=167
+PROBE WX service=11 report_len=28 count=16601 data=014445000081fb000096c40000ee0a000000690470b4071200000000
+HOLD phase=closed_confirmed seconds=85.2 versions=80/80 accel=16533 arrival_minus_sensor=12232.872
+PROBE WX service=10 report_len=28 count=16601 data=019be8000007ffffff6f380100ef0a000000ec5ed4560d1200000000
+UARP TX uptime=12536.143086 type=1 ID=167 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12536.168761 type=2 length=6 ID=168
+CASE TX uptime=12536.267334 type=3 ID=83 bytes=10 total_bytes=854
+UARP TX uptime=12536.267359 type=27 ID=168 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=11 report_len=28 count=16801 data=01d1f9ffffd9000200dd150100ef0a0000008907fffb161200000000
+CASE HEADER RX uptime=12536.390111 endpoint=1 type=4 ID=83 body=32
+UARP RX uptime=12536.390130 type=27 length=40 ID=169
+HOLD phase=closed_confirmed seconds=86.2 versions=81/81 accel=16734 arrival_minus_sensor=12232.873
+PROBE WX service=10 report_len=28 count=16801 data=0115ea000037fcfffff0360100ed0a0000000c62639e1c1200000000
+UARP TX uptime=12537.200214 type=1 ID=169 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12537.243886 type=2 length=6 ID=170
+CASE TX uptime=12537.286476 type=3 ID=84 bytes=10 total_bytes=864
+UARP TX uptime=12537.286496 type=27 ID=170 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12537.353854 endpoint=1 type=4 ID=84 body=32
+UARP RX uptime=12537.353871 type=27 length=40 ID=171
+PROBE WX service=11 report_len=28 count=17001 data=01b7710100a1140400dd4dfeffed0a000000a90a8f43261200000000
+HOLD phase=closed_confirmed seconds=87.2 versions=82/82 accel=16934 arrival_minus_sensor=12232.873
+PROBE WX service=10 report_len=28 count=17001 data=01efe30000ee0200008b3e0100ec0a0000002c65f3e52b1200000000
+UARP TX uptime=12538.255954 type=1 ID=171 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12538.270118 type=2 length=6 ID=172
+CASE TX uptime=12538.297889 type=3 ID=85 bytes=10 total_bytes=874
+UARP TX uptime=12538.297917 type=27 ID=172 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12538.358899 endpoint=1 type=4 ID=85 body=32
+UARP RX uptime=12538.358915 type=27 length=40 ID=173
+PROBE WX service=11 report_len=28 count=17201 data=011b640000c18601001e080100ef0a000000c90d1e8b351200000000
+HOLD phase=closed_confirmed seconds=88.2 versions=83/83 accel=17137 arrival_minus_sensor=12232.874
+PROBE WX service=10 report_len=28 count=17201 data=013be10000dcffffffe73e0100ef0a0000004c68822d3b1200000000
+UARP TX uptime=12539.291349 type=1 ID=173 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12539.300137 type=2 length=6 ID=174
+CASE TX uptime=12539.312207 type=3 ID=86 bytes=10 total_bytes=884
+UARP TX uptime=12539.312235 type=27 ID=174 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=11 report_len=28 count=17401 data=019440000017cf01006af90000ee0a000000e910add2441200000000
+CASE HEADER RX uptime=12539.393849 endpoint=1 type=4 ID=86 body=32
+UARP RX uptime=12539.393865 type=27 length=40 ID=175
+HOLD phase=closed_confirmed seconds=89.2 versions=84/84 accel=17339 arrival_minus_sensor=12232.875
+PROBE WX service=10 report_len=28 count=17401 data=0176e8000098faffff1b390100ef0a0000006c6b11754a1200000000
+CASE TX uptime=12540.319667 type=3 ID=87 bytes=10 total_bytes=894
+UARP TX uptime=12540.319699 type=27 ID=175 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12540.320077 type=1 ID=176 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12540.348883 type=2 length=6 ID=176
+PROBE WX service=11 report_len=28 count=17601 data=0143f80000de130100769effffee0a00000009143d1a541200000000
+CASE HEADER RX uptime=12540.421349 endpoint=1 type=4 ID=87 body=32
+UARP RX uptime=12540.421366 type=27 length=40 ID=177
+HOLD phase=closed_confirmed seconds=90.2 versions=85/85 accel=17541 arrival_minus_sensor=12232.873
+PROBE WX service=10 report_len=28 count=17601 data=01cae70000f1020000b33a0100ee0a0000008c6ea0bc591200000000
+CASE TX uptime=12541.335550 type=3 ID=88 bytes=10 total_bytes=904
+UARP TX uptime=12541.335581 type=27 ID=177 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=11 report_len=28 count=17801 data=013e48ffff6cd3000065620300ef0a0000002917cc61631200000000
+UARP TX uptime=12541.378919 type=1 ID=178 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12541.397618 type=2 length=6 ID=178
+HOLD phase=closed_confirmed seconds=91.3 versions=86/86 accel=17744 arrival_minus_sensor=12232.873
+CASE HEADER RX uptime=12541.470127 endpoint=1 type=4 ID=88 body=32
+UARP RX uptime=12541.470140 type=27 length=40 ID=179
+PROBE WX service=10 report_len=28 count=17801 data=01b1e600008ffcffff8e380100ed0a000000ac713004691200000000
+CASE TX uptime=12542.348273 type=3 ID=89 bytes=10 total_bytes=914
+UARP TX uptime=12542.348308 type=27 ID=179 body=12
+Send verified UARP request: bytes=26/26
+READS 1190, mean 0.6 ms, longest 5.8 ms
+PROBE WX service=11 report_len=28 count=18001 data=01fcc80000af5602000b6b0000ee0a000000491a5ba9721200000000
+CASE HEADER RX uptime=12542.407613 endpoint=1 type=4 ID=89 body=32
+UARP RX uptime=12542.407628 type=27 length=40 ID=180
+UARP TX uptime=12542.415007 type=1 ID=180 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12542.436310 type=2 length=6 ID=181
+HOLD phase=closed_confirmed seconds=92.3 versions=87/87 accel=17947 arrival_minus_sensor=12232.871
+PROBE WX service=10 report_len=28 count=18001 data=0124e900003cfeffffcb380100ee0a000000cc74bf4b781200000000
+CASE TX uptime=12543.367173 type=3 ID=90 bytes=10 total_bytes=924
+UARP TX uptime=12543.367202 type=27 ID=181 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=11 report_len=28 count=18201 data=01e287000030b10100fdc30000f00a000000691deaf0811200000000
+CASE HEADER RX uptime=12543.452601 endpoint=1 type=4 ID=90 body=32
+UARP RX uptime=12543.452618 type=27 length=40 ID=182
+UARP TX uptime=12543.478433 type=1 ID=182 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12543.497620 type=2 length=6 ID=183
+HOLD phase=closed_confirmed seconds=93.3 versions=88/88 accel=18150 arrival_minus_sensor=12232.877
+PROBE WX service=10 report_len=28 count=18201 data=013ce8000061fcffff353b0100ef0a000000ec774e93871200000000
+PROBE WX service=11 report_len=28 count=18401 data=01af5000008ab70100407b0000ee0a00000089207938911200000000
+CASE TX uptime=12544.381620 type=3 ID=91 bytes=10 total_bytes=934
+UARP TX uptime=12544.381652 type=27 ID=183 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12544.495029 endpoint=1 type=4 ID=91 body=32
+UARP RX uptime=12544.495039 type=27 length=40 ID=184
+HOLD phase=closed_confirmed seconds=94.3 versions=88/88 accel=18352 arrival_minus_sensor=12232.874
+UARP TX uptime=12544.516269 type=1 ID=184 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12544.531299 type=2 length=6 ID=185
+PROBE WX service=10 report_len=28 count=18401 data=01cbea000065feffff98380100ed0a0000000c7bddda961200000000
+CASE TX uptime=12545.395127 type=3 ID=92 bytes=10 total_bytes=944
+UARP TX uptime=12545.395138 type=27 ID=185 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=11 report_len=28 count=18601 data=016bd90000f2a0020071b80200ed0a000000a9230880a01200000000
+HOLD phase=closed_confirmed seconds=95.3 versions=89/89 accel=18549 arrival_minus_sensor=12232.903
+CASE HEADER RX uptime=12545.528910 endpoint=1 type=4 ID=92 body=32
+UARP RX uptime=12545.528926 type=27 length=40 ID=186
+UARP TX uptime=12545.543075 type=1 ID=186 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12545.553792 type=2 length=6 ID=187
+PROBE WX service=10 report_len=28 count=18601 data=011be9000087faffff34380100ed0a0000002c7e6c22a61200000000
+PROBE WX service=11 report_len=28 count=18801 data=01ba890100335b07000d54fdffed0a000000c92697c7af1200000000
+CASE TX uptime=12546.413992 type=3 ID=93 bytes=10 total_bytes=954
+UARP TX uptime=12546.414026 type=27 ID=187 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12546.436405 endpoint=1 type=4 ID=93 body=32
+UARP RX uptime=12546.436422 type=27 length=40 ID=188
+HOLD phase=closed_confirmed seconds=96.3 versions=90/90 accel=18756 arrival_minus_sensor=12232.875
+UARP TX uptime=12546.564506 type=1 ID=188 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12546.595093 type=2 length=6 ID=189
+PROBE WX service=10 report_len=28 count=18801 data=011edb0000c400000008420100ef0a0000004c81fb69b51200000000
+PROBE WX service=11 report_len=28 count=19001 data=01aa560000aa3e01006e200100eb0a000000e929260fbf1200000000
+CASE TX uptime=12547.415545 type=3 ID=94 bytes=10 total_bytes=964
+UARP TX uptime=12547.415577 type=27 ID=189 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12547.485094 endpoint=1 type=4 ID=94 body=32
+UARP RX uptime=12547.485110 type=27 length=40 ID=190
+HOLD phase=closed_confirmed seconds=97.3 versions=91/91 accel=18957 arrival_minus_sensor=12232.874
+UARP TX uptime=12547.615893 type=1 ID=190 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12547.650152 type=2 length=6 ID=191
+PROBE WX service=10 report_len=28 count=19001 data=01a8e5000082020000023b0100ee0a0000006c848ab1c41200000000
+PROBE WX service=11 report_len=28 count=19201 data=01e9dcffff0aed00006c5e0200ee0a000000092db556ce1200000000
+CASE TX uptime=12548.418396 type=3 ID=95 bytes=10 total_bytes=974
+UARP TX uptime=12548.418429 type=27 ID=191 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12548.523931 endpoint=1 type=4 ID=95 body=32
+UARP RX uptime=12548.523950 type=27 length=40 ID=192
+HOLD phase=closed_confirmed seconds=98.3 versions=92/92 accel=19159 arrival_minus_sensor=12232.874
+UARP TX uptime=12548.662012 type=1 ID=192 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12548.696410 type=2 length=6 ID=193
+PROBE WX service=10 report_len=28 count=19201 data=019de600007ffeffff23390100ef0a0000008c8719f9d31200000000
+PROBE WX service=11 report_len=28 count=19401 data=0118d4ffff8f9e000092ff0000eb0a0000002930449edd1200000000
+CASE TX uptime=12549.420790 type=3 ID=96 bytes=10 total_bytes=984
+UARP TX uptime=12549.420818 type=27 ID=193 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12549.475174 endpoint=1 type=4 ID=96 body=32
+UARP RX uptime=12549.475192 type=27 length=40 ID=194
+HOLD phase=closed_confirmed seconds=99.4 versions=93/93 accel=19358 arrival_minus_sensor=12232.871
+UARP TX uptime=12549.708554 type=1 ID=194 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12549.747669 type=2 length=6 ID=195
+PROBE WX service=10 report_len=28 count=19401 data=01d3e60000d9fdffff17390100eb0a000000ac8aa740e31200000000
+PROBE WX service=11 report_len=28 count=19601 data=0192590000d77602009ec10000ed0a0000004933d2e5ec1200000000
+CASE TX uptime=12550.427393 type=3 ID=97 bytes=10 total_bytes=994
+UARP TX uptime=12550.427423 type=27 ID=195 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12550.485164 endpoint=1 type=4 ID=97 body=32
+UARP RX uptime=12550.485180 type=27 length=40 ID=196
+HOLD phase=closed_confirmed seconds=100.4 versions=94/94 accel=19556 arrival_minus_sensor=12232.877
+UARP TX uptime=12550.753172 type=1 ID=196 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=10 report_len=28 count=19601 data=01a4e9000066fdffff88390100ec0a000000cc8d3688f21200000000
+UARP RX uptime=12550.790177 type=2 length=6 ID=197
+PROBE WX service=11 report_len=28 count=19801 data=01b6e2000046ed010027c6ffffed0a0000006936612dfc1200000000
+CASE TX uptime=12551.431659 type=3 ID=98 bytes=10 total_bytes=1004
+UARP TX uptime=12551.431682 type=27 ID=197 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12551.528948 endpoint=1 type=4 ID=98 body=32
+UARP RX uptime=12551.528964 type=27 length=40 ID=198
+HOLD phase=closed_confirmed seconds=101.4 versions=95/95 accel=19762 arrival_minus_sensor=12232.871
+PROBE WX service=10 report_len=28 count=19801 data=013ae9000056ffffff4e390100ec0a000000ec90c5cf011300000000
+UARP TX uptime=12551.799169 type=1 ID=198 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12551.846402 type=2 length=6 ID=199
+READS 1230, mean 0.6 ms, longest 3.2 ms
+PROBE WX service=11 report_len=28 count=20001 data=01721e0000a2e10100c8810100ed0a0000008939f0740b1300000000
+CASE TX uptime=12552.433194 type=3 ID=99 bytes=10 total_bytes=1014
+UARP TX uptime=12552.433225 type=27 ID=199 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12552.506396 endpoint=1 type=4 ID=99 body=32
+UARP RX uptime=12552.506412 type=27 length=40 ID=200
+HOLD phase=closed_confirmed seconds=102.4 versions=96/96 accel=19964 arrival_minus_sensor=12232.874
+PROBE WX service=10 report_len=28 count=20001 data=01d9e60000fffeffffdd370100ec0a0000000c945317111300000000
+UARP TX uptime=12552.882480 type=1 ID=200 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12552.902675 type=2 length=6 ID=201
+PROBE WX service=11 report_len=28 count=20201 data=01790b0000e9d10200200a0300eb0a000000a93c7ebc1a1300000000
+CASE TX uptime=12553.451369 type=3 ID=100 bytes=10 total_bytes=1024
+UARP TX uptime=12553.451396 type=27 ID=201 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12553.548892 endpoint=1 type=4 ID=100 body=32
+UARP RX uptime=12553.548904 type=27 length=40 ID=202
+HOLD phase=closed_confirmed seconds=103.4 versions=97/97 accel=20167 arrival_minus_sensor=12232.882
+PROBE WX service=10 report_len=28 count=20201 data=018cea00001b0100005d410100eb0a0000002c97e25e201300000000
+UARP TX uptime=12553.908576 type=1 ID=202 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12553.945172 type=2 length=6 ID=203
+PROBE WX service=11 report_len=28 count=20401 data=014385300005fac4ffb93eefffed0a000000c93f0d042a1300000000
+CASE TX uptime=12554.461658 type=3 ID=101 bytes=10 total_bytes=1034
+UARP TX uptime=12554.461684 type=27 ID=203 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12554.488937 endpoint=1 type=4 ID=101 body=32
+UARP RX uptime=12554.488952 type=27 length=40 ID=204
+HOLD phase=closed_confirmed seconds=104.4 versions=98/98 accel=20370 arrival_minus_sensor=12232.874
+PROBE WX service=10 report_len=28 count=20401 data=01cb200100560b0000070c0100ed0a0000004c9a70a62f1300000000
+UARP TX uptime=12554.957538 type=1 ID=204 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12555.040209 type=2 length=6 ID=205
+PROBE WX service=11 report_len=28 count=20601 data=01c7b5c7ffa52ca9ffbf3ef4ffea0a0000001543be223a1300000000
+CASE TX uptime=12555.474373 type=3 ID=102 bytes=10 total_bytes=1044
+UARP TX uptime=12555.474402 type=27 ID=205 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12555.522646 endpoint=1 type=4 ID=102 body=32
+UARP RX uptime=12555.522661 type=27 length=40 ID=206
+HOLD phase=closed_confirmed seconds=105.4 versions=99/99 accel=20557 arrival_minus_sensor=12232.872
+PROBE WX service=10 report_len=28 count=20601 data=01c7d801000cebffff2e670000eb0a000000989d22c53f1300000000
+UARP TX uptime=12556.059233 type=1 ID=206 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12556.068872 type=2 length=6 ID=207
+PROBE WX service=11 report_len=28 count=20801 data=011ee9ffff1f87faff843ff6ffeb0a00000035464c6a491300000000
+CASE TX uptime=12556.477083 type=3 ID=103 bytes=10 total_bytes=1054
+UARP TX uptime=12556.477104 type=27 ID=207 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12556.572659 endpoint=1 type=4 ID=103 body=32
+UARP RX uptime=12556.572668 type=27 length=40 ID=208
+HOLD phase=closed_confirmed seconds=106.4 versions=100/100 accel=20765 arrival_minus_sensor=12232.870
+PROBE WX service=10 report_len=28 count=20801 data=01218101004eccffff2c160000eb0a000000b8a0b00c4f1300000000
+UARP TX uptime=12557.094559 type=1 ID=208 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12557.102668 type=2 length=6 ID=209
+PROBE WX service=11 report_len=28 count=21001 data=01e85efdffe2de060091090400eb0a0000005549dbb1581300000000
+CASE TX uptime=12557.496609 type=3 ID=104 bytes=10 total_bytes=1064
+UARP TX uptime=12557.496633 type=27 ID=209 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12557.623732 endpoint=1 type=4 ID=104 body=32
+UARP RX uptime=12557.623748 type=27 length=40 ID=210
+HOLD phase=closed_confirmed seconds=107.4 versions=101/101 accel=20966 arrival_minus_sensor=12232.873
+PROBE WX service=10 report_len=28 count=21001 data=018b8501009dc8ffffe60e0000ec0a000000d8a33e545e1300000000
+UARP TX uptime=12558.118511 type=1 ID=210 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12558.145195 type=2 length=6 ID=211
+PROBE WX service=11 report_len=28 count=21201 data=01ebbd000037cc030048960100ec0a000000754c69f9671300000000
+CASE TX uptime=12558.499900 type=3 ID=105 bytes=10 total_bytes=1074
+UARP TX uptime=12558.499924 type=27 ID=211 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12558.543945 endpoint=1 type=4 ID=105 body=32
+UARP RX uptime=12558.543963 type=27 length=40 ID=212
+HOLD phase=closed_confirmed seconds=108.5 versions=102/102 accel=21164 arrival_minus_sensor=12232.890
+PROBE WX service=10 report_len=28 count=21201 data=01358b01008ac7ffff34140000ec0a000000f8a6cd9b6d1300000000
+UARP TX uptime=12559.173504 type=1 ID=212 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12559.236428 type=2 length=6 ID=213
+PROBE WX service=11 report_len=28 count=21401 data=01295a27002bcd0e00c4bb1f00eb0a000000954ff740771300000000
+CASE TX uptime=12559.500410 type=3 ID=106 bytes=10 total_bytes=1084
+UARP TX uptime=12559.500430 type=27 ID=213 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12559.601451 endpoint=1 type=4 ID=106 body=32
+UARP RX uptime=12559.601469 type=27 length=40 ID=214
+HOLD phase=closed_confirmed seconds=109.5 versions=103/103 accel=21369 arrival_minus_sensor=12232.874
+PROBE WX service=10 report_len=28 count=21401 data=01ca790100399efffff6410000eb0a00000018aa5be37c1300000000
+UARP TX uptime=12560.250287 type=1 ID=214 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12560.262718 type=2 length=6 ID=215
+PROBE WX service=11 report_len=28 count=21601 data=0199baf8ff7d35d0ff9ad2efffeb0a000000b5528588861300000000
+CASE TX uptime=12560.500633 type=3 ID=107 bytes=10 total_bytes=1094
+UARP TX uptime=12560.500663 type=27 ID=215 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12560.610200 endpoint=1 type=4 ID=107 body=32
+UARP RX uptime=12560.610219 type=27 length=40 ID=216
+HOLD phase=closed_confirmed seconds=110.5 versions=104/104 accel=21573 arrival_minus_sensor=12232.871
+PROBE WX service=10 report_len=28 count=21601 data=01864d0100f6cdffff4de5ffffec0a00000038ade92a8c1300000000
+UARP TX uptime=12561.283660 type=1 ID=216 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12561.295163 type=2 length=6 ID=217
+PROBE WX service=11 report_len=28 count=21801 data=014b46d6ffd83e0600f3dff1ffeb0a000000d55514d0951300000000
+CASE TX uptime=12561.519693 type=3 ID=108 bytes=10 total_bytes=1104
+UARP TX uptime=12561.519726 type=27 ID=217 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12561.553923 endpoint=1 type=4 ID=108 body=32
+UARP RX uptime=12561.553940 type=27 length=40 ID=218
+HOLD phase=closed_confirmed seconds=111.5 versions=105/105 accel=21777 arrival_minus_sensor=12232.871
+PROBE WX service=10 report_len=28 count=21801 data=018983010092ffffff68010000ea0a00000058b077729b1300000000
+UARP TX uptime=12562.320723 type=1 ID=218 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12562.356490 type=2 length=6 ID=219
+READS 1193, mean 0.5 ms, longest 2.8 ms
+PROBE WX service=11 report_len=28 count=22001 data=01697b09007aee4700f4b00c00eb0a000000f558a217a51300000000
+CASE TX uptime=12562.531312 type=3 ID=109 bytes=10 total_bytes=1114
+UARP TX uptime=12562.531353 type=27 ID=219 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12562.586434 endpoint=1 type=4 ID=109 body=32
+UARP RX uptime=12562.586447 type=27 length=40 ID=220
+HOLD phase=closed_confirmed seconds=112.5 versions=106/106 accel=21980 arrival_minus_sensor=12232.872
+PROBE WX service=10 report_len=28 count=22001 data=01a17a010073ceffff3a840000ea0a00000078b305baaa1300000000
+UARP TX uptime=12563.367320 type=1 ID=220 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12563.390163 type=2 length=6 ID=221
+PROBE WX service=11 report_len=28 count=22201 data=01a91714000894e7ff2489f2ffe90a000000155c305fb41300000000
+CASE TX uptime=12563.536217 type=3 ID=110 bytes=10 total_bytes=1124
+UARP TX uptime=12563.536248 type=27 ID=221 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12563.635195 endpoint=1 type=4 ID=110 body=32
+UARP RX uptime=12563.635212 type=27 length=40 ID=222
+HOLD phase=closed_confirmed seconds=113.5 versions=107/107 accel=22176 arrival_minus_sensor=12232.873
+PROBE WX service=10 report_len=28 count=22201 data=01c2600100c4c6ffff8c6e0000ea0a00000098b69301ba1300000000
+UARP TX uptime=12564.415856 type=1 ID=222 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12564.436570 type=2 length=6 ID=223
+PROBE WX service=11 report_len=28 count=22401 data=012c170000b4ad0200d26af4ffec0a000000355fbea6c31300000000
+CASE TX uptime=12564.541624 type=3 ID=111 bytes=10 total_bytes=1134
+UARP TX uptime=12564.541653 type=27 ID=223 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12564.662685 endpoint=1 type=4 ID=111 body=32
+UARP RX uptime=12564.662699 type=27 length=40 ID=224
+HOLD phase=closed_confirmed seconds=114.5 versions=108/108 accel=22382 arrival_minus_sensor=12232.872
+PROBE WX service=10 report_len=28 count=22401 data=017d6801005fc4ffffd0380000ea0a000000b8b92149c91300000000
+UARP TX uptime=12565.463207 type=1 ID=224 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=11 report_len=28 count=22601 data=019f36dfffcc5a0500c71cfcffeb0a00000055624ceed21300000000
+UARP RX uptime=12565.476421 type=2 length=6 ID=225
+CASE TX uptime=12565.549138 type=3 ID=112 bytes=10 total_bytes=1144
+UARP TX uptime=12565.549161 type=27 ID=225 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12565.626631 endpoint=1 type=4 ID=112 body=32
+UARP RX uptime=12565.626652 type=27 length=40 ID=226
+HOLD phase=closed_confirmed seconds=115.5 versions=109/109 accel=22583 arrival_minus_sensor=12232.873
+PROBE WX service=10 report_len=28 count=22601 data=01987a01000f1f00005f380000e70a000000d8bcaf90d81300000000
+UARP TX uptime=12566.500643 type=1 ID=226 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=11 report_len=28 count=22801 data=0181c5070016304000d1141800e80a0000007565d935e21300000000
+UARP RX uptime=12566.547688 type=2 length=6 ID=227
+CASE TX uptime=12566.566596 type=3 ID=113 bytes=10 total_bytes=1154
+UARP TX uptime=12566.566622 type=27 ID=227 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12566.621447 endpoint=1 type=4 ID=113 body=32
+UARP RX uptime=12566.621464 type=27 length=40 ID=228
+HOLD phase=closed_confirmed seconds=116.6 versions=110/110 accel=22781 arrival_minus_sensor=12232.872
+PROBE WX service=10 report_len=28 count=22801 data=014d63010038d5ffff82820000e90a000000f8bf3dd8e71300000000
+PROBE WX service=11 report_len=28 count=23001 data=0108212100e6aaf5ff982d1500e90a0000009568677df11300000000
+CASE TX uptime=12567.569161 type=3 ID=114 bytes=10 total_bytes=1164
+UARP TX uptime=12567.569178 type=27 ID=228 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12567.569397 type=1 ID=229 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12567.587683 type=2 length=6 ID=229
+CASE HEADER RX uptime=12567.663972 endpoint=1 type=4 ID=114 body=32
+UARP RX uptime=12567.663988 type=27 length=40 ID=230
+HOLD phase=closed_confirmed seconds=117.6 versions=111/111 accel=22989 arrival_minus_sensor=12232.874
+PROBE WX service=10 report_len=28 count=23001 data=017d640100768cffffe8740000ec0a00000018c3cb1ff71300000000
+PROBE WX service=11 report_len=28 count=23201 data=01ad71eaffbda8b3ff9b06f0ffea0a000000b56bf5c4001400000000
+CASE TX uptime=12568.586336 type=3 ID=115 bytes=10 total_bytes=1174
+UARP TX uptime=12568.586373 type=27 ID=230 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12568.609196 type=1 ID=231 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12568.635181 type=2 length=6 ID=231
+CASE HEADER RX uptime=12568.688963 endpoint=1 type=4 ID=115 body=32
+UARP RX uptime=12568.688979 type=27 length=40 ID=232
+HOLD phase=closed_confirmed seconds=118.6 versions=112/112 accel=23192 arrival_minus_sensor=12232.874
+PROBE WX service=10 report_len=28 count=23201 data=01398601003fcdffff3cffffffe80a00000038c65867061400000000
+PROBE WX service=11 report_len=28 count=23401 data=010e05ddff7d490e00abb2e3ffea0a000000d56e830c101400000000
+CASE TX uptime=12569.588145 type=3 ID=116 bytes=10 total_bytes=1184
+UARP TX uptime=12569.588174 type=27 ID=232 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12569.660329 type=1 ID=233 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12569.683940 type=2 length=6 ID=233
+CASE HEADER RX uptime=12569.746498 endpoint=1 type=4 ID=116 body=32
+UARP RX uptime=12569.746517 type=27 length=40 ID=234
+HOLD phase=closed_confirmed seconds=119.6 versions=113/113 accel=23394 arrival_minus_sensor=12232.872
+PROBE WX service=10 report_len=28 count=23401 data=01d6630100eed5ffff9d170000e90a00000058c9e6ae151400000000
+PROBE WX service=11 report_len=28 count=23601 data=01a8920300faaeecff2783edffe60a000000f57110541f1400000000
+CASE TX uptime=12570.602882 type=3 ID=117 bytes=10 total_bytes=1194
+UARP TX uptime=12570.602908 type=27 ID=234 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12570.706483 endpoint=1 type=4 ID=117 body=32
+UARP RX uptime=12570.706504 type=27 length=40 ID=235
+UARP TX uptime=12570.712980 type=1 ID=235 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12570.742769 type=2 length=6 ID=236
+HOLD phase=closed_confirmed seconds=120.6 versions=114/114 accel=23595 arrival_minus_sensor=12232.871
+PROBE WX service=10 report_len=28 count=23601 data=01df7b0100ade0ffff299b0000e70a00000078cc74f6241400000000
+PROBE WX service=11 report_len=28 count=23801 data=0186db3400d324f5ffc41d2200e50a00000015759e9b2e1400000000
+CASE TX uptime=12571.621254 type=3 ID=118 bytes=10 total_bytes=1204
+UARP TX uptime=12571.621287 type=27 ID=236 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12571.733976 endpoint=1 type=4 ID=118 body=32
+UARP RX uptime=12571.733995 type=27 length=40 ID=237
+UARP TX uptime=12571.754802 type=1 ID=237 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12571.765226 type=2 length=6 ID=238
+HOLD phase=closed_confirmed seconds=121.6 versions=115/115 accel=23794 arrival_minus_sensor=12232.875
+PROBE WX service=10 report_len=28 count=23801 data=01ae8c01001da9ffff29650000e90a00000098cf013e341400000000
+READS 1271, mean 0.6 ms, longest 1.2 ms
+PROBE WX service=11 report_len=28 count=24001 data=0102c9030011320c00b5f10100eb0a00000035782be33d1400000000
+CASE TX uptime=12572.642078 type=3 ID=119 bytes=10 total_bytes=1214
+UARP TX uptime=12572.642111 type=27 ID=238 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12572.788960 endpoint=1 type=4 ID=119 body=32
+UARP RX uptime=12572.788976 type=27 length=40 ID=239
+UARP TX uptime=12572.795454 type=1 ID=239 body=2
+Send verified UARP request: bytes=16/16
+HOLD phase=closed_confirmed seconds=122.6 versions=115/116 accel=23990 arrival_minus_sensor=12232.923
+UARP RX uptime=12572.847728 type=2 length=6 ID=240
+PROBE WX service=10 report_len=28 count=24001 data=0111840100b8ddffff281d0000e90a000000b8d28f85431400000000
+PROBE WX service=11 report_len=28 count=24201 data=013e70050083862900e9b52400e80a000000557bb92a4d1400000000
+CASE TX uptime=12573.642115 type=3 ID=120 bytes=10 total_bytes=1224
+UARP TX uptime=12573.642140 type=27 ID=240 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12573.675219 endpoint=1 type=4 ID=120 body=32
+UARP RX uptime=12573.675236 type=27 length=40 ID=241
+HOLD phase=closed_confirmed seconds=123.7 versions=116/116 accel=24195 arrival_minus_sensor=12232.916
+PROBE WX service=10 report_len=28 count=24201 data=0185c1010080a9ffff74b60000e60a000000d8d51ccd521400000000
+UARP TX uptime=12573.880121 type=1 ID=241 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12573.888969 type=2 length=6 ID=242
+PROBE WX service=11 report_len=28 count=24401 data=019b6cfdffdb44ffff8326feffe90a000000757e46725c1400000000
+CASE TX uptime=12574.645274 type=3 ID=121 bytes=10 total_bytes=1234
+UARP TX uptime=12574.645306 type=27 ID=242 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12574.701453 endpoint=1 type=4 ID=121 body=32
+UARP RX uptime=12574.701469 type=27 length=40 ID=243
+HOLD phase=closed_confirmed seconds=124.7 versions=117/117 accel=24393 arrival_minus_sensor=12232.873
+PROBE WX service=10 report_len=28 count=24401 data=017c5e0100f9f6ffff5f860000e80a000000f8d8aa14621400000000
+UARP TX uptime=12574.905687 type=1 ID=243 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12574.956452 type=2 length=6 ID=244
+PROBE WX service=11 report_len=28 count=24601 data=01c044ffff657fdeff3c1ef4ffe50a0000009581d4b96b1400000000
+CASE TX uptime=12575.646779 type=3 ID=122 bytes=10 total_bytes=1244
+UARP TX uptime=12575.646804 type=27 ID=244 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12575.759033 endpoint=1 type=4 ID=122 body=32
+UARP RX uptime=12575.759053 type=27 length=40 ID=245
+PROBE WX service=10 report_len=28 count=24601 data=01b8490100a0e2ffffde090000e90a00000018dc375c711400000000
+HOLD phase=closed_confirmed seconds=125.7 versions=118/118 accel=24607 arrival_minus_sensor=12232.873
+UARP TX uptime=12575.972555 type=1 ID=245 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12575.986273 type=2 length=6 ID=246
+PROBE WX service=11 report_len=28 count=24801 data=0187edc3ff589afdff349aefffe90a000000b58461017b1400000000
+CASE TX uptime=12576.648869 type=3 ID=123 bytes=10 total_bytes=1254
+UARP TX uptime=12576.648895 type=27 ID=246 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12576.779069 endpoint=1 type=4 ID=123 body=32
+UARP RX uptime=12576.779086 type=27 length=40 ID=247
+PROBE WX service=10 report_len=28 count=24801 data=01fa8601001a480000ad2b0000e70a00000038dfc4a3801400000000
+HOLD phase=closed_confirmed seconds=126.7 versions=119/119 accel=24806 arrival_minus_sensor=12232.873
+UARP TX uptime=12577.006966 type=1 ID=247 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12577.059024 type=2 length=6 ID=248
+PROBE WX service=11 report_len=28 count=25001 data=015c52fdffcea90600bf840e00e60a000000d587ee488a1400000000
+CASE TX uptime=12577.661237 type=3 ID=124 bytes=10 total_bytes=1264
+UARP TX uptime=12577.661261 type=27 ID=248 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12577.745260 endpoint=1 type=4 ID=124 body=32
+UARP RX uptime=12577.745275 type=27 length=40 ID=249
+PROBE WX service=10 report_len=28 count=25001 data=016a5e0100e4bcffff7e880000e80a00000058e251eb8f1400000000
+HOLD phase=closed_confirmed seconds=127.7 versions=120/120 accel=25011 arrival_minus_sensor=12232.872
+UARP TX uptime=12578.074169 type=1 ID=249 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12578.086520 type=2 length=6 ID=250
+PROBE WX service=11 report_len=28 count=25201 data=01b4ce1300aca0eaff44780700e90a000000f58a7c90991400000000
+CASE TX uptime=12578.681223 type=3 ID=125 bytes=10 total_bytes=1274
+UARP TX uptime=12578.681248 type=27 ID=250 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12578.756540 endpoint=1 type=4 ID=125 body=32
+UARP RX uptime=12578.756558 type=27 length=40 ID=251
+PROBE WX service=10 report_len=28 count=25201 data=0181620100f449ffff5b750000e90a00000078e5df329f1400000000
+HOLD phase=closed_confirmed seconds=128.7 versions=121/121 accel=25212 arrival_minus_sensor=12232.874
+UARP TX uptime=12579.114355 type=1 ID=251 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12579.137719 type=2 length=6 ID=252
+PROBE WX service=11 report_len=28 count=25401 data=01b95bf3ff79c3aaffce81e8ffe50a000000158e09d8a81400000000
+CASE TX uptime=12579.688147 type=3 ID=126 bytes=10 total_bytes=1284
+UARP TX uptime=12579.688171 type=27 ID=252 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12579.781472 endpoint=1 type=4 ID=126 body=32
+UARP RX uptime=12579.781486 type=27 length=40 ID=253
+PROBE WX service=10 report_len=28 count=25401 data=01df50010087eeffffcce6ffffe80a00000098e86c7aae1400000000
+HOLD phase=closed_confirmed seconds=129.7 versions=122/122 accel=25410 arrival_minus_sensor=12232.873
+UARP TX uptime=12580.163187 type=1 ID=253 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12580.180259 type=2 length=6 ID=254
+PROBE WX service=11 report_len=28 count=25601 data=0166f3a9ff5eae1300507eeaffe70a0000003591961fb81400000000
+CASE TX uptime=12580.690362 type=3 ID=127 bytes=10 total_bytes=1294
+UARP TX uptime=12580.690386 type=27 ID=254 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12580.721472 endpoint=1 type=4 ID=127 body=32
+UARP RX uptime=12580.721487 type=27 length=40 ID=255
+PROBE WX service=10 report_len=28 count=25601 data=01a069010008ecffffab170000e90a000000b8ebf9c1bd1400000000
+HOLD phase=closed_confirmed seconds=130.7 versions=123/123 accel=25619 arrival_minus_sensor=12232.872
+UARP TX uptime=12581.201061 type=1 ID=255 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12581.238980 type=2 length=6 ID=256
+PROBE WX service=11 report_len=28 count=25801 data=017e5203002cc9e0ff826ad6ffe80a00000055942367c71400000000
+CASE TX uptime=12581.704772 type=3 ID=128 bytes=10 total_bytes=1304
+UARP TX uptime=12581.704800 type=27 ID=256 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12581.759025 endpoint=1 type=4 ID=128 body=32
+UARP RX uptime=12581.759043 type=27 length=40 ID=257
+PROBE WX service=10 report_len=28 count=25801 data=010a660100f5caffff438e0000e70a000000d8ee8609cd1400000000
+HOLD phase=closed_confirmed seconds=131.8 versions=124/124 accel=25823 arrival_minus_sensor=12232.871
+UARP TX uptime=12582.263291 type=1 ID=257 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12582.271496 type=2 length=6 ID=258
+READS 1216, mean 0.6 ms, longest 1.4 ms
+PROBE WX service=11 report_len=28 count=26001 data=0100244400045ff1ffee951900e70a0000007597b0aed61400000000
+CASE TX uptime=12582.709596 type=3 ID=129 bytes=10 total_bytes=1314
+UARP TX uptime=12582.709619 type=27 ID=258 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12582.792801 endpoint=1 type=4 ID=129 body=32
+UARP RX uptime=12582.792818 type=27 length=40 ID=259
+PROBE WX service=10 report_len=28 count=26001 data=01a080010056c1ffff896a0000e50a000000f8f11351dc1400000000
+HOLD phase=closed_confirmed seconds=132.8 versions=125/125 accel=26016 arrival_minus_sensor=12232.911
+UARP TX uptime=12583.299934 type=1 ID=259 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12583.308972 type=2 length=6 ID=260
+PROBE WX service=11 report_len=28 count=26201 data=0110a6f7ff1215050037380f00e60a000000959a3df6e51400000000
+CASE TX uptime=12583.728553 type=3 ID=130 bytes=10 total_bytes=1324
+UARP TX uptime=12583.728583 type=27 ID=260 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12583.800242 endpoint=1 type=4 ID=130 body=32
+UARP RX uptime=12583.800259 type=27 length=40 ID=261
+PROBE WX service=10 report_len=28 count=26201 data=01f06a010024a0ffff8bfeffffe60a00000018f5a098eb1400000000
+HOLD phase=closed_confirmed seconds=133.8 versions=126/126 accel=26225 arrival_minus_sensor=12232.876
+UARP TX uptime=12584.341318 type=1 ID=261 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12584.353962 type=2 length=6 ID=262
+PROBE WX service=11 report_len=28 count=26401 data=01efe20400ef8014003e8c1600e70a000000b59dca3df51400000000
+CASE TX uptime=12584.745790 type=3 ID=131 bytes=10 total_bytes=1334
+UARP TX uptime=12584.745821 type=27 ID=262 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=10 report_len=28 count=26401 data=01ff7301002bf1ffffe4570000e70a00000038f82de0fa1400000000
+CASE HEADER RX uptime=12584.863876 endpoint=1 type=4 ID=131 body=32
+UARP RX uptime=12584.863884 type=27 length=40 ID=263
+HOLD phase=closed_confirmed seconds=134.8 versions=127/127 accel=26428 arrival_minus_sensor=12232.874
+UARP TX uptime=12585.370888 type=1 ID=263 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12585.404007 type=2 length=6 ID=264
+PROBE WX service=11 report_len=28 count=26601 data=016d7efdff09f40100444f0200e60a000000d5a05785041500000000
+CASE TX uptime=12585.754895 type=3 ID=132 bytes=10 total_bytes=1344
+UARP TX uptime=12585.754926 type=27 ID=264 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12585.801499 endpoint=1 type=4 ID=132 body=32
+UARP RX uptime=12585.801515 type=27 length=40 ID=265
+PROBE WX service=10 report_len=28 count=26601 data=0169700100a519000023a80000e60a00000058fbba270a1500000000
+HOLD phase=closed_confirmed seconds=135.8 versions=128/128 accel=26629 arrival_minus_sensor=12232.874
+UARP TX uptime=12586.424140 type=1 ID=265 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12586.450197 type=2 length=6 ID=266
+PROBE WX service=11 report_len=28 count=26801 data=017355efffa6aaeeffa910e9ffe60a000000f5a3e4cc131500000000
+CASE TX uptime=12586.764791 type=3 ID=133 bytes=10 total_bytes=1354
+UARP TX uptime=12586.764820 type=27 ID=266 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12586.875108 endpoint=1 type=4 ID=133 body=32
+UARP RX uptime=12586.875121 type=27 length=40 ID=267
+PROBE WX service=10 report_len=28 count=26801 data=012a480100dcd2ffff85380000e70a00000078fe476f191500000000
+HOLD phase=closed_confirmed seconds=136.8 versions=129/129 accel=26829 arrival_minus_sensor=12232.895
+UARP TX uptime=12587.468812 type=1 ID=267 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12587.500229 type=2 length=6 ID=268
+PROBE WX service=11 report_len=28 count=27001 data=019ad3c6ff53771700c147f8ffe70a00000015a77114231500000000
+CASE TX uptime=12587.776693 type=3 ID=134 bytes=10 total_bytes=1364
+UARP TX uptime=12587.776715 type=27 ID=268 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12587.819027 endpoint=1 type=4 ID=134 body=32
+UARP RX uptime=12587.819047 type=27 length=40 ID=269
+PROBE WX service=10 report_len=28 count=27001 data=01588a0100dd3f0000f64c0000e50a0000009801d4b6281500000000
+HOLD phase=closed_confirmed seconds=137.8 versions=130/130 accel=27029 arrival_minus_sensor=12232.874
+UARP TX uptime=12588.532514 type=1 ID=269 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=11 report_len=28 count=27201 data=0159b71800ab2c04004314f3ffe70a00000035aafe5b321500000000
+UARP RX uptime=12588.550228 type=2 length=6 ID=270
+CASE TX uptime=12588.785326 type=3 ID=135 bytes=10 total_bytes=1374
+UARP TX uptime=12588.785358 type=27 ID=270 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12588.860315 endpoint=1 type=4 ID=135 body=32
+UARP RX uptime=12588.860332 type=27 length=40 ID=271
+PROBE WX service=10 report_len=28 count=27201 data=018d61010022d2ffffa88b0000e50a000000b80461fe371500000000
+HOLD phase=closed_confirmed seconds=138.8 versions=131/131 accel=27237 arrival_minus_sensor=12232.870
+PROBE WX service=11 report_len=28 count=27401 data=01d39449000c0ef4ff2c563200e40a00000055ad8aa3411500000000
+UARP TX uptime=12589.559178 type=1 ID=271 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12589.596533 type=2 length=6 ID=272
+CASE TX uptime=12589.792764 type=3 ID=136 bytes=10 total_bytes=1384
+UARP TX uptime=12589.792792 type=27 ID=272 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=10 report_len=28 count=27401 data=01b5a9010024c1ffff348b0000e70a000000d807ed45471500000000
+CASE HEADER RX uptime=12589.906521 endpoint=1 type=4 ID=136 body=32
+UARP RX uptime=12589.906537 type=27 length=40 ID=273
+HOLD phase=closed_confirmed seconds=139.8 versions=132/132 accel=27438 arrival_minus_sensor=12232.870
+PROBE WX service=11 report_len=28 count=27601 data=0181bb0000a0f60f0039be0800e70a00000075b017eb501500000000
+UARP TX uptime=12590.606124 type=1 ID=273 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12590.642764 type=2 length=6 ID=274
+CASE TX uptime=12590.798894 type=3 ID=137 bytes=10 total_bytes=1394
+UARP TX uptime=12590.798924 type=27 ID=274 body=12
+Send verified UARP request: bytes=26/26
+CASE HEADER RX uptime=12590.824003 endpoint=1 type=4 ID=137 body=32
+UARP RX uptime=12590.824018 type=27 length=40 ID=275
+PROBE WX service=10 report_len=28 count=27601 data=0132ab01003fc9ffffd4250000e40a000000f80a7a8d561500000000
+HOLD phase=closed_confirmed seconds=140.9 versions=133/133 accel=27638 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=27801 data=0127cef7ff70da3a0069491b00e50a00000095b3a432601500000000
+UARP TX uptime=12591.661769 type=1 ID=275 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12591.701496 type=2 length=6 ID=276
+CASE TX uptime=12591.818250 type=3 ID=138 bytes=10 total_bytes=1404
+UARP TX uptime=12591.818281 type=27 ID=276 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=10 report_len=28 count=27801 data=01849c010085aaffff47b30000e70a000000180e07d5651500000000
+CASE HEADER RX uptime=12591.876509 endpoint=1 type=4 ID=138 body=32
+UARP RX uptime=12591.876527 type=27 length=40 ID=277
+HOLD phase=closed_confirmed seconds=141.9 versions=134/134 accel=27839 arrival_minus_sensor=12232.871
+READS 1203, mean 0.6 ms, longest 1.7 ms
+PROBE WX service=11 report_len=28 count=28001 data=01afd70600d085fbff21ae0400e70a000000b5b6317a6f1500000000
+UARP TX uptime=12592.724658 type=1 ID=277 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12592.760315 type=2 length=6 ID=278
+CASE TX uptime=12592.831840 type=3 ID=139 bytes=10 total_bytes=1414
+UARP TX uptime=12592.831865 type=27 ID=278 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=10 report_len=28 count=28001 data=01567c0100efbbffff377d0000e60a0000003811941c751500000000
+CASE HEADER RX uptime=12592.921500 endpoint=1 type=4 ID=139 body=32
+UARP RX uptime=12592.921514 type=27 length=40 ID=279
+HOLD phase=closed_confirmed seconds=142.9 versions=135/135 accel=28044 arrival_minus_sensor=12232.873
+PROBE WX service=11 report_len=28 count=28201 data=015295fdffcb86b0ff419ddcffe60a000000d5b9bdc17e1500000000
+UARP TX uptime=12593.775407 type=1 ID=279 body=2
+Send verified UARP request: bytes=16/16
+UARP RX uptime=12593.796523 type=2 length=6 ID=280
+CASE TX uptime=12593.839134 type=3 ID=140 bytes=10 total_bytes=1424
+UARP TX uptime=12593.839160 type=27 ID=280 body=12
+Send verified UARP request: bytes=26/26
+PROBE WX service=10 report_len=28 count=28201 data=012267010043e8ffff74f9ffffe50a00000058142064841500000000
+CASE HEADER RX uptime=12593.944387 endpoint=1 type=4 ID=140 body=32
+UARP RX uptime=12593.944403 type=27 length=40 ID=281
+HOLD phase=closed_confirmed seconds=143.9 versions=136/136 accel=28245 arrival_minus_sensor=12232.873
+PROBE WX service=11 report_len=28 count=28401 data=01649ddcff8e240700b3def1ffe50a000000f5bc4a098e1500000000
+UARP TX uptime=12594.822960 type=1 ID=281 body=2
+Send verified UARP request: bytes=16/16
+CASE TX uptime=12594.843419 type=3 ID=141 bytes=10 total_bytes=1434
+UARP TX uptime=12594.843432 type=27 ID=282 body=12
+Send verified UARP request: bytes=26/26
+UARP RX uptime=12594.844044 type=2 length=6 ID=282
+PROBE WX service=10 report_len=28 count=28401 data=01d749010089cdffffea210000e30a0000007817adab931500000000
+CASE HEADER RX uptime=12594.881599 endpoint=1 type=4 ID=141 body=32
+UARP RX uptime=12594.881617 type=27 length=40 ID=283
+HOLD phase=closed_confirmed seconds=144.9 versions=137/137 accel=28447 arrival_minus_sensor=12232.872
+PROBE WX service=11 report_len=28 count=28601 data=019a3202009b0b0400c5640600e50a00000015c0d7509d1500000000
+CASE TX uptime=12595.850359 type=3 ID=142 bytes=10 total_bytes=1444
+UARP TX uptime=12595.850389 type=27 ID=283 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12595.874569 type=1 ID=284 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=10 report_len=28 count=28601 data=01d862010049b7ffff2d710000e80a000000981a3af3a21500000000
+UARP RX uptime=12595.897648 type=2 length=6 ID=284
+CASE HEADER RX uptime=12595.927802 endpoint=1 type=4 ID=142 body=32
+UARP RX uptime=12595.927817 type=27 length=40 ID=285
+HOLD phase=closed_confirmed seconds=145.9 versions=138/138 accel=28651 arrival_minus_sensor=12232.874
+PROBE WX service=11 report_len=28 count=28801 data=01c7f70100f90600004dfdfeffe50a00000035c36498ac1500000000
+CASE TX uptime=12596.873879 type=3 ID=143 bytes=10 total_bytes=1454
+UARP TX uptime=12596.873903 type=27 ID=285 body=12
+Send verified UARP request: bytes=26/26
+UARP TX uptime=12596.921839 type=1 ID=286 body=2
+Send verified UARP request: bytes=16/16
+PROBE WX service=10 report_len=28 count=28801 data=019f6b0100d5b4ffff3d770000e30a000000b81dc63ab21500000000
+UARP RX uptime=12596.938984 type=2 length=6 ID=286
+CASE HEADER RX uptime=12596.970288 endpoint=1 type=4 ID=143 body=32
+UARP RX uptime=12596.970297 type=27 length=40 ID=287
+HOLD phase=closed_confirmed seconds=146.9 versions=139/139 accel=28853 arrival_minus_sensor=12232.878

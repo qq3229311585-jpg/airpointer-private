@@ -1,0 +1,39 @@
+{
+  "updated_unix" : 1796348874.5901771,
+  "sensors" : [
+    {
+      "age_seconds" : 0.16670133333354897
+    },
+    {
+      "age_seconds" : 0.16671716666678549
+    }
+  ],
+  "open_baseline_verified" : true,
+  "earbud_state_events" : [
+    {
+      "received_uptime" : 4171.3146790833334,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 4174.8323337916672,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 4174.9785367083332,
+      "secondary_code" : 2,
+      "primary_code" : 2
+    },
+    {
+      "received_uptime" : 4178.818545666667,
+      "secondary_code" : 3,
+      "primary_code" : 2
+    }
+  ],
+  "case_snapshot" : {
+    "root_identity_verified" : true,
+    "error" : "Motion stream write failed",
+    "case_identity_verified" : true
+  }
+}
